@@ -1,0 +1,54 @@
+2026-11-29T13:28:19.1379420Z v1.0.0-rc1+3c0520448 (2026-11-26)
+2026-11-29T13:28:19.2300120Z ##[group]Run moon update
+2026-11-29T13:28:19.2300540Z moon update
+2026-11-29T13:28:19.2357860Z shell: /bin/bash -e {0}
+2026-11-29T13:28:19.2358500Z ##[endgroup]
+2026-11-29T13:28:21.1179300Z Registry index cloned successfully
+2026-11-29T13:28:21.7662530Z Symbols updated successfully
+2026-11-29T13:28:21.7774130Z ##[group]Run moon check --target native --deny-warn
+2026-11-29T13:28:21.7774740Z moon check --target native --deny-warn
+2026-11-29T13:28:21.7813450Z shell: /bin/bash -e {0}
+2026-11-29T13:28:21.7813840Z ##[endgroup]
+2026-11-29T13:28:21.8315100Z Downloading moonbitlang/x@0.5.7
+2026-11-29T13:28:21.8316570Z Downloading moonbitlang/async@0.22.5
+2026-11-29T13:28:21.8317340Z Downloading moonbit-community/html@0.2.4
+2026-11-29T13:28:24.1732050Z Finished. moon: ran 100 tasks, now up to date
+2026-11-29T13:28:24.1871210Z ##[group]Run moon build cmd/mooncrawler examples/offline --target native --deny-warn
+2026-11-29T13:28:24.1872760Z moon build cmd/mooncrawler examples/offline --target native --deny-warn
+2026-11-29T13:28:24.1950970Z shell: /bin/bash -e {0}
+2026-11-29T13:28:24.1951320Z ##[endgroup]
+2026-11-29T13:28:31.8886280Z warning: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: archive library: /Users/runner/work/MoonCrawler/MoonCrawler/_build/native/debug/build/.mooncakes/moonbitlang/async/types/libtypes.a the table of contents is empty (no object file members in the library define global symbols)
+2026-11-29T13:28:31.8892610Z Finished. moon: ran 113 tasks, now up to date
+2026-11-29T13:28:31.8893070Z Artifacts:
+2026-11-29T13:28:31.8894050Z   miik-su/mooncrawler/cmd/mooncrawler   native  /Users/runner/work/MoonCrawler/MoonCrawler/_build/native/debug/build/cmd/mooncrawler/mooncrawler.exe
+2026-11-29T13:28:31.8895800Z   miik-su/mooncrawler/examples/offline  native  /Users/runner/work/MoonCrawler/MoonCrawler/_build/native/debug/build/examples/offline/offline.exe
+2026-11-29T13:28:31.9017390Z ##[group]Run moon fmt --check
+2026-11-29T13:28:31.9018060Z moon fmt --check
+2026-11-29T13:28:31.9058850Z shell: /bin/bash -e {0}
+2026-11-29T13:28:31.9059100Z ##[endgroup]
+2026-11-29T13:28:32.8411010Z Finished. moon: ran 127 tasks, now up to date
+2026-11-29T13:28:32.8458370Z ##[group]Run moon info --target native
+2026-11-29T13:28:32.8458680Z moon info --target native
+2026-11-29T13:28:32.8493920Z shell: /bin/bash -e {0}
+2026-11-29T13:28:32.8503120Z ##[endgroup]
+2026-11-29T13:28:33.7339000Z Finished. moon: ran 49 tasks, now up to date
+2026-11-29T13:28:33.7468530Z ##[group]Run git diff --exit-code -- '*.mbti'
+2026-11-29T13:28:33.7468880Z git diff --exit-code -- '*.mbti'
+2026-11-29T13:28:33.7499320Z shell: /bin/bash -e {0}
+2026-11-29T13:28:33.7499530Z ##[endgroup]
+2026-11-29T13:28:33.8582480Z ##[group]Run moon test core/scope_test.mbt core/migration_test.mbt frontier/redirect_test.mbt robots/capacity_test.mbt security/boundary_test.mbt fuzz/corpus_test.mbt --target native
+2026-11-29T13:28:33.8583670Z moon test core/scope_test.mbt core/migration_test.mbt frontier/redirect_test.mbt robots/capacity_test.mbt security/boundary_test.mbt fuzz/corpus_test.mbt --target native
+2026-11-29T13:28:33.8617220Z shell: /bin/bash -e {0}
+2026-11-29T13:28:33.8617530Z ##[endgroup]
+2026-11-29T13:28:37.5962900Z warning: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: archive library: /Users/runner/work/MoonCrawler/MoonCrawler/_build/native/debug/test/.mooncakes/moonbitlang/async/types/libtypes.a the table of contents is empty (no object file members in the library define global symbols)
+2026-11-29T13:28:37.6142160Z Total tests: 6, passed: 6, failed: 0.
+2026-11-29T13:28:37.6189800Z ##[group]Run moon test engine/policy_test.mbt engine/fairness_test.mbt engine/robots_limits_test.mbt engine/failure_test.mbt storage/journal_test.mbt storage/file_safety_test.mbt --target native
+2026-11-29T13:28:37.6190860Z moon test engine/policy_test.mbt engine/fairness_test.mbt engine/robots_limits_test.mbt engine/failure_test.mbt storage/journal_test.mbt storage/file_safety_test.mbt --target native
+2026-11-29T13:28:37.6222080Z shell: /bin/bash -e {0}
+2026-11-29T13:28:37.6222310Z ##[endgroup]
+2026-11-29T13:28:40.3060440Z Total tests: 6, passed: 6, failed: 0.
+2026-11-29T13:28:40.3115660Z ##[group]Run moon run tools/readiness_evidence.mbtx
+2026-11-29T13:28:40.3116150Z moon run tools/readiness_evidence.mbtx
+2026-11-29T13:28:40.3155920Z shell: /bin/bash -e {0}
+2026-11-29T13:28:40.3156220Z ##[endgroup]
+2026-11-29T13:29:00.3251980Z Readiness evidence recorded for ad2e51471e848452a59870f59b3faba4edd59275

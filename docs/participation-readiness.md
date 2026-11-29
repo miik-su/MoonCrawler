@@ -1,6 +1,6 @@
 # 年度开源黑客松：工程与材料准备状态
 
-更新：2026-11-28；MoonCrawler 0.3.0 已发布。本次工作范围不包含申报书制作、
+更新：2026-11-29；MoonCrawler 0.3.0 已发布。本次工作范围不包含申报书制作、
 填写报名表或加入交流群。
 
 ## 已落实的仓库事项
@@ -11,7 +11,7 @@
 | 解释本期实质工作 | [贡献索引](monthly-contributions.md)，按成果关联代表性提交、测试和原始结果 |
 | 参考与材料来源 | [第三方声明](../THIRD_PARTY_NOTICES.md)、[来源清单](source-provenance.md)、[依赖许可证据](dependency-licenses.md) |
 | 可复现检查 | 工具链、README、离线示例、关键测试及 [历史三平台证据](../evidence/2026-11-13-0.2.3/platforms/README.md) |
-| 本轮验证 | [本地准备工作报告](../evidence/2026-11-14-readiness/README.md)与[三平台原始结果](../evidence/2026-11-14-readiness/platforms/README.md)；均通过关键检查，不覆盖旧版测量数据 |
+| 本轮验证 | MoonBit RC1 下三平台的严格检查、显式构建和核心定向测试均通过。[实测结果和原始日志](../evidence/2026-11-29-rc1-acceptance/README.md) |
 | Mooncakes 发布 | `miik-su/mooncrawler@0.3.0` 已发布，独立项目从注册表安装后通过 Native 编译和离线解析检查。[发布验证](../evidence/2026-11-28-mooncakes/README.md) |
 
 ## 需要维护者本人确认
