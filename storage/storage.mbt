@@ -1,11 +1,12 @@
 ///|
+#derive(ToJson, FromJson, Debug)
 pub(all) struct Snapshot {
   version : Int32
   config : @core.Config
   tasks : Array[@core.Task]
   pages : Array[@core.Page]
   saved_at : Int64
-} derive(ToJson, FromJson, Debug)
+}
 
 ///|
 pub(open) trait Storage {

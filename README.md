@@ -21,7 +21,8 @@ Windows/NTFS 和 macOS/APFS 的实机断电恢复及设备写缓存丢失尚未�
 
 ## 快速开始
 
-要求 MoonBit `0.10.17+d971670cd` / moon `0.1.20261023`、native 工具链和 curl。
+要求 MoonBit 编译器 `1.0.0-rc1` 或更新版本、Native 工具链和 curl。
+CI 固定使用 `moonc v1.0.0-rc1+3c0520448`，分别检查、构建 CLI 与离线示例并运行核心测试。
 需要 Native C 工具链。Windows 使用 MSVC 和系统 curl，Ubuntu 另需 OpenSSL 开发库，
 macOS 使用 Xcode Command Line Tools。先运行 `moon version --all` 和 `curl --version`。
 

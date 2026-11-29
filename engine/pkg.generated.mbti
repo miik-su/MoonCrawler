@@ -8,6 +8,7 @@ import {
   "miik-su/mooncrawler/parser",
   "miik-su/mooncrawler/pipeline",
   "miik-su/mooncrawler/storage",
+  "moonbitlang/core/json",
 }
 
 // Values
@@ -22,7 +23,7 @@ pub struct Engine {
 }
 pub async fn Engine::discover_robots_sitemaps(Self, String) -> Int32
 pub async fn Engine::discover_sitemap(Self, String) -> Int32
-pub fn Engine::metrics(Self) -> Json
+pub fn Engine::metrics(Self) -> @json.Json
 pub fn Engine::new(@core.Config, &@fetcher.UnsafeFetcher, &@storage.Storage, parser? : &@parser.Parser, processors? : Array[&@pipeline.Processor], snapshot? : @storage.Snapshot) -> Self raise @core.CrawlError
 pub fn Engine::new_streaming(@core.Config, &@fetcher.UnsafeFetcher, @storage.FileStore, state? : (@storage.Snapshot, @core.PageLedger)) -> Self raise @core.CrawlError
 pub fn Engine::page_count(Self) -> Int32

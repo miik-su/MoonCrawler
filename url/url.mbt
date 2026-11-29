@@ -1,16 +1,18 @@
 ///|
+#derive(Debug)
 pub suberror UrlError {
   Invalid(String)
-} derive(Debug)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct Url {
   scheme : String
   host : String
   port : Int32
   path : String
   query : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn clean_path(path : String) -> String {

@@ -8,15 +8,16 @@ import {
 }
 
 // Values
-pub fn decode_config(Json) -> Config raise
+pub fn decode_config(@json.Json) -> Config raise
 
-pub fn upgrade_config(Json) -> Json
+pub fn upgrade_config(@json.Json) -> @json.Json
 
 pub fn validate_page(Config, Page) -> (Int32, Int32) raise CrawlError
 
 pub fn validate_task(Config, Task) -> Unit raise CrawlError
 
 // Errors
+#derive(@debug.Debug)
 pub(all) suberror CrawlError {
   Invalid(String)
   Security(String)
@@ -30,10 +31,11 @@ pub(all) suberror CrawlError {
   RobotsDenied
   RobotsTemporarilyUnavailable(Int32)
   Paused
-} derive(@debug.Debug)
+}
 pub fn CrawlError::to_repr(Self) -> @debug.Repr
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Config {
   schema_version : Int32
   max_depth : Int32
@@ -60,17 +62,18 @@ pub(all) struct Config {
   robots_cache_capacity : Int32
   max_total_page_bytes : Int32
   max_total_metadata_bytes : Int32
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub fn Config::accepts(Self, Request) -> Bool
 pub fn Config::default() -> Self
 pub fn Config::equal(Self, Self) -> Bool
-pub fn Config::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Config::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Config::host_allowed(Self, String) -> Bool
 pub fn Config::not_equal(Self, Self) -> Bool
-pub fn Config::to_json(Self) -> Json
+pub fn Config::to_json(Self) -> @json.Json
 pub fn Config::to_repr(Self) -> @debug.Repr
 pub fn Config::validate(Self) -> Unit raise CrawlError
 
+#derive(@debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Page {
   url : String
   title : String
@@ -80,9 +83,9 @@ pub(all) struct Page {
   images : Array[String]
   canonical : String
   metadata : Map[String, String]
-} derive(ToJson, @debug.Debug, @json.FromJson)
-pub fn Page::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Page::to_json(Self) -> Json
+}
+pub fn Page::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Page::to_json(Self) -> @json.Json
 pub fn Page::to_repr(Self) -> @debug.Repr
 
 pub struct PageLedger {
@@ -95,24 +98,27 @@ pub fn PageLedger::count(Self) -> Int32
 pub fn PageLedger::new() -> Self
 pub fn PageLedger::size(Self) -> Int32
 
+#derive(@debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Request {
   url : @url.Url
   depth : Int32
   priority : Int32
   source : String
-} derive(ToJson, @debug.Debug, @json.FromJson)
-pub fn Request::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Request::to_json(Self) -> Json
+}
+pub fn Request::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Request::to_json(Self) -> @json.Json
 pub fn Request::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
 pub(all) struct Response {
   url : @url.Url
   status : Int32
   headers : Map[String, String]
   body : String
-} derive(@debug.Debug)
+}
 pub fn Response::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) enum State {
   Pending
   Running
@@ -122,13 +128,14 @@ pub(all) enum State {
   Cancelled
   SkippedByPolicy
   BlockedByRobots
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub fn State::equal(Self, Self) -> Bool
-pub fn State::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn State::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn State::not_equal(Self, Self) -> Bool
-pub fn State::to_json(Self) -> Json
+pub fn State::to_json(Self) -> @json.Json
 pub fn State::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Task {
   request : Request
   state : State
@@ -140,9 +147,9 @@ pub(all) struct Task {
   redirect_url : String
   redirect_hops : Int32
   continuation : Bool
-} derive(ToJson, @debug.Debug, @json.FromJson)
-pub fn Task::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Task::to_json(Self) -> Json
+}
+pub fn Task::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Task::to_json(Self) -> @json.Json
 pub fn Task::to_repr(Self) -> @debug.Repr
 
 // Type aliases

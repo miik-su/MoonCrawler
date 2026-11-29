@@ -5,7 +5,7 @@ runs:
   steps:
     - shell: pwsh
       env:
-        MOONBIT_INSTALL_VERSION: '0.10.17+d971670cd'
+        MOONBIT_INSTALL_VERSION: '1.0.0-rc1+3c0520448'
       run: |
         $ErrorActionPreference = 'Stop'
         $isWin = '${{ runner.os }}' -eq 'Windows'
@@ -16,4 +16,9 @@ runs:
         if ((Get-FileHash -Algorithm SHA256 -LiteralPath $installerPath).Hash -ne $expected) { throw 'Installer digest changed; review before updating the pin' }
         if ($isWin) { & $installerPath } else { & bash $installerPath $env:MOONBIT_INSTALL_VERSION }
         if ($LASTEXITCODE -ne 0) { throw 'MoonBit installation failed' }
-        Add-Content -LiteralPath $env:GITHUB_PATH -Value (Join-Path ([Environment]::GetFolderPath('UserProfile')) '.moon/bin')
+        $bin = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.moon/bin'
+        $compiler = if ($isWin) { 'moonc.exe' } else { 'moonc' }
+        $compilerVersion = & (Join-Path $bin $compiler) -v
+        if ($LASTEXITCODE -ne 0 -or $compilerVersion -notmatch [regex]::Escape('v' + $env:MOONBIT_INSTALL_VERSION)) { throw 'Installed MoonBit compiler does not match the pinned release' }
+        Write-Output $compilerVersion
+        Add-Content -LiteralPath $env:GITHUB_PATH -Value $bin
