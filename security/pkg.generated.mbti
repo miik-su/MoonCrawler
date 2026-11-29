@@ -16,11 +16,12 @@ pub fn public_ipv4(String, allow_loopback? : Bool) -> Bool
 pub async fn resolve_checked(@url.Url, @core.Config, resolver? : &Resolver) -> String
 
 // Errors
+#derive(@debug.Debug)
 pub(all) suberror DnsError {
   Temporary
   NotFound
   Unknown
-} derive(@debug.Debug)
+}
 pub fn DnsError::to_repr(Self) -> @debug.Repr
 
 // Types and methods

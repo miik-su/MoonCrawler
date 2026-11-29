@@ -23,6 +23,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libssl-dev curl unzip
       - run: moon update
       - run: moon check --target native
+      - name: Build the CLI and offline example
+        run: moon build cmd/mooncrawler examples/offline --target native --deny-warn
       - run: moon test core/scope_test.mbt engine/policy_test.mbt engine/fairness_test.mbt storage/journal_test.mbt storage/file_safety_test.mbt fetcher/network_test.mbt fetcher/attack_test.mbt --target native
       - if: inputs.full_suite
         run: moon test --target native

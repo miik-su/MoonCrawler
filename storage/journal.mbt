@@ -1,4 +1,5 @@
 ///|
+#derive(ToJson, FromJson)
 priv struct Index {
   job_id : String
   format : Int32
@@ -6,22 +7,24 @@ priv struct Index {
   config : @core.Config
   saved_at : Int64
   shards : Array[String]
-} derive(ToJson, FromJson)
+}
 
 ///|
+#derive(ToJson, FromJson)
 priv struct Delta {
   job_id : String
   sequence : Int32
   tasks : Array[@core.Task]
   pages : Array[@core.Page]
   saved_at : Int64
-} derive(ToJson, FromJson)
+}
 
 ///|
+#derive(ToJson, FromJson)
 priv struct Envelope {
   payload : String
   checksum : UInt64
-} derive(ToJson, FromJson)
+}
 
 ///|
 fn checksum(text : String) -> UInt64 {
@@ -50,7 +53,7 @@ async fn bounded_read(path : String, limit~ : Int32 = 16777216) -> String {
     if bytes.length() + chunk.length() > limit {
       raise @core.Capacity("job record exceeds bounded read")
     }
-    bytes.write_bytes(chunk)
+    bytes.write_bytesview(chunk)
   }
   @utf8.decode(bytes.to_bytes())
 }

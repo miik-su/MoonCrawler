@@ -24,8 +24,8 @@ impl @security.Resolver for WireResolver with fn resolve_all(self, host, port) {
     let client = @socket.UdpClient(self.server)
     defer client.close()
     let query = Buffer()
-    query.write_bytes(b"\x13\x37\x01\x00\x00\x01\x00\x00\x00\x00\x00\x00")
-    query.write_bytes(dns_question)
+    query.write_bytesview(b"\x13\x37\x01\x00\x00\x01\x00\x00\x00\x00\x00\x00")
+    query.write_bytesview(dns_question)
     client.send(query.to_bytes())
     let buffer = FixedArray::make(512, b'\x00')
     let n = client.recv(buffer)
@@ -81,8 +81,8 @@ async fn dns_reply(
   let query = Bytes::makei(n, i => buffer[i])
   assert_eq(query[12:], dns_question[:])
   let out = Buffer()
-  out.write_bytes(if bad_id { b"\x13\x38" } else { query[:2].to_owned() })
-  out.write_bytes(
+  out.write_bytesview(if bad_id { b"\x13\x38" } else { query[:2].to_owned() })
+  out.write_bytesview(
     if missing {
       b"\x81\x83\x00\x01\x00"
     } else {
@@ -90,11 +90,11 @@ async fn dns_reply(
     },
   )
   out.write_byte(answers.length().to_byte())
-  out.write_bytes(b"\x00\x00\x00\x00")
-  out.write_bytes(dns_question)
+  out.write_bytesview(b"\x00\x00\x00\x00")
+  out.write_bytesview(dns_question)
   for ip in answers {
-    out.write_bytes(b"\xc0\x0c\x00\x01\x00\x01\x00\x00\x00\x00\x00\x04")
-    out.write_bytes(ip)
+    out.write_bytesview(b"\xc0\x0c\x00\x01\x00\x01\x00\x00\x00\x00\x00\x04")
+    out.write_bytesview(ip)
   }
   server.sendto(out.to_bytes(), peer)
 }

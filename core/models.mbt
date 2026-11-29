@@ -1,4 +1,5 @@
 ///|
+#derive(Debug)
 pub(all) suberror CrawlError {
   Invalid(String)
   Security(String)
@@ -12,17 +13,19 @@ pub(all) suberror CrawlError {
   RobotsDenied
   RobotsTemporarilyUnavailable(Int32)
   Paused
-} derive(Debug)
+}
 
 ///|
+#derive(Debug, ToJson, FromJson)
 pub(all) struct Request {
   url : @url.Url
   depth : Int32
   priority : Int32
   source : String
-} derive(Debug, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) enum State {
   Pending
   Running
@@ -32,9 +35,10 @@ pub(all) enum State {
   Cancelled
   SkippedByPolicy
   BlockedByRobots
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, ToJson, FromJson)
 pub(all) struct Task {
   request : Request
   state : State
@@ -46,17 +50,19 @@ pub(all) struct Task {
   redirect_url : String
   redirect_hops : Int32
   continuation : Bool
-} derive(Debug, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug)
 pub(all) struct Response {
   url : @url.Url
   status : Int32
   headers : Map[String, String]
   body : String
-} derive(Debug)
+}
 
 ///|
+#derive(Debug, ToJson, FromJson)
 pub(all) struct Page {
   url : String
   title : String
@@ -66,9 +72,10 @@ pub(all) struct Page {
   images : Array[String]
   canonical : String
   metadata : Map[String, String]
-} derive(Debug, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct Config {
   schema_version : Int32
   max_depth : Int32
@@ -95,7 +102,7 @@ pub(all) struct Config {
   robots_cache_capacity : Int32
   max_total_page_bytes : Int32
   max_total_metadata_bytes : Int32
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn Config::default() -> Config {

@@ -60,15 +60,16 @@ pub fn PageReader::page_count(Self) -> Int32
 pub async fn PageReader::read_page(Self, String) -> @core.Page?
 pub async fn PageReader::visit_pages(Self, async (@core.Page) -> Unit) -> Unit
 
+#derive(@debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Snapshot {
   version : Int32
   config : @core.Config
   tasks : Array[@core.Task]
   pages : Array[@core.Page]
   saved_at : Int64
-} derive(ToJson, @debug.Debug, @json.FromJson)
-pub fn Snapshot::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn Snapshot::to_json(Self) -> Json
+}
+pub fn Snapshot::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Snapshot::to_json(Self) -> @json.Json
 pub fn Snapshot::to_repr(Self) -> @debug.Repr
 
 // Type aliases

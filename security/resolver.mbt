@@ -1,9 +1,10 @@
 ///|
+#derive(Debug)
 pub(all) suberror DnsError {
   Temporary
   NotFound
   Unknown
-} derive(Debug)
+}
 
 ///|
 pub(open) trait Resolver {
