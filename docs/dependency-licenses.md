@@ -23,6 +23,11 @@ SHA-256 of locally installed license evidence (bytes as installed):
 | html/LICENSE | CFC7749B96F63BD31C3C42B5C471BF756814053E847C10F3EB003417BC523D30 |
 | x/licenserc.toml (notice/config, not full license text) | 35B85EEB8C4B565C04EC540DFD166B257EFE22D6E37132C77C28258A2AF831F4 |
 
+On 2026-11-29, the acceptance toolchain was updated to `1.0.0-rc1+3c0520448`.
+Its bundled `moonbitlang/core` manifest declares Apache-2.0, and its installed
+`core/LICENSE` has the same SHA-256 as the earlier copy above. The module's
+direct dependency versions remain recorded in `moon.mod`.
+
 Before distributing binaries, review the actual artifact's linked/runtime libraries,
 retain applicable license texts/notices and modification notices, and resolve the
 missing x package license-text packaging evidence. A future bundled curl or OpenSSL

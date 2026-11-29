@@ -1,5 +1,11 @@
 # Focused verification
 
+## November acceptance on MoonBit RC1
+
+[Three-platform results and original step output](../evidence/2026-11-29-rc1-acceptance/README.md)
+record the compiler version, strict Native checks, explicit CLI and example
+builds, and selected core tests.
+
 ## macOS 15 ARM64 focused rerun
 
 The [macOS rerun and raw output](../evidence/2026-11-28-macos-focused/README.md)
