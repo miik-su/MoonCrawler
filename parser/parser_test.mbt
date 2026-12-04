@@ -37,3 +37,28 @@ test "HTML parser requires an exact supported media type" {
     )
   }
 }
+
+///|
+test "image counts and interleaving do not change discovered HTML links" {
+  for picture_count in [0, 1, 100, 1000] {
+    let html = StringBuilder()
+    html.write_string("<base href='/docs/'>")
+    for i in 0..<picture_count {
+      html.write_string("<img src='image-\{i}.png'>")
+    }
+    html.write_string(
+      "<a href='../first'>first</a><img src='bad%xx'><a href='后 页'>second</a><a href='mailto:user@example.com'>mail</a>",
+    )
+    let page = @parser.extract({
+      url: @url.parse("https://example.com/root"),
+      status: 200,
+      headers: { "content-type": "text/html" },
+      body: html.to_string(),
+    })
+    assert_eq(page.links, [
+      "https://example.com/first", "https://example.com/docs/%E5%90%8E%20%E9%A1%B5",
+    ])
+    assert_eq(page.images.length(), picture_count)
+    assert_eq(page.metadata.get("crawl.discovery.links_invalid"), Some("1"))
+  }
+}

@@ -35,3 +35,33 @@ test "URL rejects credentials ambiguous hosts controls and bad escapes" {
     )
   }
 }
+
+///|
+test "HTML references keep hierarchy and encode only data bytes" {
+  let base = @url.parse("https://example.com/a/b/index?old=1")
+  for
+    (href, key) in [
+      ("next", "/a/b/next"),
+      ("./next", "/a/b/next"),
+      ("../next", "/a/next"),
+      ("../../next", "/next"),
+      ("//example.com/next", "/next"),
+      ("?page=2&q=中 文", "/a/b/index?page=2&q=%E4%B8%AD%20%E6%96%87"),
+      ("#章节", "/a/b/index?old=1"),
+      (" 中文 page/a%2fb ", "/a/b/%E4%B8%AD%E6%96%87%20page/a%2Fb"),
+    ] {
+    assert_eq(@url.resolve_html(base, href).key(), base.origin() + key)
+  }
+  for
+    href in [
+      "mailto:hello@example.com", "//中文.example/path", "foo%xy", "back\\slash",
+    ] {
+    assert_true(
+      try @url.resolve_html(base, href) catch {
+        _ => true
+      } noraise {
+        _ => false
+      },
+    )
+  }
+}

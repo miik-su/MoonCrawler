@@ -16,7 +16,7 @@ pub impl Parser for HtmlParser with fn parse(_self, response) {
 
 ///|
 fn link(base : @url.Url, value : String) -> String? {
-  try @url.resolve(base, value).key() catch {
+  try @url.resolve_html(base, value).key() catch {
     _ => None
   } noraise {
     s => Some(s)
@@ -116,7 +116,7 @@ fn extract_document(
   for i in 0..<doc.nodes.length() {
     if doc.get_tag_name(i) == Some("base") {
       if doc.get_attribute(i, "href") is Some(href) {
-        base = @url.resolve(response.url, href) catch { _ => response.url }
+        base = @url.resolve_html(response.url, href) catch { _ => response.url }
         break
       }
     }
@@ -128,6 +128,9 @@ fn extract_document(
   let mut title = ""
   let mut description = ""
   let mut canonical = ""
+  let mut links_seen = 0
+  let mut links_invalid = 0
+  let mut images_found = 0
   let metadata : Map[String, String] = { "content_type": ct }
   for i in 0..<doc.nodes.length() {
     match doc.get_tag_name(i) {
@@ -139,18 +142,26 @@ fn extract_document(
         let rel = doc.get_attribute(i, "rel").unwrap_or("").to_lower()
         if !has_rel(rel, "nofollow") {
           if doc.get_attribute(i, "href") is Some(href) {
-            add_unique(links, seen_links, link(base, href))
+            links_seen += 1
+            let candidate = link(base, href)
+            if candidate is None {
+              links_invalid += 1
+            }
+            add_unique(links, seen_links, candidate)
           }
         }
       }
       Some("img") =>
         if doc.get_attribute(i, "src") is Some(src) {
+          images_found += 1
           add_unique(images, seen_images, link(base, src))
         }
       Some("meta") =>
         if doc.get_attribute(i, "name") is Some(name) &&
           doc.get_attribute(i, "content") is Some(content) {
-          metadata[name.to_lower()] = content
+          if !name.to_lower().has_prefix("crawl.discovery.") {
+            metadata[name.to_lower()] = content
+          }
           if name.to_lower() == "description" {
             description = content
           }
@@ -163,6 +174,15 @@ fn extract_document(
         }
       _ => ()
     }
+  }
+  if links_seen > 0 {
+    metadata["crawl.discovery.links_seen"] = links_seen.to_string()
+    metadata["crawl.discovery.links_resolved"] = (links_seen - links_invalid).to_string()
+    metadata["crawl.discovery.links_invalid"] = links_invalid.to_string()
+    metadata["crawl.discovery.links_unique"] = links.length().to_string()
+  }
+  if images_found > 0 {
+    metadata["crawl.discovery.images_found"] = images_found.to_string()
   }
   let text = StringBuilder()
   let stack : Array[Int32] = [doc.body_element]

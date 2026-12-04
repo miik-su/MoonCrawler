@@ -13,6 +13,8 @@ pub fn parse(String) -> Url raise UrlError
 
 pub fn resolve(Url, String) -> Url raise UrlError
 
+pub fn resolve_html(Url, String) -> Url raise UrlError
+
 // Errors
 #derive(@debug.Debug)
 pub suberror UrlError {
