@@ -2,4 +2,5 @@ import {
   "moonbitlang/core/string",
   "moonbitlang/core/debug",
   "moonbitlang/core/json",
+  "moonbitlang/core/encoding/utf8",
 }

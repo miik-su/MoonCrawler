@@ -201,6 +201,36 @@ pub fn resolve(base : Url, reference : String) -> Url raise UrlError {
 }
 
 ///|
+/// Resolve an HTML href/src against an HTTP base. Encode path/query spaces and
+/// non-ASCII UTF-8 bytes, preserving delimiters and existing escapes. The
+/// existing authority and scheme checks still apply.
+pub fn resolve_html(base : Url, reference : String) -> Url raise UrlError {
+  let input = reference.trim(chars=" \t\r\n\u000c")
+  guard input.length() <= 8192 else {
+    raise Invalid("HTML reference exceeds 8192 code units")
+  }
+  let hex_digits = "0123456789ABCDEF"
+  let out = StringBuilder()
+  for byte in @utf8.encode(input.to_owned()) {
+    let n = byte.to_int()
+    if n == 35 {
+      break
+    }
+    if n < 32 || n == 127 || n == 92 {
+      raise Invalid("HTML reference contains a control character or backslash")
+    }
+    if n == 32 || n >= 128 || n == 34 || n == 60 || n == 62 || n == 96 {
+      out.write_char('%')
+      out.write_string(hex_digits[n / 16:n / 16 + 1].to_owned())
+      out.write_string(hex_digits[n % 16:n % 16 + 1].to_owned())
+    } else {
+      out.write_char(n.unsafe_to_char())
+    }
+  }
+  resolve(base, out.to_string())
+}
+
+///|
 pub fn allowed(
   url : Url,
   hosts : Array[String],
