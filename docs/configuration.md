@@ -50,3 +50,11 @@ release admission and requeue their task. Delayed redirects are already durable.
 Errors in a page are persisted in its Task and may produce a terminal failure while
 the job continues. Invalid configuration, seed safety failures and storage failures
 cause command failure. status/stats shows saved states, not a live process health probe.
+
+## Link discovery budgets
+
+The Engine accepts `max_links_per_page` (default 10000), `max_image_previews`
+(default 100), and `max_page_record_bytes` (default 4194304).
+Link and image counts allow 0 through 10000. The record limit allows 1 through
+4194304 bytes. Schema 2 configurations and checkpoints with missing keys receive
+these defaults when loaded. See [link discovery](link-discovery.md).

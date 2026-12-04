@@ -7,7 +7,7 @@ and performance verification remain release gates.
 | Area | Implemented profile / limit |
 | --- | --- |
 | Runtime | Native; 0.3.0 focused verification passed on Windows 2022, Ubuntu 24.04 and macOS 15 at the recorded source revision |
-| URL | ASCII HTTP(S), punycode IDNs, IPv4/DNS, 8192 code units; query retained by default |
+| URL | Strict ASCII HTTP(S) input, punycode IDNs and IPv4/DNS; HTML references encode spaces and Unicode path/query bytes before URL validation |
 | Normalization | host/scheme case, default ports, fragments, dot segments, unreserved escapes; preserves query order and reserved escapes |
 | Network | public IPv4, ports 80/443; private, metadata, loopback, special-use and ambiguous numeric forms blocked |
 | Development | explicit `allow_loopback` permits loopback and nonstandard localhost/127.0.0.1 ports; private LAN stays blocked |
@@ -18,7 +18,7 @@ and performance verification remain release gates.
 | Robots failures | 4xx except 429 allow; network/429/5xx fail closed with bounded task retries; cooldown >=5 minutes and honors Retry-After up to 24h; valid rule denies are terminal |
 | Robots extensions | Crawl-delay ignored; configure host delay. Percent-encoded wildcard matching is conservative |
 | HTML | Exact `text/html` or `application/xhtml+xml` (case-insensitive, parameters excluded); both use HTML5 DOM. Optional tag/class/ID/attribute-presence extraction by API |
-| Resource bounds | body default 2 MiB; parser 512K UTF-16 units, 4096 '<' preflight, 100K nodes after construction, 10K links/images each; retained page/metadata serialized defaults 128/16 MiB, not RSS limits |
+| Resource bounds | body default 2 MiB; parser 512K UTF-16 units, 4096 '<' preflight, 100K nodes after construction; Engine defaults to 10K links, 100 image references and 4 MiB JSON per page; retained page/metadata serialized defaults 128/16 MiB |
 | Frontier | default 1000 discovered tasks total, including terminal states; rejects excess discovery as backpressure |
 | Scheduler | worker and host slots, request-start spacing including Robots/redirects; host limits enable multi-site progress |
 | Storage | locked trusted directory; incremental batches and segmented checkpoints; 16 MiB per record; aggregate above 64 MiB tested |

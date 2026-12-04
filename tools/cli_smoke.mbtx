@@ -5,6 +5,7 @@ import {
   "moonbitlang/async@0.22.5/http",
   "moonbitlang/async@0.22.5/socket",
   "moonbitlang/async@0.22.5/shell",
+  "moonbitlang/core/json",
 }
 ----
 
@@ -32,6 +33,13 @@ async fn main {
   let ns = " xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'"
   let requests : Array[String] = []
   let mut revalidated = 0
+  let remediation_links = [
+    ("next.html", "/docs/next.html"), ("./another", "/docs/another"),
+    ("../up", "/up"), ("../../top", "/top"), ("/root", "/root"),
+    ("?page=2", "/docs/?page=2"), ("\u4e2d\u6587", "/docs/%E4%B8%AD%E6%96%87"),
+    ("space page", "/docs/space%20page"), ("a%2Fb", "/docs/a%2Fb"),
+    ("parent#fragment", "/docs/parent"),
+  ]
   @async.with_task_group(group => {
     let serving = group.spawn(() => {
       server.run_forever((request, _reader, conn) => {
@@ -44,6 +52,27 @@ async fn main {
           return
         }
         let body = match request.path {
+          "/remediation/index" => {
+            let html = StringBuilder()
+            html.write_string("<base href='../docs/'>")
+            for image in 0..<1000 {
+              html.write_string("<img src='/preview/\{image}.png'>")
+            }
+            for (href, _) in remediation_links {
+              html.write_string("<a href='\{href}'>child</a>")
+            }
+            html.to_string()
+          }
+          "/docs/parent" => "<a href='../deep/leaf'>leaf</a>"
+          "/over-budget" => "<a href='/under-budget'>child</a><p>" + "x".repeat(2048) + "</p>"
+          "/image-budget" => {
+            let html = StringBuilder()
+            for i in 0..<20 {
+              html.write_string("<img src='/preview/\{i}/" + "x".repeat(80) + ".png'>")
+            }
+            html.write_string("<a href='/under-budget'>child</a>")
+            html.to_string()
+          }
           "/robots.txt" => "User-agent: *\nDisallow: /private\nDisallow: /maps/blocked\nSitemap: " + url + "sitemap.xml"
           "/sitemap.xml" => "<sitemapindex" + ns + "><sitemap><loc>" + url + "maps/urls.xml</loc></sitemap></sitemapindex>"
           "/maps/urls.xml" => "<urlset" + ns + "><url><loc>" + url + "maps/page</loc></url><url><loc>" + url + "maps/page</loc></url><url><loc>" + url + "maps/blocked</loc></url><url><loc>" + url + "outside</loc></url><url><loc>https://example.com/page</loc></url></urlset>"
@@ -91,7 +120,65 @@ async fn main {
     assert_true(requests.contains("/maps/page"))
     assert_false(requests.contains("/maps/blocked"))
     assert_false(requests.contains("/outside"))
+    for limit in [0, 1, 10, 100, 1000] {
+      let job = dir + "/image-limit-\{limit}"
+      let config_path = job + ".json"
+      @fs.write_file(config_path, config.replace(
+        old="\"max_image_previews\": 100", new="\"max_image_previews\": \{limit}",
+      ))
+      let crawl = cli(["crawl", config_path, job, url + "remediation/index"])
+      assert_true(crawl.contains("saved 12 pages"), msg=crawl)
+      let report = cli(["stats", job, "--discovery"])
+      guard @json.parse(report) is Object(row) && row.get("discovery") is Some(Object(discovery)) else {
+        fail(report)
+      }
+      assert_eq(discovery.get("images_retained"), Some(Json::number(limit.to_double())))
+      assert_eq(discovery.get("links_enqueued"), Some(Json::number(11.0)))
+      let exported = job + ".jsonl"
+      ignore(cli(["export", job, exported]))
+      let jsonl = @fs.read_file(exported).text()
+      for (_, path) in remediation_links {
+        assert_true(jsonl.contains("\"url\":" + @json.to_json(url + path[1:].to_owned()).stringify()), msg=path)
+      }
+      assert_true(jsonl.contains("/deep/leaf"))
+    }
+    assert_false(requests.any(path => path.has_prefix("/preview/")))
+    for (key, old, value, field, count) in [
+      ("max_links_per_page", 10000, 2, "links_truncated", 1),
+      ("max_pages", 1000, 2, "links_capacity_limited", 9),
+      ("max_depth", 3, 0, "links_depth_limited", 10),
+    ] {
+      let job = dir + "/limit-" + key
+      let path = job + ".json"
+      @fs.write_file(path, config.replace(old="\"\{key}\": \{old}", new="\"\{key}\": \{value}"))
+      cli(["crawl", path, job, url + "remediation/index"]) |> ignore
+      let report = cli(["stats", job, "--discovery"])
+      guard @json.parse(report) is Object(row) && row.get("discovery") is Some(Object(discovery)) else {
+        fail(report)
+      }
+      assert_eq(discovery.get(field), Some(Json::number(count.to_double())))
+    }
+    let small = dir + "/small.json"
+    @fs.write_file(small, config.replace(
+      old="\"max_page_record_bytes\": 4194304", new="\"max_page_record_bytes\": 1200",
+    ))
+    let image_budget_job = dir + "/image-budget-job"
+    let image_budget = cli(["crawl", small, image_budget_job, url + "image-budget"])
+    assert_true(image_budget.contains("saved 2 pages"), msg=image_budget)
+    let image_stats = cli(["stats", image_budget_job, "--discovery"])
+    assert_true(image_stats.contains("\"images_retained\": 0"), msg=image_stats)
+    assert_true(image_stats.contains("\"images_truncated\": 1"), msg=image_stats)
+    let small_job = dir + "/small-job"
+    let small_result = cli(["crawl", small, small_job, url + "over-budget"])
+    assert_true(small_result.contains("saved 1 pages"), msg=small_result)
+    let small_status = cli(["status", small_job])
+    assert_true(small_status.contains("max_page_record_bytes"), msg=small_status)
+    ignore(cli(["export", small_job, dir + "/small-export.jsonl"]))
+    assert_true(@fs.read_file(dir + "/small-export.jsonl").text().contains("/under-budget"))
+    let small_request_count = requests.length()
+    assert_true(cli(["resume", small_job]).contains("saved 1 pages"))
+    assert_eq(requests.length(), small_request_count)
     serving.cancel()
   })
-  println("CLI smoke passed: crawl/resume/export 2 pages; JSON stats and Prometheus snapshot checked; conditional GET 304 preserved output; Robots Sitemap saved 1 allowed page")
+  println("CLI smoke passed: crawl/resume/export; conditional GET; Robots Sitemap; 10 relative targets and a grandchild at five image limits; link, depth and task limits reported; oversized parent retained its child across reopen")
 }

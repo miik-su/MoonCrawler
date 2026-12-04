@@ -62,6 +62,9 @@ pub(all) struct Config {
   robots_cache_capacity : Int32
   max_total_page_bytes : Int32
   max_total_metadata_bytes : Int32
+  max_links_per_page : Int32
+  max_image_previews : Int32
+  max_page_record_bytes : Int32
 }
 pub fn Config::accepts(Self, Request) -> Bool
 pub fn Config::default() -> Self
