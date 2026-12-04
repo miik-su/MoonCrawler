@@ -14,6 +14,8 @@
    不包含站点 URL 或正文。恢复到较早检查点时数值可能下降，因此均为 gauge。
    命令通过标准输出交付一次快照；实时请求指标仍通过 Engine API 或 CLI 的 JSON 指标查看。
    [Prometheus 文本格式](https://prometheus.io/docs/instrumenting/exposition_formats/)
+   作业结束后，`stats JOBDIR --discovery` 汇总已保存页面的发现与拒绝原因。
+   链接、图片引用与页面记录各有独立上限。[链接发现说明](link-discovery.md)
 4. `pause` 是协作请求。在途请求可能继续，等待原进程退出后再运行
    `resume` 或 `export`。续跑会读取同一作业的持久化配置和状态。
 5. 将 JSONL 导出到新的输出路径。导出过程中出错可能留下部分输出，

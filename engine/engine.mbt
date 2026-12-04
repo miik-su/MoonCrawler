@@ -340,8 +340,8 @@ async fn Engine::execute(self : Engine, lease : @core.Task) -> Unit {
     self.transfers.fetched += 1
     @pipeline.run(self.parser.parse(response), self.processors)
   }
-  // Link discovery and page insertion occur before completing the task and snapshotting.
-  // Filtered pages also suppress discovery, making pipeline rejection predictable.
+  // Pipeline rejection still suppresses discovery. An accepted page's child
+  // tasks are checkpointed even if its payload exceeds the storage budget.
   if processed is Some(page) {
     if page.url != response.url.key() {
       raise @core.Protocol("processor changed page identity")
@@ -354,27 +354,24 @@ async fn Engine::execute(self : Engine, lease : @core.Task) -> Unit {
         self.transfers.identical += 1
       }
     }
-    self.ledger.commit(self.config, [page])
+    let page = self.discover_page(page, lease)
+    let page = try {
+      self.ledger.commit(self.config, [page])
+      page
+    } catch {
+      @core.Capacity(_) if !page.images.is_empty() => {
+        let page = { ..page, images: [], }
+        page.metadata["crawl.discovery.images_retained"] = "0"
+        page.metadata["crawl.discovery.images_truncated"] = "true"
+        self.ledger.commit(self.config, [page])
+        page
+      }
+      err => raise err
+    }
     if self.streaming is None {
       self.pages[page.url] = page
     }
     self.changed_pages[page.url] = page
-    let nofollow = page.metadata.get("robots").unwrap_or("").to_lower()
-    if !nofollow.contains("nofollow") && !nofollow.contains("none") {
-      for link in page.links {
-        let url = @url.parse(link) catch { _ => continue }
-        @security.check_url(url, self.config) catch {
-          _ => continue
-        }
-        let request : @core.Request = {
-          url,
-          depth: lease.request.depth + 1,
-          priority: lease.request.priority,
-          source: page.url,
-        }
-        ignore(self.frontier.enqueue(request, @clock.epoch_ms()))
-      }
-    }
   }
   self.frontier.complete(lease)
 }
@@ -430,6 +427,8 @@ async fn Engine::worker(self : Engine, should_stop : async () -> Bool) -> Unit {
             )
           @core.Policy(message) =>
             self.frontier.skip(lease, SkippedByPolicy, message)
+          @core.Capacity(message) =>
+            self.frontier.fail(lease, @clock.epoch_ms(), "capacity: " + message)
           @core.Network(_) | @async.TimeoutError =>
             self.frontier.fail(
               lease,

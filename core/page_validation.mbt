@@ -46,8 +46,8 @@ pub fn validate_page(
   }
   let bytes = @utf8.encode(@json.to_json(page).stringify()).length()
   let metadata = @utf8.encode(@json.to_json(page.metadata).stringify()).length()
-  if bytes > 4194304 {
-    raise Capacity("single page exceeds 4 MiB")
+  if bytes > config.max_page_record_bytes {
+    raise Capacity("single page exceeds max_page_record_bytes")
   }
   (bytes, metadata)
 }

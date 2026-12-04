@@ -1,7 +1,7 @@
 ///|
 fn usage() -> Unit {
   println(
-    "MoonCrawler 0.3.0\n  init CONFIG.json\n  validate CONFIG.json\n  crawl CONFIG.json JOBDIR SEED [SEED ...]\n  crawl-sitemap CONFIG.json JOBDIR SITEMAP_URL\n  crawl-robots CONFIG.json JOBDIR SITE_URL\n  recrawl CONFIG.json NEW_JOBDIR PREVIOUS_JOBDIR SEED [SEED ...]\n  resume JOBDIR\n  resume-recrawl JOBDIR PREVIOUS_JOBDIR\n  pause JOBDIR\n  status JOBDIR\n  stats JOBDIR [--prometheus]\n  export JOBDIR OUTPUT.jsonl",
+    "MoonCrawler 0.3.0\n  init CONFIG.json\n  validate CONFIG.json\n  crawl CONFIG.json JOBDIR SEED [SEED ...]\n  crawl-sitemap CONFIG.json JOBDIR SITEMAP_URL\n  crawl-robots CONFIG.json JOBDIR SITE_URL\n  recrawl CONFIG.json NEW_JOBDIR PREVIOUS_JOBDIR SEED [SEED ...]\n  resume JOBDIR\n  resume-recrawl JOBDIR PREVIOUS_JOBDIR\n  pause JOBDIR\n  status JOBDIR\n  stats JOBDIR [--prometheus|--discovery]\n  export JOBDIR OUTPUT.jsonl",
   )
 }
 
@@ -165,12 +165,16 @@ async fn dispatch(args : Array[String]) -> Unit {
       println("pause requested; in-flight tasks will drain")
     }
     "status" | "stats" => {
+      if args[1] == "stats" && args.length() == 4 && args[3] == "--discovery" {
+        print_discovery_stats(args[2])
+        return
+      }
       let prometheus = args[1] == "stats" &&
         args.length() == 4 &&
         args[3] == "--prometheus"
       guard args.length() == 3 || prometheus else {
         raise @core.Invalid(
-          "expected status JOBDIR or stats JOBDIR [--prometheus]",
+          "expected status JOBDIR or stats JOBDIR [--prometheus|--discovery]",
         )
       }
       let (saved, count) = saved_job(args[2])

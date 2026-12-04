@@ -35,11 +35,37 @@ pub fn Frontier::enqueue(
   request : @core.Request,
   now : Int64,
 ) -> Bool {
+  self.enqueue_result(request, now) == Enqueued
+}
+
+///|
+#derive(Eq)
+pub(all) enum EnqueueResult {
+  Enqueued
+  Duplicate
+  OutOfScope
+  DepthExceeded
+  CapacityReached
+}
+
+///|
+pub fn Frontier::enqueue_result(
+  self : Frontier,
+  request : @core.Request,
+  now : Int64,
+) -> EnqueueResult {
   let key = request.url.key(include_query=self.config.include_query)
-  if !self.config.accepts(request) ||
-    self.tasks.contains(key) ||
-    self.tasks.length() >= self.config.max_pages {
-    return false
+  if request.depth > self.config.max_depth {
+    return DepthExceeded
+  }
+  if !self.config.accepts(request) {
+    return OutOfScope
+  }
+  if self.tasks.contains(key) {
+    return Duplicate
+  }
+  if self.tasks.length() >= self.config.max_pages {
+    return CapacityReached
   }
   self.tasks[key] = {
     request,
@@ -56,7 +82,7 @@ pub fn Frontier::enqueue(
   self.dirty[key] = self.tasks[key]
   self.delayed.push((-now, key, 0))
   self.unfinished += 1
-  true
+  Enqueued
 }
 
 ///|

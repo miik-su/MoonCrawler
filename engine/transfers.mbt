@@ -7,6 +7,7 @@ priv struct Transfers {
   mut fetched : Int64
   mut revalidated : Int64
   mut identical : Int64
+  discovery : Map[String, Int64]
 }
 
 ///|
@@ -19,6 +20,7 @@ fn Transfers::new() -> Transfers {
     fetched: 0L,
     revalidated: 0L,
     identical: 0L,
+    discovery: {},
   }
 }
 
@@ -33,6 +35,9 @@ pub fn Engine::metrics(self : Engine) -> Json {
     sum
   }
   {
+    "discovery": Json::object(
+      t.discovery.map((_, value) => Json::number(value.to_double())),
+    ),
     "requests_started": Json::number(t.started.to_double()),
     "requests_failed": Json::number(t.failed.to_double()),
     "task_retries_started": Json::number(retries.to_double()),

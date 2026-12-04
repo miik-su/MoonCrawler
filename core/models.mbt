@@ -102,6 +102,9 @@ pub(all) struct Config {
   robots_cache_capacity : Int32
   max_total_page_bytes : Int32
   max_total_metadata_bytes : Int32
+  max_links_per_page : Int32
+  max_image_previews : Int32
+  max_page_record_bytes : Int32
 }
 
 ///|
@@ -132,11 +135,23 @@ pub fn Config::default() -> Config {
     robots_cache_capacity: 256,
     max_total_page_bytes: 134217728,
     max_total_metadata_bytes: 16777216,
+    max_links_per_page: 10000,
+    max_image_previews: 100,
+    max_page_record_bytes: 4194304,
   }
 }
 
 ///|
 pub fn Config::validate(self : Config) -> Unit raise CrawlError {
+  if self.max_links_per_page < 0 ||
+    self.max_links_per_page > 10000 ||
+    self.max_image_previews < 0 ||
+    self.max_image_previews > 10000 {
+    raise Invalid("invalid per-page link or image limit")
+  }
+  if self.max_page_record_bytes < 1 || self.max_page_record_bytes > 4194304 {
+    raise Invalid("invalid page record byte limit")
+  }
   if self.max_total_page_bytes < 1 ||
     self.max_total_page_bytes > 1073741824 ||
     self.max_total_metadata_bytes < 1 ||

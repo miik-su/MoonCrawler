@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — link discovery remediation
+
+- Resolve static HTML references with UTF-8 percent encoding for Unicode and spaces.
+- Configure link, image-reference and page-record limits independently.
+- Preserve discovered child tasks when a parent page exceeds its storage budget.
+- Report discovery and queue outcomes through saved page metadata and CLI statistics.
+
 ## 0.3.0
 
 - Synchronize the Linux job directory at record publication. Add bounded compiler coverage feedback and isolated virtual power-cut checks.

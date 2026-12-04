@@ -31,3 +31,49 @@ fn print_job_metrics(
     println("\{name} \{value}")
   }
 }
+
+///|
+async fn print_discovery_stats(directory : String) -> Unit {
+  let reader = @storage.PageReader::open(directory)
+  defer reader.close()
+  let fields = [
+    "links_seen", "links_resolved", "links_invalid", "links_unique", "links_enqueued",
+    "links_duplicate", "links_invalid_candidate", "links_out_of_scope", "links_security_rejected",
+    "links_depth_limited", "links_capacity_limited", "links_truncated", "images_found",
+    "images_retained", "images_truncated",
+  ]
+  let totals = Map::from_array(fields.map(field => (field, 0L)))
+  let mut with_diagnostics = 0
+  reader.visit_pages(page => {
+    let mut observed = false
+    for field in fields {
+      if page.metadata.get("crawl.discovery." + field) is Some(value) {
+        observed = true
+        let count = if field.has_suffix("_truncated") {
+          if value == "true" {
+            1L
+          } else {
+            0L
+          }
+        } else {
+          @string.parse_int64(value).clamp(min=0L, max=10000L) catch {
+            _ => 0L
+          }
+        }
+        totals[field] = totals[field] + count
+      }
+    }
+    if observed {
+      with_diagnostics += 1
+    }
+  })
+  println(
+    Json::object({
+      "saved_pages": @json.to_json(reader.page_count()),
+      "pages_with_discovery": @json.to_json(with_diagnostics),
+      "discovery": Json::object(
+        totals.map((_, count) => Json::number(count.to_double())),
+      ),
+    }).stringify(indent=2),
+  )
+}
