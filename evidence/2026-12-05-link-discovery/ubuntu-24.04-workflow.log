@@ -1,0 +1,59 @@
+2026-12-04T13:26:15.2349423Z ##[group]Run moon update
+2026-12-04T13:26:15.2349802Z moon update
+2026-12-04T13:26:15.2387752Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:26:15.2387965Z ##[endgroup]
+2026-12-04T13:26:16.2757782Z Registry index cloned successfully
+2026-12-04T13:26:16.5294811Z Symbols updated successfully
+2026-12-04T13:26:16.5332012Z ##[group]Run moon check --target native --deny-warn
+2026-12-04T13:26:16.5332324Z moon check --target native --deny-warn
+2026-12-04T13:26:16.5370286Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:26:16.5370501Z ##[endgroup]
+2026-12-04T13:26:16.5501069Z Downloading moonbitlang/async@0.22.5
+2026-12-04T13:26:16.5501764Z Downloading moonbitlang/x@0.5.7
+2026-12-04T13:26:16.5503671Z Downloading moonbit-community/html@0.2.4
+2026-12-04T13:26:17.8275679Z Finished. moon: ran 100 tasks, now up to date
+2026-12-04T13:26:17.8330037Z ##[group]Run moon build cmd/mooncrawler examples/offline --target native --deny-warn
+2026-12-04T13:26:17.8330559Z moon build cmd/mooncrawler examples/offline --target native --deny-warn
+2026-12-04T13:26:17.8370017Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:26:17.8370258Z ##[endgroup]
+2026-12-04T13:26:23.5497595Z /home/runner/work/MoonCrawler/MoonCrawler/.mooncakes/moonbitlang/async/src/internal/event_loop/thread_pool.c: In function ‘cancellation_signal_handler’:
+2026-12-04T13:26:23.5499569Z /home/runner/work/MoonCrawler/MoonCrawler/.mooncakes/moonbitlang/async/src/internal/event_loop/thread_pool.c:471:5: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+2026-12-04T13:26:23.5500729Z   471 |     write(pool.notify_send, &data, sizeof(data));
+2026-12-04T13:26:23.5501037Z       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-04T13:26:23.5501296Z Finished. moon: ran 111 tasks, now up to date
+2026-12-04T13:26:23.5501601Z Artifacts:
+2026-12-04T13:26:23.5502055Z   miik-su/mooncrawler/cmd/mooncrawler   native  /home/runner/work/MoonCrawler/MoonCrawler/_build/native/debug/build/cmd/mooncrawler/mooncrawler.exe
+2026-12-04T13:26:23.5502828Z   miik-su/mooncrawler/examples/offline  native  /home/runner/work/MoonCrawler/MoonCrawler/_build/native/debug/build/examples/offline/offline.exe
+2026-12-04T13:26:23.5624019Z ##[group]Run moon fmt --check
+2026-12-04T13:26:23.5624290Z moon fmt --check
+2026-12-04T13:26:23.5661334Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:26:23.5661551Z ##[endgroup]
+2026-12-04T13:26:23.8389166Z Finished. moon: ran 128 tasks, now up to date
+2026-12-04T13:26:23.8421933Z ##[group]Run moon info --target native
+2026-12-04T13:26:23.8422212Z moon info --target native
+2026-12-04T13:26:23.8459619Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:26:23.8459841Z ##[endgroup]
+2026-12-04T13:26:24.4169707Z Finished. moon: ran 49 tasks, now up to date
+2026-12-04T13:26:24.4260500Z ##[group]Run git diff --exit-code -- '*.mbti'
+2026-12-04T13:26:24.4260808Z git diff --exit-code -- '*.mbti'
+2026-12-04T13:26:24.4298395Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:26:24.4298770Z ##[endgroup]
+2026-12-04T13:26:24.4492880Z ##[group]Run moon test core/scope_test.mbt core/migration_test.mbt frontier/redirect_test.mbt robots/capacity_test.mbt security/boundary_test.mbt fuzz/corpus_test.mbt --target native
+2026-12-04T13:26:24.4494066Z moon test core/scope_test.mbt core/migration_test.mbt frontier/redirect_test.mbt robots/capacity_test.mbt security/boundary_test.mbt fuzz/corpus_test.mbt --target native
+2026-12-04T13:26:24.4531775Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:26:24.4531994Z ##[endgroup]
+2026-12-04T13:26:27.3435867Z /home/runner/work/MoonCrawler/MoonCrawler/.mooncakes/moonbitlang/async/src/internal/event_loop/thread_pool.c: In function ‘cancellation_signal_handler’:
+2026-12-04T13:26:27.3437577Z /home/runner/work/MoonCrawler/MoonCrawler/.mooncakes/moonbitlang/async/src/internal/event_loop/thread_pool.c:471:5: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+2026-12-04T13:26:27.3439109Z   471 |     write(pool.notify_send, &data, sizeof(data));
+2026-12-04T13:26:27.3439513Z       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-04T13:26:27.3658619Z Total tests: 6, passed: 6, failed: 0.
+2026-12-04T13:26:27.3705906Z ##[group]Run moon test engine/policy_test.mbt engine/fairness_test.mbt engine/robots_limits_test.mbt engine/failure_test.mbt storage/journal_test.mbt storage/file_safety_test.mbt --target native
+2026-12-04T13:26:27.3706900Z moon test engine/policy_test.mbt engine/fairness_test.mbt engine/robots_limits_test.mbt engine/failure_test.mbt storage/journal_test.mbt storage/file_safety_test.mbt --target native
+2026-12-04T13:26:27.3744746Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:26:27.3744967Z ##[endgroup]
+2026-12-04T13:26:30.0559101Z Total tests: 6, passed: 6, failed: 0.
+2026-12-04T13:26:30.0605521Z ##[group]Run moon run tools/readiness_evidence.mbtx
+2026-12-04T13:26:30.0605843Z moon run tools/readiness_evidence.mbtx
+2026-12-04T13:26:30.0643293Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:26:30.0643677Z ##[endgroup]
+2026-12-04T13:26:55.9087231Z Readiness evidence recorded for 144ec44176a770b92c3f11c885af358772556795

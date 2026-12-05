@@ -32,3 +32,4 @@ MoonBit 调用方需补上新字段，或基于 `Config::default()` 构造。
 
 用 `moon run tools/cli_smoke.mbtx` 运行回环递归回归。用例覆盖 Unicode
 路径、空格、查询和图片引用限制，并核对导出、作业重开和任务边界。
+[三平台回归结果和原始日志](../evidence/2026-12-05-link-discovery/README.md)

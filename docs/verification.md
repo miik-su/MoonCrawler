@@ -1,5 +1,11 @@
 # Focused verification
 
+## Link discovery remediation
+
+[Three-platform regression results and raw output](../evidence/2026-12-05-link-discovery/README.md)
+cover HTML relative references, image budgets, recursive crawling and persisted
+child tasks when a parent page exceeds its record budget.
+
 ## November acceptance on MoonBit RC1
 
 [Three-platform results and original step output](../evidence/2026-11-29-rc1-acceptance/README.md)
