@@ -1,0 +1,178 @@
+2026-12-04T13:25:58.8761917Z ##[group]Run moon update
+2026-12-04T13:25:58.8762103Z moon update
+2026-12-04T13:25:58.8788596Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-04T13:25:58.8788790Z ##[endgroup]
+2026-12-04T13:26:06.4601986Z Registry index cloned successfully
+2026-12-04T13:26:08.2679796Z Symbols updated successfully
+2026-12-04T13:26:08.3373719Z ##[group]Run moon check --target native --deny-warn
+2026-12-04T13:26:08.3373967Z moon check --target native --deny-warn
+2026-12-04T13:26:08.3397085Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-04T13:26:08.3397283Z ##[endgroup]
+2026-12-04T13:26:08.4790877Z Downloading moonbit-community/html@0.2.4
+2026-12-04T13:26:08.4797029Z Downloading moonbitlang/x@0.5.7
+2026-12-04T13:26:08.4801200Z Downloading moonbitlang/async@0.22.5
+2026-12-04T13:26:09.6854923Z Finished. moon: ran 100 tasks, now up to date
+2026-12-04T13:26:09.7560547Z ##[group]Run moon build cmd/mooncrawler examples/offline --target native --deny-warn
+2026-12-04T13:26:09.7560925Z moon build cmd/mooncrawler examples/offline --target native --deny-warn
+2026-12-04T13:26:09.7583067Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-04T13:26:09.7583258Z ##[endgroup]
+2026-12-04T13:26:20.8374631Z watch_kqueue.c
+2026-12-04T13:26:20.8374944Z watch_inotify.c
+2026-12-04T13:26:20.8375109Z stub.c
+2026-12-04T13:26:20.8375242Z stub.c
+2026-12-04T13:26:20.8375379Z watch_windows.c
+2026-12-04T13:26:20.8375517Z dir.c
+2026-12-04T13:26:20.8375661Z stub.c
+2026-12-04T13:26:20.8375796Z epoll.c
+2026-12-04T13:26:20.8375924Z io_unix.c
+2026-12-04T13:26:20.8376318Z event_bus.c
+2026-12-04T13:26:20.8376454Z kqueue.c
+2026-12-04T13:26:20.8376585Z iocp.c
+2026-12-04T13:26:20.8376715Z io_windows.c
+2026-12-04T13:26:20.8376863Z fs.c
+2026-12-04T13:26:20.8377381Z D:\a\MoonCrawler\MoonCrawler\.mooncakes\moonbitlang\async\src\internal\event_loop\fs.c(32): warning C4005: 'EINVAL': macro redefinition
+2026-12-04T13:26:20.8378056Z C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\errno.h(78): note: see previous definition of 'EINVAL'
+2026-12-04T13:26:20.8378462Z process.c
+2026-12-04T13:26:20.8378603Z signal.c
+2026-12-04T13:26:20.8378735Z stdio.c
+2026-12-04T13:26:20.8378864Z thread_pool.c
+2026-12-04T13:26:20.8379010Z unix.c
+2026-12-04T13:26:20.8379145Z stub.c
+2026-12-04T13:26:20.8379286Z stub.c
+2026-12-04T13:26:20.8379421Z stub.c
+2026-12-04T13:26:20.8379554Z windows.c
+2026-12-04T13:26:20.8379689Z stub.c
+2026-12-04T13:26:20.8379826Z local_zone_native.c
+2026-12-04T13:26:20.8379982Z c_buffer.c
+2026-12-04T13:26:20.8380117Z socket.c
+2026-12-04T13:26:20.8380255Z epoll.c
+2026-12-04T13:26:20.8380387Z dir.c
+2026-12-04T13:26:20.8380519Z env.c
+2026-12-04T13:26:20.8380651Z backtrace.c
+2026-12-04T13:26:20.8380827Z event_bus.c
+2026-12-04T13:26:20.8381006Z io_unix.c
+2026-12-04T13:26:20.8381136Z fd_util.c
+2026-12-04T13:26:20.8381276Z kqueue.c
+2026-12-04T13:26:20.8381409Z openssl.c
+2026-12-04T13:26:20.8381544Z io_windows.c
+2026-12-04T13:26:20.8381678Z iocp.c
+2026-12-04T13:26:20.8381797Z fs.c
+2026-12-04T13:26:20.8381926Z process.c
+2026-12-04T13:26:20.8382054Z runtime.c
+2026-12-04T13:26:20.8382183Z schannel.c
+2026-12-04T13:26:20.8382313Z signal.c
+2026-12-04T13:26:20.8382446Z stdio.c
+2026-12-04T13:26:20.8382572Z sync_io.c
+2026-12-04T13:26:20.8382702Z socket.c
+2026-12-04T13:26:20.8382839Z watch_inotify.c
+2026-12-04T13:26:20.8382989Z watch_kqueue.c
+2026-12-04T13:26:20.8383127Z utf.c
+2026-12-04T13:26:20.8383249Z thread_pool.c
+2026-12-04T13:26:20.8383380Z tty.c
+2026-12-04T13:26:20.8383508Z watch_windows.c
+2026-12-04T13:26:20.8384615Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\build\examples\offline\offline.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\build\examples\offline\offline.exp
+2026-12-04T13:26:20.8385837Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\build\cmd\mooncrawler\mooncrawler.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\build\cmd\mooncrawler\mooncrawler.exp
+2026-12-04T13:26:20.8386581Z Finished. moon: ran 111 tasks, now up to date
+2026-12-04T13:26:20.8386809Z Artifacts:
+2026-12-04T13:26:20.8387243Z   miik-su/mooncrawler/cmd/mooncrawler   native  D:\a\MoonCrawler\MoonCrawler\_build\native\debug\build\cmd\mooncrawler\mooncrawler.exe
+2026-12-04T13:26:20.8388018Z   miik-su/mooncrawler/examples/offline  native  D:\a\MoonCrawler\MoonCrawler\_build\native\debug\build\examples\offline\offline.exe
+2026-12-04T13:26:20.9066413Z ##[group]Run moon fmt --check
+2026-12-04T13:26:20.9066626Z moon fmt --check
+2026-12-04T13:26:20.9088194Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-04T13:26:20.9088389Z ##[endgroup]
+2026-12-04T13:26:21.6090323Z Finished. moon: ran 128 tasks, now up to date
+2026-12-04T13:26:21.6905774Z ##[group]Run moon info --target native
+2026-12-04T13:26:21.6906089Z moon info --target native
+2026-12-04T13:26:21.6937494Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-04T13:26:21.6937699Z ##[endgroup]
+2026-12-04T13:26:22.3751312Z Finished. moon: ran 49 tasks, now up to date
+2026-12-04T13:26:22.4487481Z ##[group]Run git diff --exit-code -- '*.mbti'
+2026-12-04T13:26:22.4487822Z git diff --exit-code -- '*.mbti'
+2026-12-04T13:26:22.4509700Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-04T13:26:22.4509895Z ##[endgroup]
+2026-12-04T13:26:22.6812445Z ##[group]Run moon test core/scope_test.mbt core/migration_test.mbt frontier/redirect_test.mbt robots/capacity_test.mbt security/boundary_test.mbt fuzz/corpus_test.mbt --target native
+2026-12-04T13:26:22.6813248Z moon test core/scope_test.mbt core/migration_test.mbt frontier/redirect_test.mbt robots/capacity_test.mbt security/boundary_test.mbt fuzz/corpus_test.mbt --target native
+2026-12-04T13:26:22.6835136Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-04T13:26:22.6835321Z ##[endgroup]
+2026-12-04T13:26:26.8325397Z c_buffer.c
+2026-12-04T13:26:26.8325586Z epoll.c
+2026-12-04T13:26:26.8325709Z dir.c
+2026-12-04T13:26:26.8325832Z env.c
+2026-12-04T13:26:26.8325952Z event_bus.c
+2026-12-04T13:26:26.8326083Z backtrace.c
+2026-12-04T13:26:26.8326214Z io_unix.c
+2026-12-04T13:26:26.8326338Z fd_util.c
+2026-12-04T13:26:26.8326456Z kqueue.c
+2026-12-04T13:26:26.8326576Z fs.c
+2026-12-04T13:26:26.8326696Z openssl.c
+2026-12-04T13:26:26.8326899Z iocp.c
+2026-12-04T13:26:26.8327036Z io_windows.c
+2026-12-04T13:26:26.8327186Z runtime.c
+2026-12-04T13:26:26.8327333Z process.c
+2026-12-04T13:26:26.8327470Z schannel.c
+2026-12-04T13:26:26.8327600Z signal.c
+2026-12-04T13:26:26.8327714Z socket.c
+2026-12-04T13:26:26.8327830Z stdio.c
+2026-12-04T13:26:26.8327947Z sync_io.c
+2026-12-04T13:26:26.8328089Z thread_pool.c
+2026-12-04T13:26:26.8328213Z utf.c
+2026-12-04T13:26:26.8328339Z watch_inotify.c
+2026-12-04T13:26:26.8328475Z watch_kqueue.c
+2026-12-04T13:26:26.8328603Z stub.c
+2026-12-04T13:26:26.8328713Z epoll.c
+2026-12-04T13:26:26.8328826Z tty.c
+2026-12-04T13:26:26.8328943Z watch_windows.c
+2026-12-04T13:26:26.8329072Z io_unix.c
+2026-12-04T13:26:26.8329187Z stub.c
+2026-12-04T13:26:26.8329301Z event_bus.c
+2026-12-04T13:26:26.8329422Z kqueue.c
+2026-12-04T13:26:26.8329535Z fs.c
+2026-12-04T13:26:26.8329937Z D:\a\MoonCrawler\MoonCrawler\.mooncakes\moonbitlang\async\src\internal\event_loop\fs.c(32): warning C4005: 'EINVAL': macro redefinition
+2026-12-04T13:26:26.8330573Z C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\errno.h(78): note: see previous definition of 'EINVAL'
+2026-12-04T13:26:26.8330828Z io_windows.c
+2026-12-04T13:26:26.8330923Z iocp.c
+2026-12-04T13:26:26.8331007Z process.c
+2026-12-04T13:26:26.8331090Z signal.c
+2026-12-04T13:26:26.8331173Z stdio.c
+2026-12-04T13:26:26.8331252Z stub.c
+2026-12-04T13:26:26.8331334Z thread_pool.c
+2026-12-04T13:26:26.8331421Z stub.c
+2026-12-04T13:26:26.8331500Z stub.c
+2026-12-04T13:26:26.8331579Z stub.c
+2026-12-04T13:26:26.8331658Z socket.c
+2026-12-04T13:26:26.8331741Z watch_inotify.c
+2026-12-04T13:26:26.8331836Z watch_kqueue.c
+2026-12-04T13:26:26.8331922Z unix.c
+2026-12-04T13:26:26.8332001Z dir.c
+2026-12-04T13:26:26.8332081Z stub.c
+2026-12-04T13:26:26.8332160Z watch_windows.c
+2026-12-04T13:26:26.8332251Z windows.c
+2026-12-04T13:26:26.8332616Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\core\core.internal_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\core\core.internal_test.exp
+2026-12-04T13:26:26.8333280Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\robots\robots.internal_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\robots\robots.internal_test.exp
+2026-12-04T13:26:26.8333937Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\fuzz\fuzz.internal_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\fuzz\fuzz.internal_test.exp
+2026-12-04T13:26:26.8334601Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\frontier\frontier.internal_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\frontier\frontier.internal_test.exp
+2026-12-04T13:26:26.8335284Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\robots\robots.blackbox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\robots\robots.blackbox_test.exp
+2026-12-04T13:26:26.8337211Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\core\core.blackbox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\core\core.blackbox_test.exp
+2026-12-04T13:26:26.8338368Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\frontier\frontier.blackbox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\frontier\frontier.blackbox_test.exp
+2026-12-04T13:26:26.8339057Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\security\security.internal_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\security\security.internal_test.exp
+2026-12-04T13:26:26.8339747Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\security\security.blackbox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\security\security.blackbox_test.exp
+2026-12-04T13:26:26.8340411Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\fuzz\fuzz.blackbox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\fuzz\fuzz.blackbox_test.exp
+2026-12-04T13:26:26.8607763Z Total tests: 6, passed: 6, failed: 0.
+2026-12-04T13:26:26.9290119Z ##[group]Run moon test engine/policy_test.mbt engine/fairness_test.mbt engine/robots_limits_test.mbt engine/failure_test.mbt storage/journal_test.mbt storage/file_safety_test.mbt --target native
+2026-12-04T13:26:26.9290850Z moon test engine/policy_test.mbt engine/fairness_test.mbt engine/robots_limits_test.mbt engine/failure_test.mbt storage/journal_test.mbt storage/file_safety_test.mbt --target native
+2026-12-04T13:26:26.9313471Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-04T13:26:26.9313668Z ##[endgroup]
+2026-12-04T13:26:29.2161756Z openssl.c
+2026-12-04T13:26:29.2161958Z schannel.c
+2026-12-04T13:26:29.2162342Z local_zone_native.c
+2026-12-04T13:26:29.2162998Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\storage\storage.internal_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\storage\storage.internal_test.exp
+2026-12-04T13:26:29.2164613Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\engine\engine.internal_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\engine\engine.internal_test.exp
+2026-12-04T13:26:29.2165390Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\storage\storage.whitebox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\storage\storage.whitebox_test.exp
+2026-12-04T13:26:29.2166086Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\storage\storage.blackbox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\storage\storage.blackbox_test.exp
+2026-12-04T13:26:29.2166747Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\engine\engine.blackbox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\engine\engine.blackbox_test.exp
+2026-12-04T13:26:29.3410048Z Total tests: 6, passed: 6, failed: 0.
+2026-12-04T13:26:29.4106241Z ##[group]Run moon run tools/readiness_evidence.mbtx
+2026-12-04T13:26:29.4106487Z moon run tools/readiness_evidence.mbtx
+2026-12-04T13:26:29.4127956Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-04T13:26:29.4128149Z ##[endgroup]
+2026-12-04T13:26:53.9118213Z Readiness evidence recorded for 144ec44176a770b92c3f11c885af358772556795
