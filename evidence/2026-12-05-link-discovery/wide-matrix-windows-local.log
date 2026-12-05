@@ -1,0 +1,2 @@
+v1.0.0-rc1+3c0520448 (2026-11-26)
+CLI smoke passed: crawl/resume/export; conditional GET; Robots Sitemap; 10 relative targets and a grandchild at five image limits; 100 relative targets fetched and exported with 1000 image references; link, depth and task limits reported; oversized parent retained its child across reopen

@@ -64,6 +64,16 @@ async fn main {
             html.to_string()
           }
           "/docs/parent" => "<a href='../deep/leaf'>leaf</a>"
+          "/wide/index" => {
+            let html = StringBuilder()
+            for i in 0..<1000 {
+              html.write_string("<img src='/preview/wide-\{i}.png'>")
+            }
+            for i in 0..<100 {
+              html.write_string("<a href='./item-\{i}'>item</a>")
+            }
+            html.to_string()
+          }
           "/over-budget" => "<a href='/under-budget'>child</a><p>" + "x".repeat(2048) + "</p>"
           "/image-budget" => {
             let html = StringBuilder()
@@ -142,6 +152,27 @@ async fn main {
       }
       assert_true(jsonl.contains("/deep/leaf"))
     }
+    let wide_job = dir + "/wide-job"
+    let wide_config = dir + "/wide.json"
+    @fs.write_file(wide_config, config.replace(
+      old="\"max_image_previews\": 100", new="\"max_image_previews\": 1000",
+    ))
+    let wide = cli(["crawl", wide_config, wide_job, url + "wide/index"])
+    assert_true(wide.contains("saved 101 pages"), msg=wide)
+    let wide_stats = cli(["stats", wide_job, "--discovery"])
+    guard @json.parse(wide_stats) is Object(row) && row.get("discovery") is Some(Object(discovery)) else {
+      fail(wide_stats)
+    }
+    assert_eq(discovery.get("links_enqueued"), Some(Json::number(100.0)))
+    assert_eq(discovery.get("images_retained"), Some(Json::number(1000.0)))
+    let wide_export = dir + "/wide.jsonl"
+    cli(["export", wide_job, wide_export]) |> ignore
+    let wide_jsonl = @fs.read_file(wide_export).text()
+    for i in 0..<100 {
+      let target = "wide/item-\{i}"
+      assert_true(requests.contains("/" + target), msg=target)
+      assert_true(wide_jsonl.contains("\"url\":" + @json.to_json(url + target).stringify()), msg=target)
+    }
     assert_false(requests.any(path => path.has_prefix("/preview/")))
     for (key, old, value, field, count) in [
       ("max_links_per_page", 10000, 2, "links_truncated", 1),
@@ -180,5 +211,5 @@ async fn main {
     assert_eq(requests.length(), small_request_count)
     serving.cancel()
   })
-  println("CLI smoke passed: crawl/resume/export; conditional GET; Robots Sitemap; 10 relative targets and a grandchild at five image limits; link, depth and task limits reported; oversized parent retained its child across reopen")
+  println("CLI smoke passed: crawl/resume/export; conditional GET; Robots Sitemap; 10 relative targets and a grandchild at five image limits; 100 relative targets fetched and exported with 1000 image references; link, depth and task limits reported; oversized parent retained its child across reopen")
 }
