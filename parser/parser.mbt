@@ -50,7 +50,11 @@ fn has_rel(value : String, token : String) -> Bool {
 ///|
 /// HTML5 DOM supplied by moonbit-community/html. Iterative traversal avoids recursive extraction.
 pub fn extract(response : @core.Response) -> @core.Page raise @core.CrawlError {
-  let (doc, ct) = parse_document(response)
+  let (doc, ct) = parse_document(response) catch {
+    @core.Capacity(_) if response.body.length() <= 524288 =>
+      return extract_links_only(response)
+    err => raise err
+  }
   extract_document(doc, response, ct)
 }
 
@@ -160,7 +164,16 @@ fn extract_document(
         if doc.get_attribute(i, "name") is Some(name) &&
           doc.get_attribute(i, "content") is Some(content) {
           if !name.to_lower().has_prefix("crawl.discovery.") {
-            metadata[name.to_lower()] = content
+            let key = name.to_lower()
+            if key == "robots" &&
+              (
+                @core.blocks_link_discovery(content) ||
+                @core.blocks_link_discovery(metadata.get(key).unwrap_or(""))
+              ) {
+              metadata[key] = "nofollow"
+            } else {
+              metadata[key] = content
+            }
           }
           if name.to_lower() == "description" {
             description = content

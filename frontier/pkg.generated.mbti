@@ -40,6 +40,7 @@ pub fn Frontier::has_work(Self) -> Bool
 pub fn Frontier::new(@core.Config) -> Self raise @core.CrawlError
 pub fn Frontier::recover_expired(Self, Int64) -> Int32
 pub fn Frontier::requeue(Self, @core.Task, Int64) -> Unit raise @core.CrawlError
+pub fn Frontier::restore_changes(Self, Array[@core.Task]) -> Unit
 pub fn Frontier::skip(Self, @core.Task, @core.State, String) -> Unit raise @core.CrawlError
 pub fn Frontier::snapshot(Self) -> Array[@core.Task]
 

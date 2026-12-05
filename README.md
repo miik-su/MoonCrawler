@@ -58,6 +58,8 @@ moon run cmd/mooncrawler --target native -- export data/job pages.jsonl
 加上 `--prometheus` 可将保存的任务状态、页面数、尝试和重试计数输出为 Prometheus 文本。
 作业结束后用 `stats JOBDIR --discovery` 查看已保存页面的链接发现、任务拒绝和图片截断计数。
 HTML 相对链接支持 Unicode 路径和空格，图片引用上限独立于网页发现。
+默认 HTML 解析器超过 DOM 结构预算时仍可在输入限额内发现链接，并报告内容提取受限。
+需要把已知漏采或未完成任务作为错误处理时，可在抓取命令末尾加 `--fail-on-incomplete`。
 [发现规则与回归方法](docs/link-discovery.md)
 导出持有作业锁并拒绝覆盖已有文件，使用按需读取器逐条输出正文。
 

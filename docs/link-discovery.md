@@ -18,6 +18,11 @@ Engine 在应用 Processor 后先发现合格子链接，再保存页面。入�
 | `max_page_record_bytes` | 4194304 | 限制保存的单页 JSON 字节数 |
 
 图片引用输出不发起图片下载。总任务数、深度、响应与 DOM 输入上限仍适用。
+默认 HTML 解析器超过 DOM 结构预算时，在同一输入上限内改用 HTML Tokenizer，
+继续发现链接，并以 `crawl.discovery.content_extraction_limited` 标记该页面。
+降级结果省略正文、标题和图片引用，跳过模板与脚本等非活动内容；选择器提取仍需要完整 DOM。
+HTML Robots Meta 的 `nofollow` 和 `none` 按完整词匹配，多条声明任一限制即阻止发现。
+`X-Robots-Tag` 尚未实现。
 已有配置和检查点缺少这些字段时加载默认值；使用完整 `Config` 结构字面量的
 MoonBit 调用方需补上新字段，或基于 `Config::default()` 构造。
 
@@ -29,6 +34,10 @@ MoonBit 调用方需补上新字段，或基于 `Config::default()` 构造。
 旧页面及未能保存的页面不计入这份汇总；失败任务可通过 `status` 查看。
 设置 `MOONCRAWLER_JSON_METRICS=1` 可在抓取结束时查看本次进程的入队结果，
 其中包含在保存失败页面上已处理的候选。
+
+任务失败、仍有未完成工作、本次运行达到链接或任务容量，或使用了仅发现链接的降级模式时，
+CLI 会显示 `completed_with_limits`。在抓取或恢复命令末尾加 `--fail-on-incomplete`
+可让这些已知缺口返回非零退出码。作业状态仍先提交到持久化存储。
 
 用 `moon run tools/cli_smoke.mbtx` 运行回环递归回归。用例覆盖 Unicode
 路径、空格、查询和图片引用限制，并核对导出、作业重开和任务边界。

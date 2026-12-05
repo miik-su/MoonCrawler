@@ -105,7 +105,8 @@ pub fn Frontier::claim(
     }
   }
   let mut winner : (Int32, Int32, String, Int32)? = None
-  for _, queue in self.ready {
+  let empty_hosts : Array[String] = []
+  for host, queue in self.ready {
     while queue.peek() is Some((_, _, key, generation)) {
       let task = self.tasks[key]
       if task.generation == generation &&
@@ -121,11 +122,21 @@ pub fn Frontier::claim(
           winner = Some(entry)
         }
       }
+    } else {
+      empty_hosts.push(host)
     }
+  }
+  for host in empty_hosts {
+    self.ready.remove(host) |> ignore
   }
   let best = winner.map(entry => {
     let task = self.tasks[entry.2]
-    self.ready[task.request.url.host].pop() |> ignore
+    let host = task.request.url.host
+    let queue = self.ready[host]
+    queue.pop() |> ignore
+    if queue.peek() is None {
+      self.ready.remove(host) |> ignore
+    }
     (entry.2, task)
   })
   match best {

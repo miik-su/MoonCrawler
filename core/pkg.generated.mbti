@@ -8,6 +8,8 @@ import {
 }
 
 // Values
+pub fn blocks_link_discovery(String) -> Bool
+
 pub fn decode_config(@json.Json) -> Config raise
 
 pub fn upgrade_config(@json.Json) -> @json.Json

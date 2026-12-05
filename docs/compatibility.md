@@ -11,22 +11,22 @@ and performance verification remain release gates.
 | Normalization | host/scheme case, default ports, fragments, dot segments, unreserved escapes; preserves query order and reserved escapes |
 | Network | public IPv4, ports 80/443; private, metadata, loopback, special-use and ambiguous numeric forms blocked |
 | Development | explicit `allow_loopback` permits loopback and nonstandard localhost/127.0.0.1 ports; private LAN stays blocked |
-| HTTP | GET/HEAD, safe optional headers, TLS verification, bounded curl decompression and explicit redirects; conditional recrawl accepts 304 only after sending validators for the exact cached URL |
+| HTTP | GET/HEAD, safe optional headers, TLS verification, bounded curl decompression and explicit redirects; ordinary HTML uses 200, 204 is empty success, 206 is rejected; conditional recrawl accepts 304 only after sending validators for the exact cached URL |
 | Encoding | UTF-8/ASCII; declared GBK or unsupported charset fails explicitly; no lossy decoding |
 | Robots | product-token groups, merged groups, Allow/Disallow, wildcard/end anchor, UTF-8 octets, Sitemap declarations, origin TTL cache |
-| Sitemap | opt-in URL set and index; unprefixed XML with standard namespace and predefined entities; same-origin URLs, directory-scoped page locations, standard crawl policy and record/document budgets |
+| Sitemap | opt-in URL set and index; unprefixed XML with standard namespace, predefined entities and numeric character references; same-origin URLs, directory-scoped pages and bounded transient retry. Discovery fails as a unit if a required document cannot be retrieved. |
 | Robots failures | 4xx except 429 allow; network/429/5xx fail closed with bounded task retries; cooldown >=5 minutes and honors Retry-After up to 24h; valid rule denies are terminal |
 | Robots extensions | Crawl-delay ignored; configure host delay. Percent-encoded wildcard matching is conservative |
-| HTML | Exact `text/html` or `application/xhtml+xml` (case-insensitive, parameters excluded); both use HTML5 DOM. Optional tag/class/ID/attribute-presence extraction by API |
+| HTML | Exact `text/html` or `application/xhtml+xml` (case-insensitive, parameters excluded); default parser falls back to bounded link-only tokenization when the DOM budget is exceeded. Optional selectors require a DOM. |
 | Resource bounds | body default 2 MiB; parser 512K UTF-16 units, 4096 '<' preflight, 100K nodes after construction; Engine defaults to 10K links, 100 image references and 4 MiB JSON per page; retained page/metadata serialized defaults 128/16 MiB |
 | Frontier | default 1000 discovered tasks total, including terminal states; rejects excess discovery as backpressure |
 | Scheduler | worker and host slots, request-start spacing including Robots/redirects; host limits enable multi-site progress |
 | Storage | locked trusted directory; incremental batches and segmented checkpoints; 16 MiB per record; aggregate above 64 MiB tested |
 | Export | CLI scans bounded records into a latest-page catalog, then writes one record at a time under a job lock; failed output may be partial |
 | Streaming jobs | CLI uses `Engine::new_streaming`; checkpoint validation, restore and compaction retain records/bounded shard batches rather than every page. Older monolithic jobs migrate through the existing bounded load |
-| Resume | successes retained, interrupted workers retry; host cooldown/Robots cache restart from configuration |
+| Resume | successes retained, interrupted workers retry; a checkpoint error requires a new Engine loaded from storage. Host cooldown and Robots cache restart from configuration. |
 | Cookie/proxy | disabled by default; custom adapters can implement explicit sessions with equivalent safety |
-| Monitoring | persisted states, attempts, errors and save time; Prometheus text snapshots via `stats --prometheus`; in-process request and page budget metrics via API and optional CLI JSON |
+| Monitoring | persisted states, attempts, errors and save time; Prometheus text snapshots via `stats --prometheus`; in-process request and page budget metrics via API and optional CLI JSON. Crawl commands accept `--fail-on-incomplete`. |
 
 The upstream HTML parser has no preallocation/node budget or cancellation hook.
 Input is bounded. Body, title and selector text extraction use iterative traversal.

@@ -11,6 +11,24 @@ priv struct Transfers {
 }
 
 ///|
+fn Engine::record_discovery(self : Engine, key : String, count : Int32) -> Unit {
+  let totals = self.transfers.discovery
+  totals[key] = totals.get(key).unwrap_or(0L) + count.to_int64()
+}
+
+///|
+/// Report known omissions from persisted task states and this run's discovery.
+pub fn Engine::is_incomplete(self : Engine) -> Bool {
+  self.frontier.has_work() ||
+  self.frontier.count(PermanentlyFailed) > 0 ||
+  self.frontier.count(Cancelled) > 0 ||
+  ["links_truncated", "content_extraction_limited", "links_capacity_limited"].any(key => {
+      self.transfers.discovery.get(key).unwrap_or(0L) > 0L
+    },
+  )
+}
+
+///|
 fn Transfers::new() -> Transfers {
   {
     started: 0L,

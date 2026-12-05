@@ -21,6 +21,7 @@ pub struct Engine {
   priv mut checkpoint_count : Int32
   priv mut initialized : Bool
   priv mut stopped : Bool
+  priv mut storage_failed : Bool
 }
 
 ///|
@@ -73,6 +74,7 @@ pub fn Engine::new(
     checkpoint_count: 0,
     initialized: snapshot is Some(_),
     stopped: false,
+    storage_failed: false,
   }
 }
 
@@ -80,10 +82,18 @@ pub fn Engine::new(
 pub fn Engine::seed(self : Engine, url : String) -> Bool raise {
   let parsed = @url.parse(url)
   @security.check_url(parsed, self.config)
-  self.frontier.enqueue(
-    { url: parsed, depth: 0, priority: 0, source: "", },
-    @clock.epoch_ms(),
-  )
+  match
+    self.frontier.enqueue_result(
+      { url: parsed, depth: 0, priority: 0, source: "", },
+      @clock.epoch_ms(),
+    ) {
+    Enqueued => true
+    CapacityReached => {
+      self.record_discovery("links_capacity_limited", 1)
+      false
+    }
+    _ => false
+  }
 }
 
 ///|
@@ -109,15 +119,37 @@ pub fn Engine::snapshot(self : Engine) -> @storage.Snapshot {
 async fn Engine::checkpoint(self : Engine) -> Unit {
   self.checkpoint_mutex.acquire()
   defer self.checkpoint_mutex.release()
+  if self.storage_failed {
+    raise @core.Storage(
+      "engine requires a fresh checkpoint load after a storage failure",
+    )
+  }
   let tasks = self.frontier.drain_changes()
   let pages = self.changed_pages.values().to_array()
   self.changed_pages.clear()
   if tasks.is_empty() && pages.is_empty() {
     return
   }
-  self.store.commit_batch(self.config, tasks, pages, @clock.epoch_ms())
+  // Worker updates can arrive during I/O. Preserve them over the failed batch.
+  {
+    errdefer {
+      self.storage_failed = true
+      self.stopped = true
+      self.frontier.restore_changes(tasks)
+      for page in pages {
+        if !self.changed_pages.contains(page.url) {
+          self.changed_pages[page.url] = page
+        }
+      }
+    }
+    self.store.commit_batch(self.config, tasks, pages, @clock.epoch_ms())
+  }
   self.checkpoint_count += 1
   if self.checkpoint_count % 100 == 0 {
+    errdefer {
+      self.storage_failed = true
+      self.stopped = true
+    }
     self.scheduler.prune(@async.now())
     if self.streaming is Some(store) {
       store.compact()
@@ -168,7 +200,17 @@ async fn Engine::send(
     if response.url != url {
       raise @core.Protocol("adapter violated single-hop response URL contract")
     }
-    response
+    let headers : Map[String, String] = Map([])
+    for name, value in response.headers {
+      let key = name.to_lower()
+      if headers.contains(key) {
+        raise @core.Protocol(
+          "adapter returned duplicate case-insensitive response header",
+        )
+      }
+      headers[key] = value
+    }
+    { ..response, headers, }
   })
   if response.status >= 400 {
     self.transfers.failed += 1
@@ -330,7 +372,7 @@ async fn Engine::execute(self : Engine, lease : @core.Task) -> Unit {
     self.frontier.complete(lease)
     return
   }
-  if response.status != 304 && (response.status < 200 || response.status >= 300) {
+  if response.status != 304 && response.status != 200 {
     raise @core.Protocol("HTTP \{response.status}")
   }
   let processed = if response.status == 304 {
@@ -453,6 +495,11 @@ pub async fn Engine::run(
   self : Engine,
   should_stop~ : async () -> Bool = () => false,
 ) -> Unit {
+  if self.storage_failed {
+    raise @core.Storage(
+      "engine requires a fresh checkpoint load after a storage failure",
+    )
+  }
   self.stopped = false
   self.stop_requested = should_stop
   if !self.initialized {

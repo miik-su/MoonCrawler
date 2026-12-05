@@ -16,6 +16,34 @@ fn invalid() -> @core.CrawlError {
 }
 
 ///|
+fn numeric_reference(entity : StringView) -> Char raise @core.CrawlError {
+  let (start, radix) = if entity.has_prefix("#x") { (2, 16) } else { (1, 10) }
+  guard entity.length() > start else { raise invalid() }
+  let mut value = 0
+  for c in entity[start:] {
+    let digit = match c {
+      '0'..<='9' => c.to_int() - '0'.to_int()
+      'a'..<='f' => c.to_int() - 'a'.to_int() + 10
+      'A'..<='F' => c.to_int() - 'A'.to_int() + 10
+      _ => raise invalid()
+    }
+    guard digit < radix && value <= (0x10ffff - digit) / radix else {
+      raise invalid()
+    }
+    value = value * radix + digit
+  }
+  guard value == 9 ||
+    value == 10 ||
+    value == 13 ||
+    (value >= 0x20 && value <= 0xd7ff) ||
+    (value >= 0xe000 && value <= 0xfffd) ||
+    (value >= 0x10000 && value <= 0x10ffff) else {
+    raise invalid()
+  }
+  value.unsafe_to_char()
+}
+
+///|
 fn loc_value(text : String) -> String raise @core.CrawlError {
   let parts = text.trim().to_owned().split("&").to_array()
   let out = StringBuilder()
@@ -31,6 +59,7 @@ fn loc_value(text : String) -> String raise @core.CrawlError {
       "gt" => out.write_char('>')
       "apos" => out.write_char('\'')
       "quot" => out.write_char('"')
+      _ if entity.has_prefix("#") => out.write_char(numeric_reference(entity))
       _ => raise invalid()
     }
     out.write_string(part[entity.length() + 1:].to_owned())

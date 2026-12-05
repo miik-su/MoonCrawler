@@ -3,6 +3,7 @@ fn usage() -> Unit {
   println(
     "MoonCrawler 0.3.0\n  init CONFIG.json\n  validate CONFIG.json\n  crawl CONFIG.json JOBDIR SEED [SEED ...]\n  crawl-sitemap CONFIG.json JOBDIR SITEMAP_URL\n  crawl-robots CONFIG.json JOBDIR SITE_URL\n  recrawl CONFIG.json NEW_JOBDIR PREVIOUS_JOBDIR SEED [SEED ...]\n  resume JOBDIR\n  resume-recrawl JOBDIR PREVIOUS_JOBDIR\n  pause JOBDIR\n  status JOBDIR\n  stats JOBDIR [--prometheus|--discovery]\n  export JOBDIR OUTPUT.jsonl",
   )
+  println("Crawl and resume commands accept a trailing --fail-on-incomplete.")
 }
 
 ///|
@@ -28,6 +29,7 @@ async fn crawl(
   directory : String,
   seeds : Array[String],
   resume_job : Bool,
+  fail_on_incomplete~ : Bool = false,
   discovery? : (String, Bool),
   previous_job? : String,
 ) -> Unit {
@@ -85,6 +87,14 @@ async fn crawl(
   if @env.get_env_var("MOONCRAWLER_JSON_METRICS") == Some("1") {
     println(engine.metrics().stringify())
   }
+  if engine.is_incomplete() {
+    println("completed_with_limits")
+    if fail_on_incomplete {
+      raise @core.Capacity(
+        "crawl completed with known omissions or unfinished work",
+      )
+    }
+  }
 }
 
 ///|
@@ -92,6 +102,13 @@ async fn dispatch(args : Array[String]) -> Unit {
   guard args.length() >= 2 else {
     usage()
     return
+  }
+  let strict = [
+      "crawl", "crawl-sitemap", "crawl-robots", "recrawl", "resume", "resume-recrawl",
+    ].contains(args[1]) &&
+    args.last() == Some("--fail-on-incomplete")
+  if strict {
+    args.pop() |> ignore
   }
   match args[1] {
     "init" => {
@@ -116,7 +133,13 @@ async fn dispatch(args : Array[String]) -> Unit {
       guard args.length() >= 5 else {
         raise @core.Invalid("crawl requires CONFIG.json JOBDIR SEED [SEED ...]")
       }
-      crawl(Some(config_file(args[2])), args[3], args[4:].to_owned(), false)
+      crawl(
+        Some(config_file(args[2])),
+        args[3],
+        args[4:].to_owned(),
+        false,
+        fail_on_incomplete=strict,
+      )
     }
     "crawl-sitemap" | "crawl-robots" => {
       guard args.length() == 5 else {
@@ -127,6 +150,7 @@ async fn dispatch(args : Array[String]) -> Unit {
         args[3],
         [],
         false,
+        fail_on_incomplete=strict,
         discovery=(args[4], args[1] == "crawl-robots"),
       )
     }
@@ -141,6 +165,7 @@ async fn dispatch(args : Array[String]) -> Unit {
         args[3],
         args[5:].to_owned(),
         false,
+        fail_on_incomplete=strict,
         previous_job=args[4],
       )
     }
@@ -148,13 +173,20 @@ async fn dispatch(args : Array[String]) -> Unit {
       guard args.length() == 4 else {
         raise @core.Invalid("resume-recrawl requires JOBDIR PREVIOUS_JOBDIR")
       }
-      crawl(None, args[2], [], true, previous_job=args[3])
+      crawl(
+        None,
+        args[2],
+        [],
+        true,
+        previous_job=args[3],
+        fail_on_incomplete=strict,
+      )
     }
     "resume" => {
       guard args.length() == 3 else {
         raise @core.Invalid("resume requires JOBDIR")
       }
-      crawl(None, args[2], [], true)
+      crawl(None, args[2], [], true, fail_on_incomplete=strict)
     }
     "pause" => {
       guard args.length() == 3 else {

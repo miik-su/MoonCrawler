@@ -25,10 +25,7 @@ async fn Engine::get_sitemap(
     if !self.allowed_by_robots(target) {
       raise @core.RobotsDenied
     }
-    let response = self.send(
-      target,
-      body_limit=self.config.max_body_bytes.min(1048576),
-    )
+    let response = self.send_sitemap(target)
     if [301, 302, 303, 307, 308].contains(response.status) {
       guard response.headers.get("location") is Some(value) else {
         raise @core.Protocol("Sitemap redirect missing Location")
@@ -46,6 +43,35 @@ async fn Engine::get_sitemap(
     }
   }
   raise @core.Protocol("Sitemap redirect limit")
+}
+
+///|
+async fn Engine::send_sitemap(
+  self : Engine,
+  target : @url.Url,
+) -> @core.Response {
+  let max_attempts = self.config.max_attempts.min(3)
+  for attempt in 1..<=max_attempts {
+    let response = Some(
+      self.send(target, body_limit=self.config.max_body_bytes.min(1048576)),
+    ) catch {
+      @core.Network(_) | @async.TimeoutError => None
+      err => raise err
+    }
+    if response is Some(response) {
+      if response.status != 429 &&
+        response.status != 502 &&
+        response.status != 503 &&
+        response.status != 504 {
+        return response
+      }
+      self.defer_response(response, target.host)
+    }
+    if attempt < max_attempts {
+      @async.sleep(250 * attempt)
+    }
+  }
+  raise @core.Network("Sitemap temporarily unavailable after bounded retry")
 }
 
 ///|
@@ -125,8 +151,10 @@ async fn Engine::discover(
   }
   let mut added = 0
   for _, request in pages {
-    if self.frontier.enqueue(request, @clock.epoch_ms()) {
-      added += 1
+    match self.frontier.enqueue_result(request, @clock.epoch_ms()) {
+      Enqueued => added += 1
+      CapacityReached => self.record_discovery("links_capacity_limited", 1)
+      _ => ()
     }
   }
   added
