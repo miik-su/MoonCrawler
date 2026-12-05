@@ -8,9 +8,9 @@ async fn main {
   let build = @shell.Cmd("moon", ["build", "cmd/parser_probe", "--target", "native", "--debug"]).output()
   build.check()
   let rows : Array[Json] = []
-  let program = "_build/native/debug/build/cmd/parser_probe/parser_probe" +
-    (if @async.platform is Windows { ".exe" } else { "" })
-  for fixture in ["nested", "malformed", "long_attribute", "entities"] {
+  let base = "_build/native/debug/build/cmd/parser_probe/parser_probe"
+  let program = if @fs.exists(base + ".exe") { base + ".exe" } else { base }
+  for fixture in ["nested", "malformed", "long_attribute", "entities", "images-5000", "images-10000"] {
     let dir = @fs.tmpdir(prefix="crawler-parser-profile-")
     defer @fs.rmdir(dir, recursive=true)
     let row : Json = @async.with_timeout(30000, () => @async.with_task_group(group => {

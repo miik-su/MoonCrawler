@@ -40,7 +40,7 @@ async fn print_discovery_stats(directory : String) -> Unit {
     "links_seen", "links_resolved", "links_invalid", "links_unique", "links_enqueued",
     "links_duplicate", "links_invalid_candidate", "links_out_of_scope", "links_security_rejected",
     "links_depth_limited", "links_capacity_limited", "links_truncated", "images_found",
-    "images_retained", "images_truncated",
+    "images_retained", "images_truncated", "content_extraction_limited",
   ]
   let totals = Map::from_array(fields.map(field => (field, 0L)))
   let mut with_diagnostics = 0
@@ -49,7 +49,8 @@ async fn print_discovery_stats(directory : String) -> Unit {
     for field in fields {
       if page.metadata.get("crawl.discovery." + field) is Some(value) {
         observed = true
-        let count = if field.has_suffix("_truncated") {
+        let count = if field.has_suffix("_truncated") ||
+          field == "content_extraction_limited" {
           if value == "true" {
             1L
           } else {

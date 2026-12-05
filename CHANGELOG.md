@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — completeness and recovery fixes
+
+- Keep bounded link discovery available when the default HTML parser reaches its DOM budget.
+- Reject partial and other unsupported HTTP success representations and match Robots meta directives by token.
+- Decode numeric Sitemap references and retry temporary Sitemap retrieval failures within the existing deadline.
+- Require a fresh checkpoint load after ambiguous storage failure and remove drained Host queues.
+- Report `completed_with_limits` and support `--fail-on-incomplete` on crawl and resume commands.
+
 ## Unreleased — link discovery remediation
 
 - Resolve static HTML references with UTF-8 percent encoding for Unicode and spaces.

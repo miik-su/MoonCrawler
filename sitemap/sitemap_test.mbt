@@ -14,6 +14,29 @@ test "Sitemap keeps direct locations and decodes XML escaping" {
 }
 
 ///|
+test "Sitemap decodes numeric XML references and rejects invalid scalars" {
+  let root = "<urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'><url><loc>"
+  let end = "</loc></url></urlset>"
+  let doc = @sitemap.parse(
+    root + "https://example.com/?a=1&#38;b=2&#x26;c=3" + end,
+  )
+  assert_eq(doc.locations, ["https://example.com/?a=1&b=2&c=3"])
+  for
+    value in [
+      "&#0;", "&#xD800;", "&#x110000;", "&#99999999999;", "&#x;", "&#xgg;",
+    ] {
+    assert_true(
+      try @sitemap.parse(root + "https://example.com/" + value + end) catch {
+        @core.Protocol(_) => true
+        _ => false
+      } noraise {
+        _ => false
+      },
+    )
+  }
+}
+
+///|
 test "Sitemap rejects unsupported declarations and invalid structure" {
   let root = "<urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'>"
   for

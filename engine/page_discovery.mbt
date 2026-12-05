@@ -21,14 +21,18 @@ fn Engine::discover_page(
   if links.length() != page.links.length() {
     metadata["crawl.discovery.links_truncated"] = "true"
   }
+  for key in ["links_truncated", "content_extraction_limited"] {
+    if metadata.get("crawl.discovery." + key) == Some("true") {
+      self.record_discovery(key, 1)
+    }
+  }
   if !page.images.is_empty() {
     metadata["crawl.discovery.images_retained"] = images.length().to_string()
     if images.length() != page.images.length() {
       metadata["crawl.discovery.images_truncated"] = "true"
     }
   }
-  let robots = metadata.get("robots").unwrap_or("").to_lower()
-  if !robots.contains("nofollow") && !robots.contains("none") {
+  if !@core.blocks_link_discovery(metadata.get("robots").unwrap_or("")) {
     let counts : Map[String, Int32] = Map([])
     for link in links {
       let reason = self.admit_discovered(link, page.url, lease)
@@ -36,8 +40,7 @@ fn Engine::discover_page(
     }
     for reason, count in counts {
       metadata["crawl.discovery." + reason] = count.to_string()
-      let totals = self.transfers.discovery
-      totals[reason] = totals.get(reason).unwrap_or(0L) + count.to_int64()
+      self.record_discovery(reason, count)
     }
   }
   { ..page, links, images, metadata, }
