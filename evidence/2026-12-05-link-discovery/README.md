@@ -33,3 +33,13 @@ Windows 本地用同一 RC1 编译器运行扩展后的 `moon run tools/cli_smok
 回环服务实际收到了全部 100 个页面请求，JSONL 包含入口和 100 个目标，
 统计报告保留了 1000 个图片引用，服务未收到图片请求。
 [补测原始输出](wide-matrix-windows-local.log)
+
+扩展后的用例也在 Windows 2022、Ubuntu 24.04、macOS 15 ARM64 的 RC1
+定向 CI 中全部通过。被测提交为 [`98f8367`](https://github.com/miik-su/MoonCrawler/commit/98f8367291d611979ecc246784fab90fd7c66f87)。
+[补测 CI](https://github.com/miik-su/MoonCrawler/actions/runs/47494013326)
+
+| 平台 | 原始 CLI 输出 | CI 制品 |
+| --- | --- | --- |
++| windows-2022 | [CLI 日志](wide-matrix-windows-2022-ci.log) | [制品](https://github.com/miik-su/MoonCrawler/actions/runs/47494013326/artifacts/15921768468) |
+| ubuntu-24.04 | [CLI 日志](wide-matrix-ubuntu-24.04-ci.log) | [制品](https://github.com/miik-su/MoonCrawler/actions/runs/47494013326/artifacts/15921663584) |
+| macos-15 | [CLI 日志](wide-matrix-macos-15-ci.log) | [制品](https://github.com/miik-su/MoonCrawler/actions/runs/47494013326/artifacts/15921523990) |
