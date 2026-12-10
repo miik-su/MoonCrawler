@@ -1,0 +1,1 @@
+CLI smoke passed: crawl/resume/export; conditional GET; Robots Sitemap; 100 relative targets with 1000 image references; 5000-image fallback preserved 100 targets and reported incomplete content; oversized parent retained its child across reopen
