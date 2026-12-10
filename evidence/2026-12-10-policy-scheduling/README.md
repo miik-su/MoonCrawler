@@ -25,3 +25,15 @@ GitHub 的[首轮定向 CI](https://github.com/miik-su/MoonCrawler/actions/runs/
 
 路径中的连续斜杠与查询参数次序仍保留，以免合并服务端可区分的资源。
 数字结尾的主机名仍按网络安全规则保守处理。没有执行全量测试或重新发布 Mooncakes。
+
+## 截图复核补测
+
+[`f3136c3`](https://github.com/miik-su/MoonCrawler/commit/f3136c30048fa9706d7d54c8a51a3df3afdac352)
+补齐了两个边界：Robots 下载本身遇到延迟重定向时也让出 worker；短作业取得独占锁重开时即清理
+遗留的普通暂存文件，无需等待压缩。测试同时确认普通文件和目录未被清理，以及
+`max_attempts=1` 时跨多次暂停和恢复保持原尝试次数。Windows 本地 RC1 严格检查
+及 20 项相关定向测试均通过。[补测 CI](https://github.com/miik-su/MoonCrawler/actions/runs/48577289125)
+
+归档时，GitHub 的 Windows、Ubuntu 定向作业以及 Linux 虚拟断电与覆盖反馈专项均通过。
+该提交的 macOS 作业仍在排队。上节三平台结果对应前一次修复。
+[Linux 专项](https://github.com/miik-su/MoonCrawler/actions/runs/48577288973)
