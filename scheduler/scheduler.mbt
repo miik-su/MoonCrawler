@@ -39,6 +39,15 @@ pub fn Scheduler::acquire(self : Scheduler, host : String, now : Int64) -> Bool 
 }
 
 ///|
+pub fn Scheduler::wait_ms(
+  self : Scheduler,
+  host : String,
+  now : Int64,
+) -> Int64 {
+  (self.next.get(host).unwrap_or(0L) - now).max(25L)
+}
+
+///|
 pub fn Scheduler::release(self : Scheduler, host : String) -> Unit {
   let n = self.active.get(host).unwrap_or(0)
   if n > 0 {

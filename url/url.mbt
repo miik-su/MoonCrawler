@@ -216,6 +216,9 @@ pub fn resolve_html(base : Url, reference : String) -> Url raise UrlError {
     if n == 35 {
       break
     }
+    if n == 9 || n == 10 || n == 13 {
+      continue
+    }
     if n < 32 || n == 127 || n == 92 {
       raise Invalid("HTML reference contains a control character or backslash")
     }

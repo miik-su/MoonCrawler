@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — crawl policy and scheduling fixes
+
+- Match versioned Robots product groups and apply HTML base URLs in source order, excluding inert markup.
+- Park deferred requests without tying up page workers or reducing an existing redirect attempt.
+- Keep selector link discovery when extraction is limited, and cap oversized title and description fields.
+- Remove abandoned staging files after checkpoint compaction.
+
 ## Unreleased — completeness and recovery fixes
 
 - Keep bounded link discovery available when the default HTML parser reaches its DOM budget.

@@ -36,3 +36,16 @@ test "robots matches UTF8 and unreserved escapes but preserves escaped slashes" 
   assert_false(rules.allows("bot", "/escaped%2fpath"))
   assert_true(rules.allows("bot", "/escaped/path"))
 }
+
+///|
+test "versioned product groups merge with bare groups without matching a wildcard suffix" {
+  let rules = @robots.parse(
+    "User-agent: *\nDisallow: /other\nUser-agent: MoonCrawler/0.3.0 (comment)\nDisallow: /versioned\nUser-agent: MOONCRAWLER\nDisallow: /bare",
+  )
+  assert_false(rules.allows("MoonCrawler/0.4 (client)", "/versioned"))
+  assert_false(rules.allows("MoonCrawler/0.4 (client)", "/bare"))
+  assert_true(rules.allows("MoonCrawler/0.4 (client)", "/other"))
+  assert_true(
+    @robots.parse("User-agent: */invalid\nDisallow: /").allows("other", "/"),
+  )
+}

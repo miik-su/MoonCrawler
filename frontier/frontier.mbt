@@ -90,6 +90,7 @@ pub fn Frontier::claim(
   self : Frontier,
   now : Int64,
   eligible~ : (@core.Request) -> Bool = _ => true,
+  eligible_task~ : (@core.Task) -> Bool = _ => true,
 ) -> @core.Task? {
   while self.delayed.peek() is Some((time, key, generation)) && -time <= now {
     ignore(self.delayed.pop())
@@ -117,7 +118,8 @@ pub fn Frontier::claim(
     }
     if queue.peek() is Some(entry) {
       self.candidate_checks += 1
-      if eligible(self.tasks[entry.2].request) {
+      if eligible(self.tasks[entry.2].request) &&
+        eligible_task(self.tasks[entry.2]) {
         if winner is None || entry > winner.unwrap() {
           winner = Some(entry)
         }
@@ -146,7 +148,6 @@ pub fn Frontier::claim(
         ..task,
         state: Running,
         attempts: task.attempts + (if task.continuation { 0 } else { 1 }),
-        continuation: false,
         generation: task.generation + 1,
         lease_until: now + self.config.lease_ms.to_int64(),
       }
@@ -177,7 +178,13 @@ pub fn Frontier::complete(
   lease : @core.Task,
 ) -> Unit raise @core.CrawlError {
   let (key, current) = self.current(lease)
-  self.tasks[key] = { ..current, state: Succeeded, lease_until: 0L, error: "", }
+  self.tasks[key] = {
+    ..current,
+    state: Succeeded,
+    lease_until: 0L,
+    error: "",
+    continuation: false,
+  }
   self.dirty[key] = self.tasks[key]
   self.unfinished -= 1
 }
@@ -200,6 +207,7 @@ pub fn Frontier::fail(
   self.tasks[key] = {
     ..current,
     state,
+    continuation: false,
     lease_until: 0L,
     ready_at: now + retry_delay.unwrap_or(0).max(0).to_int64(),
     error: message,
@@ -231,6 +239,7 @@ pub fn Frontier::recover_expired(self : Frontier, now : Int64) -> Int32 {
           PermanentlyFailed
         },
         ready_at: now,
+        continuation: false,
         lease_until: 0L,
         error: "lease expired",
       }
@@ -300,6 +309,7 @@ pub fn restore(
           PermanentlyFailed
         },
         ready_at: now,
+        continuation: false,
         lease_until: 0L,
       }
     } else {

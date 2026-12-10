@@ -59,7 +59,7 @@ pub fn parse(text : String) -> Rules {
           groups.push(group)
           group = { agents: [], rules: [], }
         }
-        group.agents.push(value.to_lower())
+        group.agents.push(product_token(value))
       }
       "allow" | "disallow" =>
         if !group.agents.is_empty() && !value.is_empty() {
@@ -168,16 +168,43 @@ fn octets(value : String) -> String {
 }
 
 ///|
+fn product_token(value : String) -> String {
+  let lowered = value.to_lower()
+  let stop = for i in 0..<lowered.length() {
+    if lowered[i] == '/' ||
+      lowered[i] == ' ' ||
+      lowered[i] == '\t' ||
+      lowered[i] == '(' {
+      break i
+    }
+  } nobreak {
+    lowered.length()
+  }
+  // Only an entire directive of "*" denotes a wildcard group.
+  if lowered[:stop] == "*" && lowered != "*" {
+    ""
+  } else {
+    lowered[:stop].to_owned()
+  }
+}
+
+///|
 pub fn Rules::allows(self : Rules, agent : String, path : String) -> Bool {
   if self.limited || path.length() > 8192 {
     return false
   }
   let mut budget = 2000000
-  let token = agent.to_lower().split("/").to_array()[0].to_owned()
+  let token = product_token(agent)
   let mut specificity = -1
   for group in self.groups {
     for a in group.agents {
-      let n = if a == "*" { 0 } else if a == token { a.length() } else { -1 }
+      let n = if a == "*" {
+        0
+      } else if !a.is_empty() && a == token {
+        a.length()
+      } else {
+        -1
+      }
       specificity = specificity.max(n)
     }
   }

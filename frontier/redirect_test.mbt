@@ -21,4 +21,11 @@ test "redirect continuation persists deadline and does not consume a retry" {
   assert_eq(next.attempts, 1)
   assert_eq(next.redirect_url, "https://example.com/target")
   assert_eq(next.redirect_hops, 1)
+  for _ in 0..<3 {
+    let current = restored.snapshot()[0]
+    restored.requeue(current, 130000L)
+    assert_eq(restored.snapshot()[0].attempts, 1)
+    assert_true(restored.snapshot()[0].continuation)
+    assert_eq(restored.claim(130000L).unwrap().attempts, 1)
+  }
 }

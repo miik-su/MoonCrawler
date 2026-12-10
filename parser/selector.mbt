@@ -103,11 +103,16 @@ fn Selector::matches(
 
 ///|
 pub impl Parser for SelectorParser with fn parse(self, response) {
-  let (doc, ct) = parse_document(response)
+  let (doc, ct) = parse_document(response) catch {
+    @core.Capacity(_) if response.body.length() <= 524288 =>
+      return extract_links_only(response)
+    err => raise err
+  }
   let page = extract_document(doc, response, ct)
+  let active = active_document_nodes(doc)
   for (field, selector) in self.fields {
     for node in 0..<doc.nodes.length() {
-      if !selector.matches(doc, node) {
+      if !active[node] || !selector.matches(doc, node) {
         continue
       }
       let value = match field.attribute {
@@ -116,7 +121,8 @@ pub impl Parser for SelectorParser with fn parse(self, response) {
       }
       if value is Some(value) {
         if value.length() > 4096 {
-          raise @core.Capacity("extraction field exceeds 4096 code units")
+          page.metadata["crawl.discovery.content_extraction_limited"] = "true"
+          break
         }
         page.metadata["extract." + field.name] = value
       }

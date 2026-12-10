@@ -30,6 +30,7 @@ async test "journal replay compaction partial files and sequence gaps" {
   @fs.write_file(dir + "/staging-aborted.tmp", "half-written")
   assert_eq(adapter.load().unwrap().tasks[0].state, Succeeded)
   adapter.save(saved)
+  assert_false(@fs.exists(dir + "/staging-aborted.tmp"))
   @fs.write_file(dir + "/event-1.json", first_record)
   assert_eq(adapter.load().unwrap().tasks.length(), 1)
   adapter.commit_batch(config, [], [], 4L)

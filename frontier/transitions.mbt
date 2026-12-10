@@ -30,7 +30,11 @@ pub fn Frontier::requeue(
   self.tasks[key] = {
     ..current,
     state: Pending,
-    attempts: (current.attempts - 1).max(0),
+    attempts: if current.continuation {
+      current.attempts
+    } else {
+      (current.attempts - 1).max(0)
+    },
     ready_at: now,
     lease_until: 0L,
   }
@@ -49,7 +53,13 @@ pub fn Frontier::skip(
     raise @core.Invalid("invalid skipped state")
   }
   let (key, current) = self.current(lease)
-  self.tasks[key] = { ..current, state, error: message, lease_until: 0L, }
+  self.tasks[key] = {
+    ..current,
+    state,
+    error: message,
+    lease_until: 0L,
+    continuation: false,
+  }
   self.dirty[key] = self.tasks[key]
   self.unfinished -= 1
 }
