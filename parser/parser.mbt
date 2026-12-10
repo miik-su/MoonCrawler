@@ -80,7 +80,8 @@ fn parse_document(
       }
     }
   }
-  let doc = @html.parse(response.body)
+  // Keep noscript markup inert just as in the link-only tokenizer.
+  let doc = @html.parse_with_scripting(response.body)
   if doc.nodes.length() > 100000 {
     raise @core.Capacity("HTML node budget exceeded")
   }
@@ -98,7 +99,12 @@ fn descendant_text(doc : @html.Document, node : Int32) -> String {
         out.write_string(text)
         continue
       }
-      Some(ElementNode(element)) => element.children
+      Some(ElementNode(element)) =>
+        if element.tag_name == "template" || element.tag_name == "noscript" {
+          continue
+        } else {
+          element.children
+        }
       Some(DocumentNode(children~)) | Some(DocumentFragmentNode(children~)) =>
         children
       _ => continue
@@ -111,20 +117,44 @@ fn descendant_text(doc : @html.Document, node : Int32) -> String {
 }
 
 ///|
+fn active_document_nodes(doc : @html.Document) -> FixedArray[Bool] {
+  let active = FixedArray::make(doc.nodes.length(), false)
+  let stack = [doc.document_element]
+  while stack.pop() is Some(id) {
+    if id < 0 || active[id] {
+      continue
+    }
+    active[id] = true
+    match doc.get_tag_name(id) {
+      Some("template") | Some("noscript") => ()
+      _ =>
+        for child in doc.get_children(id) {
+          stack.push(child)
+        }
+    }
+  }
+  active
+}
+
+///|
+fn bounded_text(value : String, limit : Int32) -> String {
+  if value.length() <= limit {
+    return value
+  }
+  let last = value[limit - 1].to_int()
+  let end = if last >= 0xd800 && last <= 0xdbff { limit - 1 } else { limit }
+  value[:end].to_owned()
+}
+
+///|
 fn extract_document(
   doc : @html.Document,
   response : @core.Response,
   ct : String,
 ) -> @core.Page {
   let mut base = response.url
-  for i in 0..<doc.nodes.length() {
-    if doc.get_tag_name(i) == Some("base") {
-      if doc.get_attribute(i, "href") is Some(href) {
-        base = @url.resolve_html(response.url, href) catch { _ => response.url }
-        break
-      }
-    }
-  }
+  let mut have_base = false
+  let active = active_document_nodes(doc)
   let links : Array[String] = []
   let images : Array[String] = []
   let seen_links : Map[String, Bool] = Map([])
@@ -137,10 +167,22 @@ fn extract_document(
   let mut images_found = 0
   let metadata : Map[String, String] = { "content_type": ct }
   for i in 0..<doc.nodes.length() {
+    if !active[i] {
+      continue
+    }
     match doc.get_tag_name(i) {
+      Some("base") =>
+        if !have_base &&
+          doc.get_ns(i) is Some(HTML) &&
+          doc.get_attribute(i, "href") is Some(href) {
+          have_base = true
+          base = @url.resolve_html(response.url, href) catch {
+            _ => response.url
+          }
+        }
       Some("title") =>
         if title.is_empty() {
-          title = descendant_text(doc, i).trim().to_owned()
+          title = bounded_text(descendant_text(doc, i).trim().to_owned(), 4096)
         }
       Some("a") | Some("area") => {
         let rel = doc.get_attribute(i, "rel").unwrap_or("").to_lower()
@@ -172,11 +214,15 @@ fn extract_document(
               ) {
               metadata[key] = "nofollow"
             } else {
-              metadata[key] = content
+              metadata[key] = if key == "description" {
+                bounded_text(content, 4096)
+              } else {
+                content
+              }
             }
           }
           if name.to_lower() == "description" {
-            description = content
+            description = bounded_text(content, 16384)
           }
         }
       Some("link") =>

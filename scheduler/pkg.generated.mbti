@@ -25,6 +25,7 @@ pub fn Scheduler::pause(Self) -> Unit
 pub fn Scheduler::prune(Self, Int64) -> Unit
 pub fn Scheduler::release(Self, String) -> Unit
 pub fn Scheduler::unpause(Self) -> Unit
+pub fn Scheduler::wait_ms(Self, String, Int64) -> Int64
 
 // Type aliases
 

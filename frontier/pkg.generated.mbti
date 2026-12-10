@@ -28,7 +28,7 @@ pub struct Frontier {
 }
 pub fn Frontier::cancel(Self, @url.Url) -> Bool
 pub fn Frontier::candidate_checks(Self) -> Int32
-pub fn Frontier::claim(Self, Int64, eligible? : (@core.Request) -> Bool) -> @core.Task?
+pub fn Frontier::claim(Self, Int64, eligible? : (@core.Request) -> Bool, eligible_task? : (@core.Task) -> Bool) -> @core.Task?
 pub fn Frontier::complete(Self, @core.Task) -> Unit raise @core.CrawlError
 pub fn Frontier::count(Self, @core.State) -> Int32
 pub fn Frontier::drain_changes(Self) -> Array[@core.Task]

@@ -86,7 +86,7 @@ async fn Engine::fetch_page(
 ) -> (@core.Response, @core.Page?) {
   guard self.previous is Some((reader, curl)) &&
     reader.read_page(url.key()) is Some(page) else {
-    return (self.send(url), None)
+    return (self.send(url, defer_if_busy=true), None)
   }
   let headers : Map[String, String] = Map([])
   if page.metadata.get(etag_key) is Some(value) && valid_etag(value) {
@@ -96,9 +96,9 @@ async fn Engine::fetch_page(
     headers["if-modified-since"] = value
   }
   if headers.is_empty() {
-    return (self.send(url), None)
+    return (self.send(url, defer_if_busy=true), None)
   }
-  let response = self.send(url, validators=(curl, headers))
+  let response = self.send(url, validators=(curl, headers), defer_if_busy=true)
   if response.status == 304 {
     if response.headers.get("etag") is Some(value) &&
       headers.get("if-none-match") is Some(requested) {

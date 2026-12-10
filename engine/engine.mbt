@@ -160,11 +160,17 @@ async fn Engine::checkpoint(self : Engine) -> Unit {
 }
 
 ///|
+priv suberror SlotDeferred {
+  SlotDeferred(Int64)
+}
+
+///|
 async fn Engine::send(
   self : Engine,
   url : @url.Url,
   body_limit? : Int32,
   validators? : (@fetcher.CurlFetcher, Map[String, String]),
+  defer_if_busy~ : Bool = false,
 ) -> @core.Response {
   @security.check_url(url, self.config)
   if (self.stop_requested)() {
@@ -173,6 +179,9 @@ async fn Engine::send(
   while !self.scheduler.acquire(url.host, @async.now()) {
     if (self.stop_requested)() {
       raise @core.Paused
+    }
+    if defer_if_busy {
+      raise SlotDeferred(self.scheduler.wait_ms(url.host, @async.now()))
     }
     @async.sleep(25)
   }
@@ -242,10 +251,13 @@ async fn Engine::allowed_by_robots(self : Engine, url : @url.Url) -> Bool {
       let mut target = @url.parse(url.origin() + "/robots.txt")
       let response : @core.Response? = try {
         for hops = 0; ; hops = hops + 1 {
-          let response = self.send(
-            target,
-            body_limit=self.config.max_robots_bytes,
-          )
+          let response = @async.with_timeout(self.config.timeout_ms, () => {
+            self.send(
+              target,
+              body_limit=self.config.max_robots_bytes,
+              defer_if_busy=hops == 0,
+            )
+          })
           if [301, 302, 303, 307, 308].contains(response.status) &&
             hops < self.config.max_robots_redirects {
             guard response.headers.get("location") is Some(location) else {
@@ -263,6 +275,7 @@ async fn Engine::allowed_by_robots(self : Engine, url : @url.Url) -> Bool {
         }
       } catch {
         @core.Paused => raise @core.Paused
+        SlotDeferred(delay) => raise SlotDeferred(delay)
         _ => None
       }
       match response {
@@ -419,6 +432,17 @@ async fn Engine::execute(self : Engine, lease : @core.Task) -> Unit {
 }
 
 ///|
+fn request_host(task : @core.Task) -> String {
+  if task.redirect_url.is_empty() {
+    return task.request.url.host
+  }
+  let target = @url.parse(task.redirect_url) catch {
+    _ => return task.request.url.host
+  }
+  target.host
+}
+
+///|
 async fn Engine::worker(self : Engine, should_stop : async () -> Bool) -> Unit {
   while !self.stopped && self.frontier.has_work() {
     if should_stop() {
@@ -426,16 +450,22 @@ async fn Engine::worker(self : Engine, should_stop : async () -> Bool) -> Unit {
       break
     }
     match
-      self.frontier.claim(@clock.epoch_ms(), eligible=r => {
-        self.admitted.get(r.url.host).unwrap_or(0) < self.config.per_host &&
-        self.scheduler.eligible(r.url.host, @async.now())
+      self.frontier.claim(@clock.epoch_ms(), eligible_task=task => {
+        let host = request_host(task)
+        self.admitted.get(host).unwrap_or(0) < self.config.per_host &&
+        self.scheduler.eligible(host, @async.now())
       }) {
       None => @async.sleep(20)
       Some(lease) => {
-        let host = lease.request.url.host
+        let host = request_host(lease)
         self.admitted[host] = self.admitted.get(host).unwrap_or(0) + 1
         defer {
-          self.admitted[host] = self.admitted[host] - 1
+          let remaining = self.admitted[host] - 1
+          if remaining == 0 {
+            self.admitted.remove(host) |> ignore
+          } else {
+            self.admitted[host] = remaining
+          }
         }
         self.checkpoint()
         self.execute(lease) catch {
@@ -458,6 +488,8 @@ async fn Engine::worker(self : Engine, should_stop : async () -> Bool) -> Unit {
             self.frontier.requeue(lease, @clock.epoch_ms())
             self.stopped = true
           }
+          SlotDeferred(delay) =>
+            self.frontier.requeue(lease, @clock.epoch_ms() + delay)
           @core.RobotsDenied =>
             self.frontier.skip(lease, BlockedByRobots, "robots denied")
           @core.RobotsTemporarilyUnavailable(delay) =>
