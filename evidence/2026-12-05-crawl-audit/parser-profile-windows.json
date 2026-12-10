@@ -1,0 +1,98 @@
+[
+  {
+    "probe": {
+      "fixture": "nested",
+      "input_units": 22004,
+      "elapsed_ms": "196",
+      "result": {
+        "outcome": "parsed",
+        "text_units": 4,
+        "links": 0,
+        "content_extraction_limited": false
+      }
+    },
+    "memory_bytes": "9457664",
+    "memory_method": "Windows PeakWorkingSet64",
+    "includes_runtime_and_input": true
+  },
+  {
+    "probe": {
+      "fixture": "malformed",
+      "input_units": 9000,
+      "elapsed_ms": "32",
+      "result": {
+        "outcome": "parsed",
+        "text_units": 1199,
+        "links": 0,
+        "content_extraction_limited": false
+      }
+    },
+    "memory_bytes": "9191424",
+    "memory_method": "Windows PeakWorkingSet64",
+    "includes_runtime_and_input": true
+  },
+  {
+    "probe": {
+      "fixture": "long_attribute",
+      "input_units": 500024,
+      "elapsed_ms": "127",
+      "result": {
+        "outcome": "parsed",
+        "text_units": 4,
+        "links": 0,
+        "content_extraction_limited": false
+      }
+    },
+    "memory_bytes": "14467072",
+    "memory_method": "Windows PeakWorkingSet64",
+    "includes_runtime_and_input": true
+  },
+  {
+    "probe": {
+      "fixture": "entities",
+      "input_units": 300007,
+      "elapsed_ms": "470",
+      "result": {
+        "outcome": "parsed",
+        "text_units": 60000,
+        "links": 0,
+        "content_extraction_limited": false
+      }
+    },
+    "memory_bytes": "12537856",
+    "memory_method": "Windows PeakWorkingSet64",
+    "includes_runtime_and_input": true
+  },
+  {
+    "probe": {
+      "fixture": "images-5000",
+      "input_units": 90024,
+      "elapsed_ms": "14",
+      "result": {
+        "outcome": "parsed",
+        "text_units": 0,
+        "links": 1,
+        "content_extraction_limited": true
+      }
+    },
+    "memory_bytes": "9969664",
+    "memory_method": "Windows PeakWorkingSet64",
+    "includes_runtime_and_input": true
+  },
+  {
+    "probe": {
+      "fixture": "images-10000",
+      "input_units": 180024,
+      "elapsed_ms": "22",
+      "result": {
+        "outcome": "parsed",
+        "text_units": 0,
+        "links": 1,
+        "content_extraction_limited": true
+      }
+    },
+    "memory_bytes": "10301440",
+    "memory_method": "Windows PeakWorkingSet64",
+    "includes_runtime_and_input": true
+  }
+]

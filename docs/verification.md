@@ -1,5 +1,17 @@
 # Focused verification
 
+## Robots, HTML references and scheduling
+
+[Targeted regression evidence](../evidence/2026-12-10-policy-scheduling/README.md)
+covers versioned product groups, source-order base handling, paused redirect
+attempts, deferred workers and stale staging cleanup.
+
+## Crawl completeness and checkpoint audit
+
+[Targeted test evidence](../evidence/2026-12-05-crawl-audit/README.md) covers the
+link-only HTML fallback, protocol decisions, checkpoint errors, and empty
+Host queue retirement. The Windows parser probe reports peak working set.
+
 ## Link discovery remediation
 
 [Three-platform regression results and raw output](../evidence/2026-12-05-link-discovery/README.md)
