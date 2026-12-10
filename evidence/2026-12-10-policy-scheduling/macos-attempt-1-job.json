@@ -1,0 +1,27 @@
+{
+  "id": 149261117751,
+  "run_id": 48577289125,
+  "workflow_name": "Focused native verification",
+  "head_branch": "main",
+  "run_url": "https://api.github.com/repos/miik-su/MoonCrawler/actions/runs/48577289125",
+  "run_attempt": 1,
+  "node_id": "CR_kwDOVmTZXs8AAAAiwKfpNw",
+  "head_sha": "f3136c30048fa9706d7d54c8a51a3df3afdac352",
+  "url": "https://api.github.com/repos/miik-su/MoonCrawler/actions/jobs/149261117751",
+  "html_url": "https://github.com/miik-su/MoonCrawler/actions/runs/48577289125/job/149261117751",
+  "status": "completed",
+  "conclusion": "cancelled",
+  "created_at": "2026-12-10T15:12:14Z",
+  "started_at": "2026-12-10T15:12:14Z",
+  "completed_at": "2026-12-10T15:27:15Z",
+  "name": "smoke (macos-15)",
+  "steps": [],
+  "check_run_url": "https://api.github.com/repos/miik-su/MoonCrawler/check-runs/149261117751",
+  "labels": [
+    "macos-15"
+  ],
+  "runner_id": 0,
+  "runner_name": "",
+  "runner_group_id": 0,
+  "runner_group_name": ""
+}
