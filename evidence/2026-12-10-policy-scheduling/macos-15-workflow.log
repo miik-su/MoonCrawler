@@ -1,0 +1,255 @@
+﻿2026-12-10T15:33:57.1393290Z Current runner version: '2.338.2'
+2026-12-10T15:33:57.1412150Z ##[group]Runner Image Provisioner
+2026-12-10T15:33:57.1412850Z Hosted Compute Agent
+2026-12-10T15:33:57.1413330Z Version: 20261111.635
+2026-12-10T15:33:57.1413840Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T15:33:57.1414420Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T15:33:57.1414960Z Worker ID: {f3b04b20-aeb7-416d-9bc6-0d7c44038e5e}
+2026-12-10T15:33:57.1415530Z Region: westus
+2026-12-10T15:33:57.1415970Z Cloud: MacCloud
+2026-12-10T15:33:57.1416430Z ##[endgroup]
+2026-12-10T15:33:57.1417460Z ##[group]Operating System
+2026-12-10T15:33:57.1417960Z macOS
+2026-12-10T15:33:57.1418380Z 15.8.3
+2026-12-10T15:33:57.1418800Z 24H241
+2026-12-10T15:33:57.1419250Z ##[endgroup]
+2026-12-10T15:33:57.1419700Z ##[group]Runner Image
+2026-12-10T15:33:57.1420190Z Image: macos-15-arm64
+2026-12-10T15:33:57.1421990Z Version: 20261207.0585.1
+2026-12-10T15:33:57.1423690Z Included Software: https://github.com/actions/runner-images/blob/macos-15-arm64/20261207.0585/images/macos/macos-15-arm64-Readme.md
+2026-12-10T15:33:57.1424960Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-15-arm64%2F20261207.0585
+2026-12-10T15:33:57.1425720Z ##[endgroup]
+2026-12-10T15:33:57.1426640Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T15:33:57.1428520Z Contents: read
+2026-12-10T15:33:57.1428970Z Metadata: read
+2026-12-10T15:33:57.1429420Z ##[endgroup]
+2026-12-10T15:33:57.1431060Z Secret source: Actions
+2026-12-10T15:33:57.1431770Z Cache mode: write
+2026-12-10T15:33:57.1432320Z Prepare workflow directory
+2026-12-10T15:33:57.1866730Z Prepare all required actions
+2026-12-10T15:33:57.2013860Z Getting action download info
+2026-12-10T15:33:57.6453610Z Download action repository 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-12-10T15:33:58.0484770Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-10T15:33:58.4972230Z Complete job name: smoke (macos-15)
+2026-12-10T15:33:58.5947600Z ##[group]Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+2026-12-10T15:33:58.5948590Z with:
+2026-12-10T15:33:58.5949760Z   repository: miik-su/MoonCrawler
+2026-12-10T15:33:58.5953100Z   token: ***
+2026-12-10T15:33:58.5953550Z   ssh-strict: true
+2026-12-10T15:33:58.5954010Z   ssh-user: git
+2026-12-10T15:33:58.5954470Z   persist-credentials: true
+2026-12-10T15:33:58.5954950Z   clean: true
+2026-12-10T15:33:58.5955480Z   sparse-checkout-cone-mode: true
+2026-12-10T15:33:58.5956020Z   fetch-depth: 1
+2026-12-10T15:33:58.5956470Z   fetch-tags: false
+2026-12-10T15:33:58.5956930Z   show-progress: true
+2026-12-10T15:33:58.5957400Z   lfs: false
+2026-12-10T15:33:58.5957830Z   submodules: false
+2026-12-10T15:33:58.5958290Z   set-safe-directory: true
+2026-12-10T15:33:58.5958790Z   allow-unsafe-pr-checkout: false
+2026-12-10T15:33:58.5959800Z ##[endgroup]
+2026-12-10T15:33:59.0006880Z Syncing repository: miik-su/MoonCrawler
+2026-12-10T15:33:59.0008800Z ##[group]Getting Git version info
+2026-12-10T15:33:59.0009520Z Working directory is '/Users/runner/work/MoonCrawler/MoonCrawler'
+2026-12-10T15:33:59.0010540Z [command]/opt/homebrew/bin/git version
+2026-12-10T15:33:59.0274530Z git version 2.56.1
+2026-12-10T15:33:59.0305760Z ##[endgroup]
+2026-12-10T15:33:59.0318840Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/4115e885-64f5-43f0-994e-199cb1caa37d/.gitconfig'
+2026-12-10T15:33:59.0322260Z Temporarily overriding HOME='/Users/runner/work/_temp/4115e885-64f5-43f0-994e-199cb1caa37d' before making global git config changes
+2026-12-10T15:33:59.0323810Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T15:33:59.0327220Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/MoonCrawler/MoonCrawler
+2026-12-10T15:33:59.0483530Z Deleting the contents of '/Users/runner/work/MoonCrawler/MoonCrawler'
+2026-12-10T15:33:59.0486810Z ##[group]Initializing the repository
+2026-12-10T15:33:59.0490960Z [command]/opt/homebrew/bin/git init /Users/runner/work/MoonCrawler/MoonCrawler
+2026-12-10T15:33:59.0960940Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T15:33:59.0962230Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T15:33:59.0963250Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T15:33:59.0964630Z hint: call:
+2026-12-10T15:33:59.0965290Z hint:
+2026-12-10T15:33:59.0965960Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T15:33:59.0966700Z hint:
+2026-12-10T15:33:59.0967400Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T15:33:59.0968640Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T15:33:59.0970140Z hint:
+2026-12-10T15:33:59.0970760Z hint: 	git branch -m <name>
+2026-12-10T15:33:59.0972900Z hint:
+2026-12-10T15:33:59.0973650Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T15:33:59.0974760Z Initialized empty Git repository in /Users/runner/work/MoonCrawler/MoonCrawler/.git/
+2026-12-10T15:33:59.0983190Z [command]/opt/homebrew/bin/git remote add origin https://github.com/miik-su/MoonCrawler
+2026-12-10T15:33:59.1088350Z ##[endgroup]
+2026-12-10T15:33:59.1089310Z ##[group]Disabling automatic garbage collection
+2026-12-10T15:33:59.1095270Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-10T15:33:59.1216010Z ##[endgroup]
+2026-12-10T15:33:59.1217070Z ##[group]Setting up auth
+2026-12-10T15:33:59.1218150Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T15:33:59.1277040Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T15:33:59.2876370Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T15:33:59.2911820Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T15:33:59.4404640Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T15:33:59.4480850Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T15:33:59.6287570Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T15:33:59.6431860Z ##[endgroup]
+2026-12-10T15:33:59.6434360Z ##[group]Fetching the repository
+2026-12-10T15:33:59.6438710Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f3136c30048fa9706d7d54c8a51a3df3afdac352:refs/remotes/origin/main
+2026-12-10T15:34:00.2330280Z From https://github.com/miik-su/MoonCrawler
+2026-12-10T15:34:00.2333840Z  * [new ref]         f3136c30048fa9706d7d54c8a51a3df3afdac352 -> origin/main
+2026-12-10T15:34:00.2340640Z ##[endgroup]
+2026-12-10T15:34:00.2343180Z ##[group]Determining the checkout info
+2026-12-10T15:34:00.2346030Z ##[endgroup]
+2026-12-10T15:34:00.2348230Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-10T15:34:00.2462740Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-10T15:34:00.2576500Z ##[group]Checking out the ref
+2026-12-10T15:34:00.2584170Z [command]/opt/homebrew/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-10T15:34:00.3497630Z Switched to a new branch 'main'
+2026-12-10T15:34:00.3500300Z branch 'main' set up to track 'origin/main'.
+2026-12-10T15:34:00.3506640Z ##[endgroup]
+2026-12-10T15:34:00.3655980Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-10T15:34:00.3779200Z f3136c30048fa9706d7d54c8a51a3df3afdac352
+2026-12-10T15:34:00.4209490Z Prepare all required actions
+2026-12-10T15:34:00.4343300Z ##[group]Run ./.github/actions/setup
+2026-12-10T15:34:00.4370570Z ##[endgroup]
+2026-12-10T15:34:00.4482680Z ##[start-action display=Run $ErrorActionPreference = 'Stop';id=__self.__run]
+2026-12-10T15:34:00.4553990Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-10T15:34:00.4555250Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-10T15:34:00.4556320Z [36;1m$isWin = 'macOS' -eq 'Windows'[0m
+2026-12-10T15:34:00.4557660Z [36;1m$installerName = if ($isWin) { 'powershell.ps1' } else { 'unix.sh' }[0m
+2026-12-10T15:34:00.4560230Z [36;1m$expected = if ($isWin) { '932ADE1E904779EF809F36AB98B3256AF26FB14F887C438107854B34E977EFE5' } else { '46495F8CDC0050F79B6CB195D66478D101CB3601D68506568FBE377FCDF2A9FE' }[0m
+2026-12-10T15:34:00.4562760Z [36;1m$installerPath = Join-Path $env:RUNNER_TEMP $installerName[0m
+2026-12-10T15:34:00.4564660Z [36;1mInvoke-WebRequest -Uri "https://cli.moonbitlang.com/install/$installerName" -OutFile $installerPath[0m
+2026-12-10T15:34:00.4567490Z [36;1mif ((Get-FileHash -Algorithm SHA256 -LiteralPath $installerPath).Hash -ne $expected) { throw 'Installer digest changed; review before updating the pin' }[0m
+2026-12-10T15:34:00.4570010Z [36;1mif ($isWin) { & $installerPath } else { & bash $installerPath $env:MOONBIT_INSTALL_VERSION }[0m
+2026-12-10T15:34:00.4571690Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'MoonBit installation failed' }[0m
+2026-12-10T15:34:00.4573310Z [36;1m$bin = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.moon/bin'[0m
+2026-12-10T15:34:00.4574870Z [36;1m$compiler = if ($isWin) { 'moonc.exe' } else { 'moonc' }[0m
+2026-12-10T15:34:00.4576250Z [36;1m$compilerVersion = & (Join-Path $bin $compiler) -v[0m
+2026-12-10T15:34:00.4578610Z [36;1mif ($LASTEXITCODE -ne 0 -or $compilerVersion -notmatch [regex]::Escape('v' + $env:MOONBIT_INSTALL_VERSION)) { throw 'Installed MoonBit compiler does not match the pinned release' }[0m
+2026-12-10T15:34:00.4581000Z [36;1mWrite-Output $compilerVersion[0m
+2026-12-10T15:34:00.4582180Z [36;1mAdd-Content -LiteralPath $env:GITHUB_PATH -Value $bin[0m
+2026-12-10T15:34:00.4611640Z shell: /usr/local/bin/pwsh -command ". '{0}'"
+2026-12-10T15:34:00.4612750Z env:
+2026-12-10T15:34:00.4613850Z   MOONBIT_INSTALL_VERSION: 1.0.0-rc1+3c0520448
+2026-12-10T15:34:00.4614980Z ##[endgroup]
+2026-12-10T15:34:02.5859480Z Downloading moonbit ...
+2026-12-10T15:34:02.7149460Z 
+2026-12-10T15:34:02.8176410Z                                                                            0.8%
+2026-12-10T15:34:02.9176940Z #####                                                                      6.9%
+2026-12-10T15:34:03.0167880Z ##########                                                                14.2%
+2026-12-10T15:34:03.1217570Z ################                                                          22.2%
+2026-12-10T15:34:03.2175620Z ####################                                                      28.4%
+2026-12-10T15:34:03.3192790Z ########################                                                  33.9%
+2026-12-10T15:34:03.4195180Z ##############################                                            42.3%
+2026-12-10T15:34:03.5208500Z ####################################                                      51.3%
+2026-12-10T15:34:03.6208760Z ###########################################                               60.4%
+2026-12-10T15:34:03.7213980Z #################################################                         69.3%
+2026-12-10T15:34:03.8285830Z ########################################################                  78.2%
+2026-12-10T15:34:03.9237720Z #############################################################             85.6%
+2026-12-10T15:34:04.0146500Z ###################################################################       94.2%
+2026-12-10T15:34:04.0242800Z ######################################################################## 100.0%
+2026-12-10T15:34:05.1054380Z Downloading core ...
+2026-12-10T15:34:05.2216830Z 
+2026-12-10T15:34:05.2550450Z ############################                                              38.9%
+2026-12-10T15:34:05.2637490Z ######################################################################## 100.0%
+2026-12-10T15:34:05.5906540Z Bundling core ...
+2026-12-10T15:34:14.7437770Z Finished. moon: ran 525 tasks, now up to date
+2026-12-10T15:34:14.8045230Z moonbit was installed successfully to ~/.moon 
+2026-12-10T15:34:14.8058110Z To verify the downloaded binaries, check https://www.moonbitlang.com/download#verifying-binaries for instructions.
+2026-12-10T15:34:14.8063890Z To know how to add shell completions, run 'moon shell-completion --help'
+2026-12-10T15:34:14.8118170Z Added "~/.moon/bin" to $PATH in "~/.bashrc" 
+2026-12-10T15:34:14.8218900Z To get started, run: 
+2026-12-10T15:34:14.8289380Z   source ~/.bashrc 
+2026-12-10T15:34:14.8291660Z   moon help 
+2026-12-10T15:34:14.9659350Z v1.0.0-rc1+3c0520448 (2026-11-26)
+2026-12-10T15:34:15.0600650Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=14611]
+2026-12-10T15:34:15.0748940Z ##[group]Run moon update
+2026-12-10T15:34:15.0749390Z [36;1mmoon update[0m
+2026-12-10T15:34:15.0817530Z shell: /bin/bash -e {0}
+2026-12-10T15:34:15.0818350Z ##[endgroup]
+2026-12-10T15:34:17.0529870Z Registry index cloned successfully
+2026-12-10T15:34:17.4358000Z Symbols updated successfully
+2026-12-10T15:34:17.4432480Z ##[group]Run moon check --target native --deny-warn
+2026-12-10T15:34:17.4433370Z [36;1mmoon check --target native --deny-warn[0m
+2026-12-10T15:34:17.4496380Z shell: /bin/bash -e {0}
+2026-12-10T15:34:17.4496660Z ##[endgroup]
+2026-12-10T15:34:17.5094370Z Downloading moonbitlang/async@0.22.5
+2026-12-10T15:34:17.5097370Z Downloading moonbitlang/x@0.5.7
+2026-12-10T15:34:17.5098610Z Downloading moonbit-community/html@0.2.4
+2026-12-10T15:34:19.7533430Z Finished. moon: ran 101 tasks, now up to date
+2026-12-10T15:34:19.7757210Z ##[group]Run moon build cmd/mooncrawler examples/offline --target native --deny-warn
+2026-12-10T15:34:19.7758200Z [36;1mmoon build cmd/mooncrawler examples/offline --target native --deny-warn[0m
+2026-12-10T15:34:19.7815790Z shell: /bin/bash -e {0}
+2026-12-10T15:34:19.7816180Z ##[endgroup]
+2026-12-10T15:34:31.1516640Z warning: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: archive library: /Users/runner/work/MoonCrawler/MoonCrawler/_build/native/debug/build/.mooncakes/moonbitlang/async/types/libtypes.a the table of contents is empty (no object file members in the library define global symbols)
+2026-12-10T15:34:31.1549640Z Finished. moon: ran 113 tasks, now up to date
+2026-12-10T15:34:31.1550820Z Artifacts:
+2026-12-10T15:34:31.1589190Z   miik-su/mooncrawler/cmd/mooncrawler   native  /Users/runner/work/MoonCrawler/MoonCrawler/_build/native/debug/build/cmd/mooncrawler/mooncrawler.exe
+2026-12-10T15:34:31.1593480Z   miik-su/mooncrawler/examples/offline  native  /Users/runner/work/MoonCrawler/MoonCrawler/_build/native/debug/build/examples/offline/offline.exe
+2026-12-10T15:34:31.1696480Z ##[group]Run moon fmt --check
+2026-12-10T15:34:31.1697130Z [36;1mmoon fmt --check[0m
+2026-12-10T15:34:31.1750950Z shell: /bin/bash -e {0}
+2026-12-10T15:34:31.1751700Z ##[endgroup]
+2026-12-10T15:34:33.0339270Z Finished. moon: ran 132 tasks, now up to date
+2026-12-10T15:34:33.0400590Z ##[group]Run moon info --target native
+2026-12-10T15:34:33.0401040Z [36;1mmoon info --target native[0m
+2026-12-10T15:34:33.0452670Z shell: /bin/bash -e {0}
+2026-12-10T15:34:33.0453590Z ##[endgroup]
+2026-12-10T15:34:34.0861000Z Finished. moon: ran 49 tasks, now up to date
+2026-12-10T15:34:34.1081090Z ##[group]Run git diff --exit-code -- '*.mbti'
+2026-12-10T15:34:34.1081440Z [36;1mgit diff --exit-code -- '*.mbti'[0m
+2026-12-10T15:34:34.1136850Z shell: /bin/bash -e {0}
+2026-12-10T15:34:34.1137140Z ##[endgroup]
+2026-12-10T15:34:34.2670120Z ##[group]Run moon test core/scope_test.mbt core/migration_test.mbt frontier/redirect_test.mbt robots/capacity_test.mbt security/boundary_test.mbt fuzz/corpus_test.mbt --target native
+2026-12-10T15:34:34.2678500Z [36;1mmoon test core/scope_test.mbt core/migration_test.mbt frontier/redirect_test.mbt robots/capacity_test.mbt security/boundary_test.mbt fuzz/corpus_test.mbt --target native[0m
+2026-12-10T15:34:34.2714070Z shell: /bin/bash -e {0}
+2026-12-10T15:34:34.2714300Z ##[endgroup]
+2026-12-10T15:34:40.3731670Z warning: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool: archive library: /Users/runner/work/MoonCrawler/MoonCrawler/_build/native/debug/test/.mooncakes/moonbitlang/async/types/libtypes.a the table of contents is empty (no object file members in the library define global symbols)
+2026-12-10T15:34:40.4191780Z Total tests: 6, passed: 6, failed: 0.
+2026-12-10T15:34:40.4346910Z ##[group]Run moon test engine/policy_test.mbt engine/fairness_test.mbt engine/robots_limits_test.mbt engine/failure_test.mbt storage/journal_test.mbt storage/file_safety_test.mbt --target native
+2026-12-10T15:34:40.4348430Z [36;1mmoon test engine/policy_test.mbt engine/fairness_test.mbt engine/robots_limits_test.mbt engine/failure_test.mbt storage/journal_test.mbt storage/file_safety_test.mbt --target native[0m
+2026-12-10T15:34:40.4449140Z shell: /bin/bash -e {0}
+2026-12-10T15:34:40.4450170Z ##[endgroup]
+2026-12-10T15:34:46.9830440Z Total tests: 9, passed: 9, failed: 0.
+2026-12-10T15:34:47.0015660Z ##[group]Run moon run tools/readiness_evidence.mbtx
+2026-12-10T15:34:47.0017580Z [36;1mmoon run tools/readiness_evidence.mbtx[0m
+2026-12-10T15:34:47.0081100Z shell: /bin/bash -e {0}
+2026-12-10T15:34:47.0081460Z ##[endgroup]
+2026-12-10T15:35:27.3134980Z Readiness evidence recorded for f3136c30048fa9706d7d54c8a51a3df3afdac352
+2026-12-10T15:35:27.3413730Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-10T15:35:27.3414670Z with:
+2026-12-10T15:35:27.3414980Z   name: focused-evidence-macos-15
+2026-12-10T15:35:27.3415220Z   path: _build/readiness/
+2026-12-10T15:35:27.3415410Z   if-no-files-found: warn
+2026-12-10T15:35:27.3416450Z   compression-level: 6
+2026-12-10T15:35:27.3416890Z   overwrite: false
+2026-12-10T15:35:27.3417130Z   include-hidden-files: false
+2026-12-10T15:35:27.3417940Z ##[endgroup]
+2026-12-10T15:35:27.8341390Z (node:10683) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T15:35:27.8342360Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T15:35:27.8424390Z With the provided path, there will be 13 files uploaded
+2026-12-10T15:35:27.8428610Z Artifact name is valid!
+2026-12-10T15:35:27.8429020Z Root directory input is valid!
+2026-12-10T15:35:28.1912940Z (node:10683) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T15:35:28.1928420Z Beginning upload of artifact content to blob storage
+2026-12-10T15:35:28.3406590Z Uploaded bytes 5809
+2026-12-10T15:35:28.3794710Z Finished uploading artifact content to blob storage!
+2026-12-10T15:35:28.3896770Z SHA256 digest of uploaded artifact zip is 0169b8a4c712ec77f5a92a7f023591312045913d11fa4b542da3bd5d4645f663
+2026-12-10T15:35:28.3956640Z Finalizing artifact upload
+2026-12-10T15:35:28.7696130Z Artifact focused-evidence-macos-15.zip successfully finalized. Artifact ID 16421313215
+2026-12-10T15:35:28.7696800Z Artifact focused-evidence-macos-15 has been successfully uploaded! Final size is 5809 bytes. Artifact ID is 16421313215
+2026-12-10T15:35:28.7697760Z Artifact download URL: https://github.com/miik-su/MoonCrawler/actions/runs/48577289125/artifacts/16421313215
+2026-12-10T15:35:28.7804800Z Post job cleanup.
+2026-12-10T15:35:28.9038820Z [command]/opt/homebrew/bin/git version
+2026-12-10T15:35:28.9166790Z git version 2.56.1
+2026-12-10T15:35:28.9211520Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/627bf532-dcb2-40b0-b292-9e550be98ef3/.gitconfig'
+2026-12-10T15:35:28.9238010Z Temporarily overriding HOME='/Users/runner/work/_temp/627bf532-dcb2-40b0-b292-9e550be98ef3' before making global git config changes
+2026-12-10T15:35:28.9241280Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T15:35:28.9245940Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/MoonCrawler/MoonCrawler
+2026-12-10T15:35:28.9351590Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T15:35:28.9473470Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T15:35:29.0993000Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T15:35:29.1002400Z http.https://github.com/.extraheader
+2026-12-10T15:35:29.1081430Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T15:35:29.1096120Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T15:35:29.2277730Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T15:35:29.2340890Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T15:35:29.3371550Z Cleaning up orphan processes
+2026-12-10T15:35:30.3149070Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
