@@ -3,9 +3,9 @@
 ## Unreleased — crawl policy and scheduling fixes
 
 - Match versioned Robots product groups and apply HTML base URLs in source order, excluding inert markup.
-- Park deferred requests without tying up page workers or reducing an existing redirect attempt.
+- Park deferred page and Robots redirect requests without tying up workers or reducing an existing page redirect attempt.
 - Keep selector link discovery when extraction is limited, and cap oversized title and description fields.
-- Remove abandoned staging files after checkpoint compaction.
+- Remove abandoned staging files on exclusive job reopen and after checkpoint compaction.
 
 ## Unreleased — completeness and recovery fixes
 

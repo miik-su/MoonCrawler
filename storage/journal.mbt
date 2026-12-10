@@ -250,8 +250,11 @@ async fn FileStore::write_checkpoint_data(
     } else {
       false
     }
-    let old_staging = name.has_prefix("staging-") && name.has_suffix(".tmp")
-    if old_shard || old_event || old_staging {
+    if is_staging_name(name) {
+      if remove_staging(self.directory + "/" + name) {
+        (self.probe)("cleanup_removed")
+      }
+    } else if old_shard || old_event {
       let removed = try @fs.remove(self.directory + "/" + name) catch {
         _ => false
       } noraise {

@@ -20,8 +20,8 @@ and performance verification remain release gates.
 | HTML | Exact `text/html` or `application/xhtml+xml` (case-insensitive, parameters excluded); default parser falls back to bounded link-only tokenization when the DOM budget is exceeded. Optional selectors require a DOM. |
 | Resource bounds | body default 2 MiB; parser 512K UTF-16 units, 4096 '<' preflight, 100K nodes after construction; Engine defaults to 10K links, 100 image references and 4 MiB JSON per page; retained page/metadata serialized defaults 128/16 MiB |
 | Frontier | default 1000 discovered tasks total, including terminal states; rejects excess discovery as backpressure |
-| Scheduler | worker and host slots, request-start spacing including Robots/redirects; waiting page tasks release their worker and redirect continuations preserve attempt counts |
-| Storage | locked trusted directory; incremental batches and segmented checkpoints with stale staging cleanup; 16 MiB per record; aggregate above 64 MiB tested |
+| Scheduler | worker and host slots, request-start spacing including Robots/redirects; deferred page and Robots redirect requests release their worker. Page redirect continuations preserve attempt counts. Robots redirect progress is in memory. |
+| Storage | locked trusted directory; incremental batches and segmented checkpoints. Stale staging files are removed on open under the exclusive lock and after compaction; 16 MiB per record; aggregate above 64 MiB tested. |
 | Export | CLI scans bounded records into a latest-page catalog, then writes one record at a time under a job lock; failed output may be partial |
 | Streaming jobs | CLI uses `Engine::new_streaming`; checkpoint validation, restore and compaction retain records/bounded shard batches rather than every page. Older monolithic jobs migrate through the existing bounded load |
 | Resume | successes retained, interrupted workers retry; a checkpoint error requires a new Engine loaded from storage. Host cooldown and Robots cache restart from configuration. |

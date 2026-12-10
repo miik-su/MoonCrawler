@@ -228,18 +228,23 @@ async fn Engine::send(
 }
 
 ///|
-async fn Engine::allowed_by_robots(self : Engine, url : @url.Url) -> Bool {
+async fn Engine::allowed_by_robots(
+  self : Engine,
+  url : @url.Url,
+  park_deferred~ : Bool = false,
+) -> Bool {
   if !self.config.robots {
     return true
   }
   let flight = self.robots_locks.get_or_init(url.origin(), () => OriginFlight::{
     lock: @async.Mutex(),
     waiters: 0,
+    redirect: None,
   })
   flight.waiters += 1
   defer {
     flight.waiters -= 1
-    if flight.waiters == 0 {
+    if flight.waiters == 0 && flight.redirect is None {
       self.robots_locks.remove(url.origin()) |> ignore
     }
   }
@@ -248,14 +253,18 @@ async fn Engine::allowed_by_robots(self : Engine, url : @url.Url) -> Bool {
   let rules = match self.robots.get(url.origin(), @async.now()) {
     Some(rules) => rules
     None => {
-      let mut target = @url.parse(url.origin() + "/robots.txt")
+      let (initial, start) = match flight.redirect {
+        Some(cursor) => cursor
+        None => (@url.parse(url.origin() + "/robots.txt"), 0)
+      }
+      let mut target = initial
       let response : @core.Response? = try {
-        for hops = 0; ; hops = hops + 1 {
+        for hops = start; ; hops = hops + 1 {
           let response = @async.with_timeout(self.config.timeout_ms, () => {
             self.send(
               target,
               body_limit=self.config.max_robots_bytes,
-              defer_if_busy=hops == 0,
+              defer_if_busy=park_deferred,
             )
           })
           if [301, 302, 303, 307, 308].contains(response.status) &&
@@ -269,6 +278,9 @@ async fn Engine::allowed_by_robots(self : Engine, url : @url.Url) -> Bool {
             }
             target = next
             self.defer_response(response, target.host)
+            if park_deferred {
+              flight.redirect = Some((target, hops + 1))
+            }
           } else {
             break Some(response)
           }
@@ -278,6 +290,7 @@ async fn Engine::allowed_by_robots(self : Engine, url : @url.Url) -> Bool {
         SlotDeferred(delay) => raise SlotDeferred(delay)
         _ => None
       }
+      flight.redirect = None
       match response {
         Some(r) => {
           if r.status == 429 || r.status == 503 {
@@ -324,7 +337,7 @@ async fn Engine::execute(self : Engine, lease : @core.Task) -> Unit {
       raise @core.Protocol("redirect loop")
     }
     visited[target.key()] = true
-    if !self.allowed_by_robots(target) {
+    if !self.allowed_by_robots(target, park_deferred=true) {
       raise @core.RobotsDenied
     }
     let (response, cached) = self.fetch_page(target)
