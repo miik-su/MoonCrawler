@@ -87,6 +87,14 @@ pub async fn FileStore::open(
   if !lock_file.try_lock(Exclusive) {
     raise @core.Storage("job directory already locked")
   }
+  // Files that never reached atomic publication are disposable once the
+  // exclusive writer lock proves there is no in-flight publication.
+  let names = @fs.readdir(directory) catch { _ => [] }
+  for name in names {
+    if is_staging_name(name) {
+      remove_staging(directory + "/" + name) |> ignore
+    }
+  }
   {
     directory,
     lock_file,
@@ -95,6 +103,24 @@ pub async fn FileStore::open(
     job_config: None,
     ledger: @core.PageLedger::new(),
     probe,
+  }
+}
+
+///|
+fn is_staging_name(name : String) -> Bool {
+  name.has_prefix("staging-") && name.has_suffix(".tmp")
+}
+
+///|
+async fn remove_staging(path : String) -> Bool {
+  try {
+    if @fs.kind(path, follow_symlink=false) != Regular {
+      return false
+    }
+    @fs.remove(path)
+    true
+  } catch {
+    _ => false
   }
 }
 

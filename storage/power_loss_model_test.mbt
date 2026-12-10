@@ -63,9 +63,14 @@ async test "unpublished staging is ignored" {
   defer @fs.rmdir(dir, recursive=true)
   power_fixture(dir) |> ignore
   @fs.rename(dir + "/event-1.json", dir + "/staging-cut.tmp")
+  @fs.mkdir(dir + "/staging-directory.tmp")
+  @fs.write_file(dir + "/unrelated.tmp", "keep")
   let snapshot = power_snapshot(dir)
   assert_eq(snapshot.tasks.length(), 0)
   assert_eq(snapshot.pages.length(), 0)
+  assert_false(@fs.exists(dir + "/staging-cut.tmp"))
+  assert_true(@fs.exists(dir + "/staging-directory.tmp"))
+  assert_true(@fs.exists(dir + "/unrelated.tmp"))
 }
 
 ///|

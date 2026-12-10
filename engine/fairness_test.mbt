@@ -98,3 +98,59 @@ async test "a deferred redirect target leaves a worker available for another hos
   assert_eq(site.paths, ["/limited", "/redirect", "/unrelated"])
   assert_eq(e.frontier.count(Succeeded), 1)
 }
+
+///|
+struct RobotsRedirectSite {
+  requests : Array[String]
+}
+
+///|
+impl @fetcher.UnsafeFetcher for RobotsRedirectSite with fn fetch(self, url, _) {
+  self.requests.push(url.key())
+  match (url.host, url.path) {
+    ("a.example", "/robots.txt") =>
+      {
+        url,
+        status: 302,
+        body: "",
+        headers: { "location": "https://b.example/rules", "retry-after": "1" },
+      }
+    (_, "/robots.txt") | (_, "/rules") =>
+      { url, status: 200, headers: {}, body: "User-agent: *\nAllow: /", }
+    _ =>
+      {
+        url,
+        status: 200,
+        headers: { "content-type": "text/html" },
+        body: "<p>ok",
+      }
+  }
+}
+
+///|
+async test "a delayed Robots redirect does not block unrelated page tasks or restart the redirect" {
+  let site = RobotsRedirectSite::{ requests: [], }
+  let config = {
+    ..@core.Config::default(),
+    allowed_hosts: ["a.example", "b.example", "c.example"],
+    concurrency: 1,
+    delay_ms: 0,
+  }
+  let engine = @engine.Engine::new(config, site, @storage.MemoryStore::new())
+  assert_true(engine.seed("https://a.example/page"))
+  let mut other_seeded = false
+  @async.with_timeout(5000, () => {
+    engine.run(should_stop=() => {
+      if !other_seeded && site.requests.contains("https://a.example/robots.txt") {
+        assert_true(engine.seed("https://c.example/page"))
+        other_seeded = true
+      }
+      false
+    })
+  })
+  assert_eq(site.requests, [
+    "https://a.example/robots.txt", "https://c.example/robots.txt", "https://c.example/page",
+    "https://b.example/rules", "https://a.example/page",
+  ])
+  assert_eq(engine.frontier.count(Succeeded), 2)
+}

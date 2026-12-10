@@ -34,7 +34,7 @@ fn check_export_path(path : String) -> Unit raise @core.CrawlError {
       (name.has_prefix("event-") || name.has_prefix("shard-")) &&
       name.has_suffix(".json")
     ) ||
-    (name.has_prefix("staging-") && name.has_suffix(".tmp")) {
+    is_staging_name(name) {
     raise @core.Invalid("export filename is reserved for job storage")
   }
 }
