@@ -34,4 +34,5 @@
 
 若未来分发依赖源码或静态/动态链接二进制，应针对实际发行物重新核查许可文本、
 NOTICE、链接库和修改说明。尤其应补全 x 安装包缺失的完整许可文本证据。
-当前未发布 Mooncakes 包，不将本地打包或源码检查等同于发行合规认证。
+Mooncakes 上的 0.3.0 已于 2026-11-28 发布。独立安装及公开 API 调用已有记录，
+后续 GitHub 源码变更须按被测提交核对。[发布和安装验证](https://github.com/miik-su/MoonCrawler/tree/main/evidence/2026-11-28-mooncakes)
