@@ -52,3 +52,19 @@ Windows 2022、Ubuntu 24.04 和 macOS 15 ARM64 均通过。每个平台的队列
 日志保留 GitHub 返回的时间戳、控制符和换行。此轮仅验证选定路径，未执行全量测试或注册表发布。
 
 [Windows 原始日志](48929942161/windows-2022.log) · [Ubuntu 原始日志](48929942161/ubuntu-24.04.log) · [macOS 原始日志](48929942161/macos-15.log)
+
+### 0.3.1 发布前验证
+
+[源码 b3f0c2e](https://github.com/miik-su/MoonCrawler/commit/b3f0c2e84f06be7fa88c2b32f9785dcad25bf2b4)
+同步了模块版本、CLI 帮助和默认 User-Agent。[定向 CI](https://github.com/miik-su/MoonCrawler/actions/runs/48930407388)
+在三个平台均通过，包括 Native 检查、构建、格式、接口、回环 CLI 和本地打包检查。
+
+| 平台 | 队列与策略 | 集成与故障处理 | GitHub 原始作业日志 |
+| --- | --- | --- | --- |
+| Windows 2022 | 6/6 | 9/9 | [日志](48930407388/windows-2022.log) |
+| Ubuntu 24.04 | 6/6 | 9/9 | [日志](48930407388/ubuntu-24.04.log) |
+| macOS 15 ARM64 | 6/6 | 9/9 | [日志](48930407388/macos-15.log) |
+
+Windows 本地运行 `moon run tools/package_check.mbtx`，归档含 151 个文件，必需条目与排除项检查通过。
+解包后 Native 严格检查通过，CLI 版本匹配，离线示例输出两条 JSONL 记录。
+本节仅记录定向测试和本地包验证。未运行全量测试，注册表发布和独立安装需另行核验。
