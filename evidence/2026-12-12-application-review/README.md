@@ -43,3 +43,12 @@ Windows 本地 RC1 运行 `moon run tools/cli_smoke.mbtx` 成功。除同时提�
 
 `moon test engine/contracts_test.mbt engine/engine_test.mbt storage/page_validation_test.mbt pipeline/pipeline_test.mbt --target native --deny-warn`
 通过 6 项，涉及页面身份、范围过滤、抓取及暂停恢复、存储预算和内容清洗。
+
+### 条件重抓三平台定向 CI
+
+[提交 308c603 的运行记录](https://github.com/miik-su/MoonCrawler/actions/runs/48929942161)中，
+Windows 2022、Ubuntu 24.04 和 macOS 15 ARM64 均通过。每个平台的队列与策略测试为 6/6，
+集成与故障处理为 9/9，Native 检查、构建、格式、接口对照、回环 CLI 及本地打包验证均成功。
+日志保留 GitHub 返回的时间戳、控制符和换行。此轮仅验证选定路径，未执行全量测试或注册表发布。
+
+[Windows 原始日志](48929942161/windows-2022.log) · [Ubuntu 原始日志](48929942161/ubuntu-24.04.log) · [macOS 原始日志](48929942161/macos-15.log)
