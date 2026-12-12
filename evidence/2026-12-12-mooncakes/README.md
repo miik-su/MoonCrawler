@@ -13,8 +13,29 @@
 | `moon run cmd/main --target native` | 退出码 0，默认 User-Agent、标题、正文及中文和空格相对链接编码断言通过 |
 
 发布后本地 ZIP 的 SHA-256 为 `f8e9d456150cb9761e9720cb18909a285e3fd53f6620ca9746db5d163b6c9b03`。
-独立安装使用 Windows 与 `moonc v1.0.0-rc1+3c0520448`。验证程序通过注册表依赖调用公开 API，
-使用合成 HTML，未运行全量测试。其他平台的源码验证范围见[定向 CI 日志](../2026-12-12-application-review/README.md)。
+上表为 Windows 本地结果。三个平台均使用 `moonc v1.0.0-rc1+3c0520448`。
+
+## Ubuntu 与 macOS ARM64 独立安装
+
+2026-12-12，[定向安装作业](https://github.com/miik-su/MoonCrawler/actions/runs/48969379394)在两个全新运行器上分别创建仓库外的 Native 项目。
+两份日志均记录了从 Mooncakes 下载 `miik-su/mooncrawler@0.3.1`、核对依赖声明与已安装清单、
+通过 `moon check --target native --deny-warn` 并运行下方四项断言的过程。
+
+| 运行器 | 实测架构 | 安装、严格编译、运行 | 原始日志 |
+| --- | --- | --- | --- |
+| [Ubuntu 24.04](https://github.com/miik-su/MoonCrawler/actions/runs/48969379394/job/150616448864) | Linux x86_64 | 均通过 | [Ubuntu 日志](ubuntu-24.04-x86_64.log) |
+| [macOS 15](https://github.com/miik-su/MoonCrawler/actions/runs/48969379394/job/150616448656) | Darwin arm64 | 均通过 | [macOS 日志](macos-15-arm64.log) |
+
+日志保留 GitHub 返回的时间戳、控制符和换行。SHA-256 如下。
+
+```text
+e5a5ec77f93eb226de5b493b815750e424be171cebe662e8523771a473302e7f  ubuntu-24.04-x86_64.log
+48e9acc7e84659e0734692a7917966a91273d0f1f2292e52d3ca023f84e1682d  macos-15-arm64.log
+```
+
+[验证工作流](../../.github/workflows/registry-031.yml)和[独立项目样例](../../.github/registry-consumer/)
+只验证注册表安装、Native 编译、默认 User-Agent 和合成 HTML 的标题、正文及链接提取。
+此次安装验证未访问真实站点，未覆盖其他架构或全量测试。仓库源码的验证见[定向 CI 日志](../2026-12-12-application-review/README.md)。
 
 ## 关键输出摘录
 

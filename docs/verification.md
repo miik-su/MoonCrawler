@@ -3,7 +3,8 @@
 ## Mooncakes 0.3.1
 
 [Release and consumer verification](../evidence/2026-12-12-mooncakes/README.md)
-records the registry response, an independent Windows Native installation and
+records the registry response, independent Native installations on Windows,
+Ubuntu 24.04 x86_64 and macOS 15 ARM64, raw Linux and macOS job logs and
 checks for the default User-Agent, HTML extraction and Unicode links.
 
 ## Robots, HTML references and scheduling
