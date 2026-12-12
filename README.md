@@ -107,10 +107,12 @@ Frontier 的独立 fencing API 不表示 Engine 提供运行时抢占、续租�
 - [本期实质贡献索引](https://github.com/miik-su/MoonCrawler/blob/main/docs/monthly-contributions.md)
 - [持续维护基线](https://github.com/miik-su/MoonCrawler/blob/main/docs/maintenance-baseline.md)
 - [工程与材料准备状态](https://github.com/miik-su/MoonCrawler/blob/main/docs/participation-readiness.md)
+- [申报承诺逐项核对](https://github.com/miik-su/MoonCrawler/tree/main/evidence/2026-12-12-application-review)
 
 测试范围、命令和原始结果见[验证记录](https://github.com/miik-su/MoonCrawler/blob/main/docs/verification.md)。API 精确签名见各包的 `pkg.generated.mbti`。
 包名为 `miik-su/mooncrawler`，公开版本见 [Mooncakes 包页面](https://mooncakes.io/docs/miik-su/mooncrawler)。
 在其他 MoonBit 项目中可用 `moon add miik-su/mooncrawler@0.3.0` 添加 0.3.0 依赖，构建时选择 Native 目标。
+注册表上的 0.3.0 发布于 2026-11-28。之后的修复见 GitHub `main` 与变更日志，复现时请选用对应提交。
 历史证据、验证脚本及探针保存在 GitHub，发布包将它们排除。打包后源码检查和离线示例可用
 `moon run tools/package_check.mbtx` 验证。
 项目源代码采用 [Apache-2.0](LICENSE)。[NOTICE](NOTICE) 和

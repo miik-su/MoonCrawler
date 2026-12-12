@@ -40,6 +40,6 @@ Windows 本地用同一 RC1 编译器运行扩展后的 `moon run tools/cli_smok
 
 | 平台 | 原始 CLI 输出 | CI 制品 |
 | --- | --- | --- |
-+| windows-2022 | [CLI 日志](wide-matrix-windows-2022-ci.log) | [制品](https://github.com/miik-su/MoonCrawler/actions/runs/47494013326/artifacts/15921768468) |
+| windows-2022 | [CLI 日志](wide-matrix-windows-2022-ci.log) | [制品](https://github.com/miik-su/MoonCrawler/actions/runs/47494013326/artifacts/15921768468) |
 | ubuntu-24.04 | [CLI 日志](wide-matrix-ubuntu-24.04-ci.log) | [制品](https://github.com/miik-su/MoonCrawler/actions/runs/47494013326/artifacts/15921663584) |
 | macos-15 | [CLI 日志](wide-matrix-macos-15-ci.log) | [制品](https://github.com/miik-su/MoonCrawler/actions/runs/47494013326/artifacts/15921523990) |
