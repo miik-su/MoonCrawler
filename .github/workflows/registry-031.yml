@@ -1,0 +1,51 @@
+name: Mooncakes 0.3.1 independent install
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/registry-031.yml'
+      - '.github/registry-consumer/**'
+permissions:
+  contents: read
+jobs:
+  consumer:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup
+            .github/registry-consumer
+      - uses: ./.github/actions/setup
+      - name: Create independent Native consumer outside checkout
+        shell: bash
+        run: |
+          uname -sm
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            test "$(uname -m)" = arm64
+          fi
+          moon version --all
+          mkdir -p "$RUNNER_TEMP/consumer/cmd/main"
+          cp .github/registry-consumer/main.mbt.txt "$RUNNER_TEMP/consumer/cmd/main/main.mbt"
+          cp .github/registry-consumer/moon.pkg.txt "$RUNNER_TEMP/consumer/cmd/main/moon.pkg"
+          printf 'name = "local/mooncrawler_release_check"\nversion = "0.1.0"\npreferred_target = "native"\n' > "$RUNNER_TEMP/consumer/moon.mod"
+      - name: Download and verify registry version
+        working-directory: ${{ runner.temp }}/consumer
+        shell: bash
+        run: |
+          moon update
+          moon add miik-su/mooncrawler@0.3.1
+          grep -F '"miik-su/mooncrawler@0.3.1"' moon.mod
+          grep -Fx 'version = "0.3.1"' .mooncakes/miik-su/mooncrawler/moon.mod
+      - name: Check installed public API
+        working-directory: ${{ runner.temp }}/consumer
+        run: moon check --target native --deny-warn
+      - name: Verify User-Agent, HTML extraction and Unicode URL
+        working-directory: ${{ runner.temp }}/consumer
+        run: moon run cmd/main --target native

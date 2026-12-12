@@ -1,0 +1,11 @@
+import {
+  "miik-su/mooncrawler/core",
+  "miik-su/mooncrawler/parser",
+  "miik-su/mooncrawler/url",
+}
+
+pkgtype(kind: "executable")
+
+options(
+  supported_targets: "native",
+)

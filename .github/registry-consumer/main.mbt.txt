@@ -1,0 +1,15 @@
+///|
+fn main raise {
+  assert_eq(@core.Config::default().user_agent, "MoonCrawler/0.3.1")
+  let input : @core.Response = {
+    url: @url.parse("https://example.com/"),
+    status: 200,
+    headers: { "content-type": "text/html" },
+    body: "<title>Registry check</title><p>Offline test</p><a href='中文 page'></a>",
+  }
+  let page = @parser.extract(input)
+  assert_eq(page.title, "Registry check")
+  assert_eq(page.text, "Offline test")
+  assert_eq(page.links, ["https://example.com/%E4%B8%AD%E6%96%87%20page"])
+  println("Mooncakes miik-su/mooncrawler@0.3.1: native consumer passed")
+}
