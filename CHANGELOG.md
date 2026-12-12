@@ -2,6 +2,7 @@
 
 ## Unreleased — crawl policy and scheduling fixes
 
+- Allow HEAD metadata for representations larger than the GET download budget while retaining response header limits.
 - Match versioned Robots product groups and apply HTML base URLs in source order, excluding inert markup.
 - Park deferred page and Robots redirect requests without tying up workers or reducing an existing page redirect attempt.
 - Keep selector link discovery when extraction is limited, and cap oversized title and description fields.

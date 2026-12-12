@@ -53,11 +53,8 @@ pub async fn CurlFetcher::request(
       seconds,
       "--max-time",
       seconds,
-      "--max-filesize",
-      config.max_body_bytes.to_string(),
       "--resolve",
       "\{url.host}:\{url.port}:\{ip}",
-      "--include",
       "--compressed",
       "--write-out",
       "%{stderr}MOONCRAWLER_REMOTE=%{remote_ip}\n",
@@ -66,6 +63,10 @@ pub async fn CurlFetcher::request(
     ]
     if verb == "HEAD" {
       args.push("--head")
+    } else {
+      args.push("--include")
+      args.push("--max-filesize")
+      args.push(config.max_body_bytes.to_string())
     }
     for name, value in headers {
       let n = name.to_lower()
