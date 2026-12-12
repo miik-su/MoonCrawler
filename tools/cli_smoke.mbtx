@@ -37,6 +37,9 @@ async fn main {
   let ns = " xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'"
   let requests : Array[String] = []
   let mut revalidated = 0
+  let modified = "Sat, 01 Jan 2000 00:00:00 GMT"
+  let mut tag_only = 0
+  let mut date_only = 0
   let remediation_links = [
     ("next.html", "/docs/next.html"), ("./another", "/docs/another"),
     ("../up", "/up"), ("../../top", "/top"), ("/root", "/root"),
@@ -48,6 +51,23 @@ async fn main {
     let serving = group.spawn(() => {
       server.run_forever((request, _reader, conn) => {
         requests.push(request.path)
+        if request.path == "/date-only" {
+          assert_true(request.headers.get("If-None-Match") is None)
+          if request.headers.get("If-Modified-Since") is Some(date) {
+            assert_eq(date, modified)
+            date_only += 1
+            conn.send_response(304, "Not Modified")
+            conn.end_response()
+            return
+          }
+        }
+        if request.path == "/tag-only" {
+          assert_true(request.headers.get("If-Modified-Since") is None)
+          if request.headers.get("If-None-Match") is Some(tag) {
+            assert_eq(tag, "\"v1\"")
+            tag_only += 1
+          }
+        }
         if request.path == "/" && request.headers.get("If-None-Match") == Some("\"home-1\"") {
           assert_eq(request.headers.get("If-Modified-Since"), Some("Sat, 01 Jan 2000 00:00:00 GMT"))
           revalidated += 1
@@ -56,6 +76,8 @@ async fn main {
           return
         }
         let body = match request.path {
+          "/date-only" => "<title>Reused by date</title>"
+          "/tag-only" => if tag_only == 0 { "<title>Old version</title>" } else { "<title>Updated by tag</title>" }
           "/remediation/index" => {
             let html = StringBuilder()
             html.write_string("<base href='../docs/'>")
@@ -96,6 +118,10 @@ async fn main {
         }
         let headers : Map[@http.CaseInsensitiveString, String] = if request.path == "/" {
           {"Content-Type": "text/html; charset=utf-8", "ETag": "\"home-1\"", "Last-Modified": "Sat, 01 Jan 2000 00:00:00 GMT"}
+        } else if request.path == "/date-only" {
+          {"Content-Type": "text/html", "Last-Modified": modified}
+        } else if request.path == "/tag-only" {
+          {"Content-Type": "text/html", "ETag": if tag_only == 0 { "\"v1\"" } else { "\"v2\"" }}
         } else { {"Content-Type": "text/html; charset=utf-8"} }
         conn.send_response(200, "OK", extra_headers=headers)
         conn.write(body)
@@ -129,6 +155,19 @@ async fn main {
     old.sort()
     current.sort()
     assert_eq(current, old)
+    let initial = dir + "/validators"
+    let updated = dir + "/updated"
+    let targets = [url + "date-only", url + "tag-only"]
+    ignore(cli(["crawl", dir + "/config.json", initial, ..targets]))
+    ignore(cli(["recrawl", dir + "/config.json", updated, initial, ..targets]))
+    assert_eq(date_only, 1)
+    assert_eq(tag_only, 1)
+    let export_path = dir + "/updated.jsonl"
+    ignore(cli(["export", updated, export_path]))
+    let exported = @fs.read_file(export_path).text()
+    assert_true(exported.contains("Reused by date"))
+    assert_true(exported.contains("Updated by tag"))
+    assert_false(exported.contains("Old version"))
     let discovered = cli(["crawl-robots", dir + "/config.json", dir + "/discovered", url])
     assert_true(discovered.contains("queued 2 Sitemap URLs"))
     assert_true(discovered.contains("saved 1 pages"))

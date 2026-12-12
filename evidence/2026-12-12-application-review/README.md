@@ -33,3 +33,13 @@ GitHub 首轮的 Ubuntu 24.04 和 macOS 15 ARM64 通过。Windows 2022 因官方
 100K 结果来自合成任务，65 MiB 结果来自合成页面聚合往返。历史三平台结果对应各自记录的源码，
 本轮定向复测不包含全量测试、公开站点吞吐量、全面安全审计或设备掉电验证。
 本轮 GitHub 修复尚未重新发布至 Mooncakes。
+
+### 条件重抓补测
+
+Windows 本地 RC1 运行 `moon run tools/cli_smoke.mbtx` 成功。除同时提供两个验证器的原有场景外，
+回环服务还分别核对了两个 URL 的请求头。只有 Last-Modified 的页面仅发送 If-Modified-Since，
+收到 304 后导出保留原页。只有 ETag 的页面仅发送 If-None-Match，收到更新的 200 后导出新内容。
+两个场景各收到一次条件请求。测试使用独立的前后两轮文件作业和合成页面。
+
+`moon test engine/contracts_test.mbt engine/engine_test.mbt storage/page_validation_test.mbt pipeline/pipeline_test.mbt --target native --deny-warn`
+通过 6 项，涉及页面身份、范围过滤、抓取及暂停恢复、存储预算和内容清洗。
