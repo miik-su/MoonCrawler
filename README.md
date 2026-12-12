@@ -6,7 +6,7 @@
 
 工作流程：URL 规范化 → Host 分组队列 → 默认 curl 安全传输 → Robots / 域名调度 → HTML 提取 → Pipeline → 增量持久化与重启恢复。
 
-当前源码为 **0.3.0 开发版**，面向有明确站点授权范围的静态网页采集和离线内容处理。
+当前源码为 **0.3.1**，面向有明确站点授权范围的静态网页采集和离线内容处理。
 支持范围见[兼容矩阵](docs/compatibility.md)。各批验证按被测提交索引，包含三平台
 定向运行及历史合成负载数据。[0.3.0 三平台结果及模型](https://github.com/miik-su/MoonCrawler/tree/main/evidence/2026-11-26-0.3.0) ·
 [历次验证记录](https://github.com/miik-su/MoonCrawler/blob/main/docs/verification.md)
@@ -111,8 +111,8 @@ Frontier 的独立 fencing API 不表示 Engine 提供运行时抢占、续租�
 
 测试范围、命令和原始结果见[验证记录](https://github.com/miik-su/MoonCrawler/blob/main/docs/verification.md)。API 精确签名见各包的 `pkg.generated.mbti`。
 包名为 `miik-su/mooncrawler`，公开版本见 [Mooncakes 包页面](https://mooncakes.io/docs/miik-su/mooncrawler)。
-在其他 MoonBit 项目中可用 `moon add miik-su/mooncrawler@0.3.0` 添加 0.3.0 依赖，构建时选择 Native 目标。
-注册表上的 0.3.0 发布于 2026-11-28。之后的修复见 GitHub `main` 与变更日志，复现时请选用对应提交。
+在其他 MoonBit 项目中可用 `moon add miik-su/mooncrawler` 添加注册表最新版本，构建时选择 Native 目标。
+如需复现 2026-11-28 的发行版，可指定 `miik-su/mooncrawler@0.3.0`。各版本修复见[变更日志](CHANGELOG.md)。
 历史证据、验证脚本及探针保存在 GitHub，发布包将它们排除。打包后源码检查和离线示例可用
 `moon run tools/package_check.mbtx` 验证。
 项目源代码采用 [Apache-2.0](LICENSE)。[NOTICE](NOTICE) 和

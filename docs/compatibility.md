@@ -1,6 +1,6 @@
 # Supported scope and remaining work
 
-This describes the 0.3.0 development source profile.
+This describes the 0.3.1 source profile.
 P0/P1 modules have executable implementations; broader acceptance, portability
 and performance verification remain release gates.
 
