@@ -25,6 +25,11 @@ HEAD 修复提交为 `54ba446`。Windows 使用 `moonc v1.0.0-rc1+3c0520448`。
 - Fetcher、100K 队列、65 MiB 检查点、故障恢复、调度与相对链接，共 12 项定向测试通过。
 - 回环 CLI 冒烟覆盖抓取、恢复、导出、条件 GET、Robots Sitemap、100 个相对目标与 1000 个图片引用、5000 张图片时的后续链接发现，以及超预算父页的子任务恢复。
 
+GitHub 首轮的 Ubuntu 24.04 和 macOS 15 ARM64 通过。Windows 2022 因官方安装脚本摘要变更在安装阶段停止，未执行测试。
+核对脚本后以 `d822870` 更新 Windows 摘要，仍使用同一 RC1；随后三个平台的 Native 检查、构建和核心定向作业均通过。
+[首轮结果](https://github.com/miik-su/MoonCrawler/actions/runs/48928844845) ·
+[三平台复测及原始作业日志](https://github.com/miik-su/MoonCrawler/actions/runs/48929149886)
+
 100K 结果来自合成任务，65 MiB 结果来自合成页面聚合往返。历史三平台结果对应各自记录的源码，
 本轮定向复测不包含全量测试、公开站点吞吐量、全面安全审计或设备掉电验证。
 本轮 GitHub 修复尚未重新发布至 Mooncakes。
