@@ -1,5 +1,11 @@
 # Focused verification
 
+## Mooncakes 0.3.1
+
+[Release and consumer verification](../evidence/2026-12-12-mooncakes/README.md)
+records the registry response, an independent Windows Native installation and
+checks for the default User-Agent, HTML extraction and Unicode links.
+
 ## Robots, HTML references and scheduling
 
 [Targeted regression evidence](../evidence/2026-12-10-policy-scheduling/README.md)
