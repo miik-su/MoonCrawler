@@ -1,0 +1,346 @@
+﻿2026-12-12T04:18:05.0943696Z Current runner version: '2.338.2'
+2026-12-12T04:18:05.0969460Z ##[group]Runner Image Provisioner
+2026-12-12T04:18:05.0970250Z Hosted Compute Agent
+2026-12-12T04:18:05.0970805Z Version: 20261207.648
+2026-12-12T04:18:05.0971341Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-12T04:18:05.0971994Z Build Date: 2026-12-07T12:11:09Z
+2026-12-12T04:18:05.0972638Z Worker ID: {5e1cf5be-3618-4d85-8d8f-8c524125c722}
+2026-12-12T04:18:05.0973288Z Region: eastus2
+2026-12-12T04:18:05.0973754Z Cloud: Azure
+2026-12-12T04:18:05.0974218Z ##[endgroup]
+2026-12-12T04:18:05.0975402Z ##[group]Operating System
+2026-12-12T04:18:05.0975983Z Microsoft Windows Server 2022
+2026-12-12T04:18:05.0976506Z 10.0.20348
+2026-12-12T04:18:05.0976928Z Datacenter
+2026-12-12T04:18:05.0977414Z ##[endgroup]
+2026-12-12T04:18:05.0977939Z ##[group]Runner Image
+2026-12-12T04:18:05.0978470Z Image: windows-2022
+2026-12-12T04:18:05.0978944Z Version: 20261207.389.1
+2026-12-12T04:18:05.0981483Z Included Software: https://github.com/actions/runner-images/blob/win22/20261207.389/images/windows/Windows2022-Readme.md
+2026-12-12T04:18:05.0983299Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261207.389
+2026-12-12T04:18:05.0984383Z ##[endgroup]
+2026-12-12T04:18:05.0985602Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T04:18:05.0988411Z Contents: read
+2026-12-12T04:18:05.0989087Z Metadata: read
+2026-12-12T04:18:05.0989666Z ##[endgroup]
+2026-12-12T04:18:05.0992203Z Secret source: Actions
+2026-12-12T04:18:05.0993055Z Cache mode: write
+2026-12-12T04:18:05.0993732Z Prepare workflow directory
+2026-12-12T04:18:05.1336393Z Prepare all required actions
+2026-12-12T04:18:05.1437997Z Getting action download info
+2026-12-12T04:18:05.4405092Z Download action repository 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-12-12T04:18:05.5459884Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-12T04:18:05.8398182Z Complete job name: smoke (windows-2022)
+2026-12-12T04:18:06.0325321Z ##[group]Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+2026-12-12T04:18:06.0327032Z with:
+2026-12-12T04:18:06.0327525Z   repository: miik-su/MoonCrawler
+2026-12-12T04:18:06.0331415Z   token: ***
+2026-12-12T04:18:06.0331869Z   ssh-strict: true
+2026-12-12T04:18:06.0332352Z   ssh-user: git
+2026-12-12T04:18:06.0332852Z   persist-credentials: true
+2026-12-12T04:18:06.0333360Z   clean: true
+2026-12-12T04:18:06.0333801Z   sparse-checkout-cone-mode: true
+2026-12-12T04:18:06.0334344Z   fetch-depth: 1
+2026-12-12T04:18:06.0334814Z   fetch-tags: false
+2026-12-12T04:18:06.0335350Z   show-progress: true
+2026-12-12T04:18:06.0335842Z   lfs: false
+2026-12-12T04:18:06.0336306Z   submodules: false
+2026-12-12T04:18:06.0336771Z   set-safe-directory: true
+2026-12-12T04:18:06.0337271Z   allow-unsafe-pr-checkout: false
+2026-12-12T04:18:06.0338013Z ##[endgroup]
+2026-12-12T04:18:06.1848701Z Syncing repository: miik-su/MoonCrawler
+2026-12-12T04:18:06.1850626Z ##[group]Getting Git version info
+2026-12-12T04:18:06.1851253Z Working directory is 'D:\a\MoonCrawler\MoonCrawler'
+2026-12-12T04:18:06.2752267Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-12T04:18:06.6189265Z git version 2.56.1.windows.2
+2026-12-12T04:18:06.6234095Z ##[endgroup]
+2026-12-12T04:18:06.6254394Z Temporarily overriding HOME='D:\a\_temp\4fc38f99-9179-48c1-8d49-2f672b6f8050' before making global git config changes
+2026-12-12T04:18:06.6264801Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T04:18:06.6267978Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\MoonCrawler\MoonCrawler
+2026-12-12T04:18:06.6882676Z Deleting the contents of 'D:\a\MoonCrawler\MoonCrawler'
+2026-12-12T04:18:06.6888217Z ##[group]Initializing the repository
+2026-12-12T04:18:06.6898215Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\MoonCrawler\MoonCrawler
+2026-12-12T04:18:06.7656595Z Initialized empty Git repository in D:/a/MoonCrawler/MoonCrawler/.git/
+2026-12-12T04:18:06.7700467Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/miik-su/MoonCrawler
+2026-12-12T04:18:06.8327250Z ##[endgroup]
+2026-12-12T04:18:06.8329084Z ##[group]Disabling automatic garbage collection
+2026-12-12T04:18:06.8335721Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-12T04:18:06.8636575Z ##[endgroup]
+2026-12-12T04:18:06.8638623Z ##[group]Setting up auth
+2026-12-12T04:18:06.8649481Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T04:18:06.8954461Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-12T04:18:08.2672114Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T04:18:08.2997727Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-12T04:18:08.8108627Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T04:18:08.8423818Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-12T04:18:09.3584268Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-12T04:18:09.3905985Z ##[endgroup]
+2026-12-12T04:18:09.3906825Z ##[group]Fetching the repository
+2026-12-12T04:18:09.3928489Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +308c603e49701d97ebb4b35c6514f9ff71d28330:refs/remotes/origin/main
+2026-12-12T04:18:10.3346874Z From https://github.com/miik-su/MoonCrawler
+2026-12-12T04:18:10.3347767Z  * [new ref]         308c603e49701d97ebb4b35c6514f9ff71d28330 -> origin/main
+2026-12-12T04:18:10.3386783Z ##[endgroup]
+2026-12-12T04:18:10.3387541Z ##[group]Determining the checkout info
+2026-12-12T04:18:10.3388342Z ##[endgroup]
+2026-12-12T04:18:10.3398412Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-12T04:18:10.3853474Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-12T04:18:10.4157170Z ##[group]Checking out the ref
+2026-12-12T04:18:10.4167312Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B main refs/remotes/origin/main
+2026-12-12T04:18:10.5301289Z Switched to a new branch 'main'
+2026-12-12T04:18:10.5362406Z branch 'main' set up to track 'origin/main'.
+2026-12-12T04:18:10.5402799Z ##[endgroup]
+2026-12-12T04:18:10.5848315Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-12T04:18:10.6140158Z 308c603e49701d97ebb4b35c6514f9ff71d28330
+2026-12-12T04:18:10.6588911Z Prepare all required actions
+2026-12-12T04:18:10.6647173Z ##[group]Run ./.github/actions/setup
+2026-12-12T04:18:10.6647589Z ##[endgroup]
+2026-12-12T04:18:10.6752381Z ##[start-action display=Run $ErrorActionPreference = 'Stop';id=__self.__run]
+2026-12-12T04:18:10.6906281Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-12T04:18:10.6906865Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-12T04:18:10.6907267Z [36;1m$isWin = 'Windows' -eq 'Windows'[0m
+2026-12-12T04:18:10.6907752Z [36;1m$installerName = if ($isWin) { 'powershell.ps1' } else { 'unix.sh' }[0m
+2026-12-12T04:18:10.6908627Z [36;1m$expected = if ($isWin) { '347BEE7F836673618049F9A86C0C4DD57D5A5C6A989FFFA333FE88ECA29FCE08' } else { '46495F8CDC0050F79B6CB195D66478D101CB3601D68506568FBE377FCDF2A9FE' }[0m
+2026-12-12T04:18:10.6910636Z [36;1m$installerPath = Join-Path $env:RUNNER_TEMP $installerName[0m
+2026-12-12T04:18:10.6911498Z [36;1mInvoke-WebRequest -Uri "https://cli.moonbitlang.com/install/$installerName" -OutFile $installerPath[0m
+2026-12-12T04:18:10.6912405Z [36;1mif ((Get-FileHash -Algorithm SHA256 -LiteralPath $installerPath).Hash -ne $expected) { throw 'Installer digest changed; review before updating the pin' }[0m
+2026-12-12T04:18:10.6913248Z [36;1mif ($isWin) { & $installerPath } else { & bash $installerPath $env:MOONBIT_INSTALL_VERSION }[0m
+2026-12-12T04:18:10.6913823Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'MoonBit installation failed' }[0m
+2026-12-12T04:18:10.6914428Z [36;1m$bin = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.moon/bin'[0m
+2026-12-12T04:18:10.6914920Z [36;1m$compiler = if ($isWin) { 'moonc.exe' } else { 'moonc' }[0m
+2026-12-12T04:18:10.6915383Z [36;1m$compilerVersion = & (Join-Path $bin $compiler) -v[0m
+2026-12-12T04:18:10.6916167Z [36;1mif ($LASTEXITCODE -ne 0 -or $compilerVersion -notmatch [regex]::Escape('v' + $env:MOONBIT_INSTALL_VERSION)) { throw 'Installed MoonBit compiler does not match the pinned release' }[0m
+2026-12-12T04:18:10.6916960Z [36;1mWrite-Output $compilerVersion[0m
+2026-12-12T04:18:10.6917394Z [36;1mAdd-Content -LiteralPath $env:GITHUB_PATH -Value $bin[0m
+2026-12-12T04:18:10.7209244Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-12T04:18:10.7209754Z env:
+2026-12-12T04:18:10.7210110Z   MOONBIT_INSTALL_VERSION: 1.0.0-rc1+3c0520448
+2026-12-12T04:18:10.7210460Z ##[endgroup]
+2026-12-12T04:18:11.7546596Z Downloading moonbit ...
+2026-12-12T04:18:13.6904764Z Downloading core ...
+2026-12-12T04:18:18.8556438Z Bundling core ...
+2026-12-12T04:18:28.2109741Z Finished. moon: ran 525 tasks, now up to date
+2026-12-12T04:18:28.3440276Z To verify the downloaded binaries, check https://www.moonbitlang.com/download#verifying-binaries for instructions.
+2026-12-12T04:18:28.3980422Z Added ~/.moon/bin to the PATH.
+2026-12-12T04:18:28.3981115Z Please restart your terminal to use moonbit.
+2026-12-12T04:18:28.3981771Z To know how to add shell completions, run 'moon shell-completion --help'
+2026-12-12T04:18:28.4558424Z v1.0.0-rc1+3c0520448 (2026-11-26)
+2026-12-12T04:18:28.4924405Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=17817]
+2026-12-12T04:18:28.5113013Z ##[group]Run moon update
+2026-12-12T04:18:28.5113416Z [36;1mmoon update[0m
+2026-12-12T04:18:28.5158340Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-12T04:18:28.5158849Z ##[endgroup]
+2026-12-12T04:18:37.1777460Z Registry index cloned successfully
+2026-12-12T04:18:37.7337112Z Symbols updated successfully
+2026-12-12T04:18:37.8412965Z ##[group]Run moon check --target native --deny-warn
+2026-12-12T04:18:37.8413638Z [36;1mmoon check --target native --deny-warn[0m
+2026-12-12T04:18:37.8454535Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-12T04:18:37.8455054Z ##[endgroup]
+2026-12-12T04:18:38.0956073Z Downloading moonbitlang/x@0.5.7
+2026-12-12T04:18:38.0970379Z Downloading moonbitlang/async@0.22.5
+2026-12-12T04:18:38.0985071Z Downloading moonbit-community/html@0.2.4
+2026-12-12T04:18:40.1091582Z Finished. moon: ran 101 tasks, now up to date
+2026-12-12T04:18:40.2752400Z ##[group]Run moon build cmd/mooncrawler examples/offline --target native --deny-warn
+2026-12-12T04:18:40.2753623Z [36;1mmoon build cmd/mooncrawler examples/offline --target native --deny-warn[0m
+2026-12-12T04:18:40.2795089Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-12T04:18:40.2795549Z ##[endgroup]
+2026-12-12T04:18:55.4849701Z watch_kqueue.c
+2026-12-12T04:18:55.4850196Z watch_inotify.c
+2026-12-12T04:18:55.4850539Z stub.c
+2026-12-12T04:18:55.4851374Z stub.c
+2026-12-12T04:18:55.4851759Z watch_windows.c
+2026-12-12T04:18:55.4852064Z dir.c
+2026-12-12T04:18:55.4852356Z stub.c
+2026-12-12T04:18:55.4852625Z epoll.c
+2026-12-12T04:18:55.4853053Z io_unix.c
+2026-12-12T04:18:55.4853700Z event_bus.c
+2026-12-12T04:18:55.4854027Z kqueue.c
+2026-12-12T04:18:55.4854337Z iocp.c
+2026-12-12T04:18:55.4854631Z io_windows.c
+2026-12-12T04:18:55.4854998Z fs.c
+2026-12-12T04:18:55.4855886Z D:\a\MoonCrawler\MoonCrawler\.mooncakes\moonbitlang\async\src\internal\event_loop\fs.c(32): warning C4005: 'EINVAL': macro redefinition
+2026-12-12T04:18:55.4856980Z C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\errno.h(78): note: see previous definition of 'EINVAL'
+2026-12-12T04:18:55.4857471Z process.c
+2026-12-12T04:18:55.4857718Z signal.c
+2026-12-12T04:18:55.4857941Z stdio.c
+2026-12-12T04:18:55.4858167Z thread_pool.c
+2026-12-12T04:18:55.4858413Z unix.c
+2026-12-12T04:18:55.4858632Z stub.c
+2026-12-12T04:18:55.4858856Z stub.c
+2026-12-12T04:18:55.4859117Z stub.c
+2026-12-12T04:18:55.4859323Z windows.c
+2026-12-12T04:18:55.4859562Z stub.c
+2026-12-12T04:18:55.4859814Z socket.c
+2026-12-12T04:18:55.4860072Z local_zone_native.c
+2026-12-12T04:18:55.4860325Z c_buffer.c
+2026-12-12T04:18:55.4860544Z epoll.c
+2026-12-12T04:18:55.4860785Z dir.c
+2026-12-12T04:18:55.4861003Z env.c
+2026-12-12T04:18:55.4861211Z backtrace.c
+2026-12-12T04:18:55.4861540Z event_bus.c
+2026-12-12T04:18:55.4861803Z io_unix.c
+2026-12-12T04:18:55.4862200Z fd_util.c
+2026-12-12T04:18:55.4862507Z kqueue.c
+2026-12-12T04:18:55.4862808Z openssl.c
+2026-12-12T04:18:55.4863099Z fs.c
+2026-12-12T04:18:55.4863484Z io_windows.c
+2026-12-12T04:18:55.4863733Z iocp.c
+2026-12-12T04:18:55.4863950Z runtime.c
+2026-12-12T04:18:55.4864171Z process.c
+2026-12-12T04:18:55.4864398Z signal.c
+2026-12-12T04:18:55.4864638Z schannel.c
+2026-12-12T04:18:55.4864863Z socket.c
+2026-12-12T04:18:55.4865081Z stdio.c
+2026-12-12T04:18:55.4865356Z utf.c
+2026-12-12T04:18:55.4865628Z sync_io.c
+2026-12-12T04:18:55.4865856Z watch_inotify.c
+2026-12-12T04:18:55.4866106Z watch_kqueue.c
+2026-12-12T04:18:55.4866361Z tty.c
+2026-12-12T04:18:55.4866570Z thread_pool.c
+2026-12-12T04:18:55.4866843Z watch_windows.c
+2026-12-12T04:18:55.4867603Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\build\examples\offline\offline.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\build\examples\offline\offline.exp
+2026-12-12T04:18:55.4868835Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\build\cmd\mooncrawler\mooncrawler.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\build\cmd\mooncrawler\mooncrawler.exp
+2026-12-12T04:18:55.4869706Z Finished. moon: ran 111 tasks, now up to date
+2026-12-12T04:18:55.4870044Z Artifacts:
+2026-12-12T04:18:55.4870584Z   miik-su/mooncrawler/cmd/mooncrawler   native  D:\a\MoonCrawler\MoonCrawler\_build\native\debug\build\cmd\mooncrawler\mooncrawler.exe
+2026-12-12T04:18:55.4871426Z   miik-su/mooncrawler/examples/offline  native  D:\a\MoonCrawler\MoonCrawler\_build\native\debug\build\examples\offline\offline.exe
+2026-12-12T04:18:55.5972031Z ##[group]Run moon fmt --check
+2026-12-12T04:18:55.5972512Z [36;1mmoon fmt --check[0m
+2026-12-12T04:18:55.6017241Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-12T04:18:55.6017712Z ##[endgroup]
+2026-12-12T04:18:57.0262908Z Finished. moon: ran 132 tasks, now up to date
+2026-12-12T04:18:57.1476217Z ##[group]Run moon info --target native
+2026-12-12T04:18:57.1476662Z [36;1mmoon info --target native[0m
+2026-12-12T04:18:57.1521620Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-12T04:18:57.1522064Z ##[endgroup]
+2026-12-12T04:18:58.2958083Z Finished. moon: ran 49 tasks, now up to date
+2026-12-12T04:18:58.4079561Z ##[group]Run git diff --exit-code -- '*.mbti'
+2026-12-12T04:18:58.4080213Z [36;1mgit diff --exit-code -- '*.mbti'[0m
+2026-12-12T04:18:58.4116215Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-12T04:18:58.4116627Z ##[endgroup]
+2026-12-12T04:18:58.8039535Z ##[group]Run moon test core/scope_test.mbt core/migration_test.mbt frontier/redirect_test.mbt robots/capacity_test.mbt security/boundary_test.mbt fuzz/corpus_test.mbt --target native
+2026-12-12T04:18:58.8041222Z [36;1mmoon test core/scope_test.mbt core/migration_test.mbt frontier/redirect_test.mbt robots/capacity_test.mbt security/boundary_test.mbt fuzz/corpus_test.mbt --target native[0m
+2026-12-12T04:18:58.8084735Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-12T04:18:58.8085189Z ##[endgroup]
+2026-12-12T04:19:06.1622586Z watch_inotify.c
+2026-12-12T04:19:06.1623258Z watch_kqueue.c
+2026-12-12T04:19:06.1623586Z stub.c
+2026-12-12T04:19:06.1623922Z stub.c
+2026-12-12T04:19:06.1624220Z dir.c
+2026-12-12T04:19:06.1624507Z epoll.c
+2026-12-12T04:19:06.1624752Z watch_windows.c
+2026-12-12T04:19:06.1625011Z io_unix.c
+2026-12-12T04:19:06.1625296Z stub.c
+2026-12-12T04:19:06.1625532Z event_bus.c
+2026-12-12T04:19:06.1626142Z fs.c
+2026-12-12T04:19:06.1626852Z D:\a\MoonCrawler\MoonCrawler\.mooncakes\moonbitlang\async\src\internal\event_loop\fs.c(32): warning C4005: 'EINVAL': macro redefinition
+2026-12-12T04:19:06.1627668Z C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\errno.h(78): note: see previous definition of 'EINVAL'
+2026-12-12T04:19:06.1628198Z kqueue.c
+2026-12-12T04:19:06.1628458Z io_windows.c
+2026-12-12T04:19:06.1628710Z iocp.c
+2026-12-12T04:19:06.1628939Z process.c
+2026-12-12T04:19:06.1629257Z signal.c
+2026-12-12T04:19:06.1629542Z stdio.c
+2026-12-12T04:19:06.1629762Z thread_pool.c
+2026-12-12T04:19:06.1630130Z unix.c
+2026-12-12T04:19:06.1630388Z stub.c
+2026-12-12T04:19:06.1630621Z stub.c
+2026-12-12T04:19:06.1630848Z stub.c
+2026-12-12T04:19:06.1631064Z windows.c
+2026-12-12T04:19:06.1631330Z socket.c
+2026-12-12T04:19:06.1631585Z c_buffer.c
+2026-12-12T04:19:06.1631801Z stub.c
+2026-12-12T04:19:06.1632026Z epoll.c
+2026-12-12T04:19:06.1632246Z dir.c
+2026-12-12T04:19:06.1632470Z env.c
+2026-12-12T04:19:06.1632700Z event_bus.c
+2026-12-12T04:19:06.1632916Z io_unix.c
+2026-12-12T04:19:06.1633154Z backtrace.c
+2026-12-12T04:19:06.1633372Z fd_util.c
+2026-12-12T04:19:06.1633582Z fs.c
+2026-12-12T04:19:06.1633829Z kqueue.c
+2026-12-12T04:19:06.1634059Z openssl.c
+2026-12-12T04:19:06.1634315Z io_windows.c
+2026-12-12T04:19:06.1634548Z iocp.c
+2026-12-12T04:19:06.1634763Z runtime.c
+2026-12-12T04:19:06.1635001Z process.c
+2026-12-12T04:19:06.1635226Z schannel.c
+2026-12-12T04:19:06.1635473Z signal.c
+2026-12-12T04:19:06.1635692Z socket.c
+2026-12-12T04:19:06.1635906Z stdio.c
+2026-12-12T04:19:06.1636145Z utf.c
+2026-12-12T04:19:06.1636369Z sync_io.c
+2026-12-12T04:19:06.1636617Z thread_pool.c
+2026-12-12T04:19:06.1637009Z watch_inotify.c
+2026-12-12T04:19:06.1637313Z watch_kqueue.c
+2026-12-12T04:19:06.1637642Z tty.c
+2026-12-12T04:19:06.1637949Z watch_windows.c
+2026-12-12T04:19:06.1638658Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\fuzz\fuzz.internal_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\fuzz\fuzz.internal_test.exp
+2026-12-12T04:19:06.1639926Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\robots\robots.internal_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\robots\robots.internal_test.exp
+2026-12-12T04:19:06.1641255Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\frontier\frontier.internal_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\frontier\frontier.internal_test.exp
+2026-12-12T04:19:06.1642635Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\core\core.internal_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\core\core.internal_test.exp
+2026-12-12T04:19:06.1643895Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\robots\robots.blackbox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\robots\robots.blackbox_test.exp
+2026-12-12T04:19:06.1647454Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\frontier\frontier.whitebox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\frontier\frontier.whitebox_test.exp
+2026-12-12T04:19:06.1649490Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\core\core.blackbox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\core\core.blackbox_test.exp
+2026-12-12T04:19:06.1651042Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\frontier\frontier.blackbox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\frontier\frontier.blackbox_test.exp
+2026-12-12T04:19:06.1652396Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\security\security.internal_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\security\security.internal_test.exp
+2026-12-12T04:19:06.1653698Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\security\security.blackbox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\security\security.blackbox_test.exp
+2026-12-12T04:19:06.1654943Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\fuzz\fuzz.blackbox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\fuzz\fuzz.blackbox_test.exp
+2026-12-12T04:19:06.2102831Z Total tests: 6, passed: 6, failed: 0.
+2026-12-12T04:19:06.3154267Z ##[group]Run moon test engine/policy_test.mbt engine/fairness_test.mbt engine/robots_limits_test.mbt engine/failure_test.mbt storage/journal_test.mbt storage/file_safety_test.mbt --target native
+2026-12-12T04:19:06.3155826Z [36;1mmoon test engine/policy_test.mbt engine/fairness_test.mbt engine/robots_limits_test.mbt engine/failure_test.mbt storage/journal_test.mbt storage/file_safety_test.mbt --target native[0m
+2026-12-12T04:19:06.3197412Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-12T04:19:06.3197878Z ##[endgroup]
+2026-12-12T04:19:10.3489820Z openssl.c
+2026-12-12T04:19:10.3490352Z schannel.c
+2026-12-12T04:19:10.3490678Z local_zone_native.c
+2026-12-12T04:19:10.3491879Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\storage\storage.internal_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\storage\storage.internal_test.exp
+2026-12-12T04:19:10.3493392Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\engine\engine.internal_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\engine\engine.internal_test.exp
+2026-12-12T04:19:10.3494675Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\storage\storage.whitebox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\storage\storage.whitebox_test.exp
+2026-12-12T04:19:10.3495926Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\storage\storage.blackbox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\storage\storage.blackbox_test.exp
+2026-12-12T04:19:10.3497121Z    Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\engine\engine.blackbox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\engine\engine.blackbox_test.exp
+2026-12-12T04:19:11.3791196Z Total tests: 9, passed: 9, failed: 0.
+2026-12-12T04:19:11.4851255Z ##[group]Run moon run tools/readiness_evidence.mbtx
+2026-12-12T04:19:11.4851722Z [36;1mmoon run tools/readiness_evidence.mbtx[0m
+2026-12-12T04:19:11.4890957Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-12T04:19:11.4891425Z ##[endgroup]
+2026-12-12T04:19:58.7993044Z Readiness evidence recorded for 308c603e49701d97ebb4b35c6514f9ff71d28330
+2026-12-12T04:19:58.9101327Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-12T04:19:58.9101937Z with:
+2026-12-12T04:19:58.9102271Z   name: focused-evidence-windows-2022
+2026-12-12T04:19:58.9102659Z   path: _build/readiness/
+2026-12-12T04:19:58.9103053Z   if-no-files-found: warn
+2026-12-12T04:19:58.9103406Z   compression-level: 6
+2026-12-12T04:19:58.9104310Z   overwrite: false
+2026-12-12T04:19:58.9104677Z   include-hidden-files: false
+2026-12-12T04:19:58.9105247Z ##[endgroup]
+2026-12-12T04:19:59.0965844Z (node:8012) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T04:19:59.0966940Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T04:19:59.1072600Z With the provided path, there will be 13 files uploaded
+2026-12-12T04:19:59.1077915Z Artifact name is valid!
+2026-12-12T04:19:59.1080011Z Root directory input is valid!
+2026-12-12T04:19:59.3425043Z Beginning upload of artifact content to blob storage
+2026-12-12T04:19:59.3861509Z (node:8012) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-12T04:19:59.4244809Z Uploaded bytes 6242
+2026-12-12T04:19:59.4388887Z Finished uploading artifact content to blob storage!
+2026-12-12T04:19:59.4389622Z SHA256 digest of uploaded artifact zip is b85fa875462bc055bb3d3761b96a9f03abe5407ad246c11b2ae930754f4c7097
+2026-12-12T04:19:59.4391500Z Finalizing artifact upload
+2026-12-12T04:19:59.7654878Z Artifact focused-evidence-windows-2022.zip successfully finalized. Artifact ID 16598040201
+2026-12-12T04:19:59.7656067Z Artifact focused-evidence-windows-2022 has been successfully uploaded! Final size is 6242 bytes. Artifact ID is 16598040201
+2026-12-12T04:19:59.7664730Z Artifact download URL: https://github.com/miik-su/MoonCrawler/actions/runs/48929942161/artifacts/16598040201
+2026-12-12T04:19:59.8013386Z Post job cleanup.
+2026-12-12T04:19:59.9824183Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-12T04:20:00.0202125Z git version 2.56.1.windows.2
+2026-12-12T04:20:00.0282241Z Temporarily overriding HOME='D:\a\_temp\3f214be9-d01c-4564-bb46-952882d876d2' before making global git config changes
+2026-12-12T04:20:00.0283567Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T04:20:00.0294677Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\MoonCrawler\MoonCrawler
+2026-12-12T04:20:00.0700157Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T04:20:00.1036061Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-12T04:20:00.7187307Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T04:20:00.7466968Z http.https://github.com/.extraheader
+2026-12-12T04:20:00.7511213Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-12T04:20:00.7836082Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-12T04:20:01.3276936Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T04:20:01.3591747Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-12T04:20:01.9248958Z Cleaning up orphan processes
+2026-12-12T04:20:01.9738657Z Terminate orphan process: pid (3088) (vctip)
+2026-12-12T04:20:01.9819741Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,374 @@
+﻿2026-12-12T04:18:06.0649876Z Current runner version: '2.338.2'
+2026-12-12T04:18:06.0676958Z ##[group]Runner Image Provisioner
+2026-12-12T04:18:06.0677848Z Hosted Compute Agent
+2026-12-12T04:18:06.0678586Z Version: 20261111.635
+2026-12-12T04:18:06.0679228Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T04:18:06.0680102Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T04:18:06.0680871Z Worker ID: {dcac4623-9f74-4b9f-8270-99afdc536374}
+2026-12-12T04:18:06.0681630Z Region: westus3
+2026-12-12T04:18:06.0682326Z Cloud: Azure
+2026-12-12T04:18:06.0682880Z ##[endgroup]
+2026-12-12T04:18:06.0685063Z ##[group]Operating System
+2026-12-12T04:18:06.0685794Z Ubuntu
+2026-12-12T04:18:06.0686310Z 24.04.5
+2026-12-12T04:18:06.0686894Z LTS
+2026-12-12T04:18:06.0687417Z ##[endgroup]
+2026-12-12T04:18:06.0688391Z ##[group]Runner Image
+2026-12-12T04:18:06.0689321Z Image: ubuntu-24.04
+2026-12-12T04:18:06.0689958Z Version: 20261129.29.1
+2026-12-12T04:18:06.0691320Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-12T04:18:06.0693409Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-12T04:18:06.0694778Z ##[endgroup]
+2026-12-12T04:18:06.0696410Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T04:18:06.0699697Z Contents: read
+2026-12-12T04:18:06.0700668Z Metadata: read
+2026-12-12T04:18:06.0701736Z ##[endgroup]
+2026-12-12T04:18:06.0705631Z Secret source: Actions
+2026-12-12T04:18:06.0707194Z Cache mode: write
+2026-12-12T04:18:06.0708632Z Prepare workflow directory
+2026-12-12T04:18:06.1172255Z Prepare all required actions
+2026-12-12T04:18:06.1251394Z Getting action download info
+2026-12-12T04:18:06.5232386Z Download action repository 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-12-12T04:18:06.6727484Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-12T04:18:06.8839049Z Complete job name: smoke (ubuntu-24.04)
+2026-12-12T04:18:06.9782749Z ##[group]Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+2026-12-12T04:18:06.9784112Z with:
+2026-12-12T04:18:06.9784554Z   repository: miik-su/MoonCrawler
+2026-12-12T04:18:06.9788685Z   token: ***
+2026-12-12T04:18:06.9789107Z   ssh-strict: true
+2026-12-12T04:18:06.9789536Z   ssh-user: git
+2026-12-12T04:18:06.9789979Z   persist-credentials: true
+2026-12-12T04:18:06.9790464Z   clean: true
+2026-12-12T04:18:06.9790901Z   sparse-checkout-cone-mode: true
+2026-12-12T04:18:06.9791422Z   fetch-depth: 1
+2026-12-12T04:18:06.9791840Z   fetch-tags: false
+2026-12-12T04:18:06.9792271Z   show-progress: true
+2026-12-12T04:18:06.9792714Z   lfs: false
+2026-12-12T04:18:06.9793509Z   submodules: false
+2026-12-12T04:18:06.9794181Z   set-safe-directory: true
+2026-12-12T04:18:06.9794692Z   allow-unsafe-pr-checkout: false
+2026-12-12T04:18:06.9795552Z ##[endgroup]
+2026-12-12T04:18:07.3202492Z Syncing repository: miik-su/MoonCrawler
+2026-12-12T04:18:07.3205590Z ##[group]Getting Git version info
+2026-12-12T04:18:07.3206586Z Working directory is '/home/runner/work/MoonCrawler/MoonCrawler'
+2026-12-12T04:18:07.3207736Z [command]/usr/bin/git version
+2026-12-12T04:18:07.3306411Z git version 2.56.1
+2026-12-12T04:18:07.3331205Z ##[endgroup]
+2026-12-12T04:18:07.3349192Z Temporarily overriding HOME='/home/runner/work/_temp/98dcf9d3-70ae-4d71-b563-bf2db981f963' before making global git config changes
+2026-12-12T04:18:07.3351979Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T04:18:07.3355757Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/MoonCrawler/MoonCrawler
+2026-12-12T04:18:07.3412736Z Deleting the contents of '/home/runner/work/MoonCrawler/MoonCrawler'
+2026-12-12T04:18:07.3417700Z ##[group]Initializing the repository
+2026-12-12T04:18:07.3423373Z [command]/usr/bin/git init /home/runner/work/MoonCrawler/MoonCrawler
+2026-12-12T04:18:07.3570168Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T04:18:07.3572670Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T04:18:07.3574497Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T04:18:07.3575355Z hint: call:
+2026-12-12T04:18:07.3575822Z hint:
+2026-12-12T04:18:07.3576545Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T04:18:07.3577503Z hint:
+2026-12-12T04:18:07.3578187Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T04:18:07.3579258Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T04:18:07.3580608Z hint:
+2026-12-12T04:18:07.3581383Z hint: 	git branch -m <name>
+2026-12-12T04:18:07.3582211Z hint:
+2026-12-12T04:18:07.3583535Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T04:18:07.3585545Z Initialized empty Git repository in /home/runner/work/MoonCrawler/MoonCrawler/.git/
+2026-12-12T04:18:07.3597797Z [command]/usr/bin/git remote add origin https://github.com/miik-su/MoonCrawler
+2026-12-12T04:18:07.3712094Z ##[endgroup]
+2026-12-12T04:18:07.3713707Z ##[group]Disabling automatic garbage collection
+2026-12-12T04:18:07.3717228Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-12T04:18:07.3785000Z ##[endgroup]
+2026-12-12T04:18:07.3786933Z ##[group]Setting up auth
+2026-12-12T04:18:07.3788438Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T04:18:07.3849087Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T04:18:07.4329368Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T04:18:07.4375460Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T04:18:07.4616299Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T04:18:07.4661945Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T04:18:07.4899242Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T04:18:07.4949052Z ##[endgroup]
+2026-12-12T04:18:07.4950336Z ##[group]Fetching the repository
+2026-12-12T04:18:07.4963459Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +308c603e49701d97ebb4b35c6514f9ff71d28330:refs/remotes/origin/main
+2026-12-12T04:18:08.0917973Z From https://github.com/miik-su/MoonCrawler
+2026-12-12T04:18:08.0920115Z  * [new ref]         308c603e49701d97ebb4b35c6514f9ff71d28330 -> origin/main
+2026-12-12T04:18:08.0924554Z ##[endgroup]
+2026-12-12T04:18:08.0926197Z ##[group]Determining the checkout info
+2026-12-12T04:18:08.0928243Z ##[endgroup]
+2026-12-12T04:18:08.0935357Z [command]/usr/bin/git sparse-checkout disable
+2026-12-12T04:18:08.1011295Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-12T04:18:08.1059463Z ##[group]Checking out the ref
+2026-12-12T04:18:08.1062599Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-12T04:18:08.1340549Z Switched to a new branch 'main'
+2026-12-12T04:18:08.1345953Z branch 'main' set up to track 'origin/main'.
+2026-12-12T04:18:08.1353368Z ##[endgroup]
+2026-12-12T04:18:08.1410235Z [command]/usr/bin/git log -1 --format=%H
+2026-12-12T04:18:08.1444316Z 308c603e49701d97ebb4b35c6514f9ff71d28330
+2026-12-12T04:18:08.1820143Z Prepare all required actions
+2026-12-12T04:18:08.1935436Z ##[group]Run ./.github/actions/setup
+2026-12-12T04:18:08.1936661Z ##[endgroup]
+2026-12-12T04:18:08.2046014Z ##[start-action display=Run $ErrorActionPreference = 'Stop';id=__self.__run]
+2026-12-12T04:18:08.2195495Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-12T04:18:08.2196945Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-12T04:18:08.2198218Z [36;1m$isWin = 'Linux' -eq 'Windows'[0m
+2026-12-12T04:18:08.2199776Z [36;1m$installerName = if ($isWin) { 'powershell.ps1' } else { 'unix.sh' }[0m
+2026-12-12T04:18:08.2202861Z [36;1m$expected = if ($isWin) { '347BEE7F836673618049F9A86C0C4DD57D5A5C6A989FFFA333FE88ECA29FCE08' } else { '46495F8CDC0050F79B6CB195D66478D101CB3601D68506568FBE377FCDF2A9FE' }[0m
+2026-12-12T04:18:08.2206039Z [36;1m$installerPath = Join-Path $env:RUNNER_TEMP $installerName[0m
+2026-12-12T04:18:08.2208370Z [36;1mInvoke-WebRequest -Uri "https://cli.moonbitlang.com/install/$installerName" -OutFile $installerPath[0m
+2026-12-12T04:18:08.2211688Z [36;1mif ((Get-FileHash -Algorithm SHA256 -LiteralPath $installerPath).Hash -ne $expected) { throw 'Installer digest changed; review before updating the pin' }[0m
+2026-12-12T04:18:08.2214907Z [36;1mif ($isWin) { & $installerPath } else { & bash $installerPath $env:MOONBIT_INSTALL_VERSION }[0m
+2026-12-12T04:18:08.2217018Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'MoonBit installation failed' }[0m
+2026-12-12T04:18:08.2218950Z [36;1m$bin = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.moon/bin'[0m
+2026-12-12T04:18:08.2220801Z [36;1m$compiler = if ($isWin) { 'moonc.exe' } else { 'moonc' }[0m
+2026-12-12T04:18:08.2222414Z [36;1m$compilerVersion = & (Join-Path $bin $compiler) -v[0m
+2026-12-12T04:18:08.2225468Z [36;1mif ($LASTEXITCODE -ne 0 -or $compilerVersion -notmatch [regex]::Escape('v' + $env:MOONBIT_INSTALL_VERSION)) { throw 'Installed MoonBit compiler does not match the pinned release' }[0m
+2026-12-12T04:18:08.2228218Z [36;1mWrite-Output $compilerVersion[0m
+2026-12-12T04:18:08.2229663Z [36;1mAdd-Content -LiteralPath $env:GITHUB_PATH -Value $bin[0m
+2026-12-12T04:18:08.2269815Z shell: /usr/bin/pwsh -command ". '{0}'"
+2026-12-12T04:18:08.2271025Z env:
+2026-12-12T04:18:08.2272000Z   MOONBIT_INSTALL_VERSION: 1.0.0-rc1+3c0520448
+2026-12-12T04:18:08.2273387Z ##[endgroup]
+2026-12-12T04:18:12.8288102Z Downloading moonbit ...
+2026-12-12T04:18:12.9373924Z 
+2026-12-12T04:18:13.0569275Z #####################                                                     29.2%
+2026-12-12T04:18:13.1390493Z ##############################################                            64.5%
+2026-12-12T04:18:13.1391498Z ######################################################################## 100.0%
+2026-12-12T04:18:15.2132660Z Downloading core ...
+2026-12-12T04:18:15.2589246Z 
+2026-12-12T04:18:15.2589944Z ######################################################################## 100.0%
+2026-12-12T04:18:15.3621798Z Bundling core ...
+2026-12-12T04:18:21.2172559Z Finished. moon: ran 525 tasks, now up to date
+2026-12-12T04:18:21.2482016Z moonbit was installed successfully to ~/.moon 
+2026-12-12T04:18:21.2483203Z To verify the downloaded binaries, check https://www.moonbitlang.com/download#verifying-binaries for instructions.
+2026-12-12T04:18:21.2483934Z To know how to add shell completions, run 'moon shell-completion --help'
+2026-12-12T04:18:21.2517454Z Added "~/.moon/bin" to $PATH in "~/.bashrc" 
+2026-12-12T04:18:21.2518019Z To get started, run: 
+2026-12-12T04:18:21.2518534Z   source ~/.bashrc 
+2026-12-12T04:18:21.2518815Z   moon help 
+2026-12-12T04:18:21.2821706Z v1.0.0-rc1+3c0520448 (2026-11-26)
+2026-12-12T04:18:21.4408105Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=13235]
+2026-12-12T04:18:21.4468127Z ##[group]Run sudo apt-get update
+2026-12-12T04:18:21.4468441Z [36;1msudo apt-get update[0m
+2026-12-12T04:18:21.4515279Z shell: /usr/bin/bash -e {0}
+2026-12-12T04:18:21.4515541Z ##[endgroup]
+2026-12-12T04:18:21.5434407Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-12T04:18:21.5771197Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-12T04:18:21.5778469Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-12T04:18:21.5786876Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-12T04:18:21.5848759Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-12T04:18:21.5859576Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-12T04:18:21.7101130Z Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+2026-12-12T04:18:21.7197562Z Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [864 kB]
+2026-12-12T04:18:21.7377018Z Get:9 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [941 kB]
+2026-12-12T04:18:21.7567289Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1550 kB]
+2026-12-12T04:18:21.7645193Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [329 kB]
+2026-12-12T04:18:21.7684099Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1757 kB]
+2026-12-12T04:18:21.7777956Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [363 kB]
+2026-12-12T04:18:21.7806687Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+2026-12-12T04:18:21.7914181Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+2026-12-12T04:18:21.7946056Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+2026-12-12T04:18:21.7956446Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+2026-12-12T04:18:21.8141375Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+2026-12-12T04:18:21.8684416Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1312 kB]
+2026-12-12T04:18:21.9178687Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [259 kB]
+2026-12-12T04:18:21.9198784Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1297 kB]
+2026-12-12T04:18:21.9257624Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [273 kB]
+2026-12-12T04:18:21.9277433Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+2026-12-12T04:18:21.9358560Z Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+2026-12-12T04:18:21.9383411Z Get:25 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+2026-12-12T04:18:21.9393220Z Get:26 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+2026-12-12T04:18:26.9801403Z Fetched 14.5 MB in 1s (10.3 MB/s)
+2026-12-12T04:18:28.5129409Z Reading package lists...
+2026-12-12T04:18:28.5378229Z ##[group]Run sudo apt-get install -y libssl-dev curl unzip
+2026-12-12T04:18:28.5378653Z [36;1msudo apt-get install -y libssl-dev curl unzip[0m
+2026-12-12T04:18:28.5420752Z shell: /usr/bin/bash -e {0}
+2026-12-12T04:18:28.5421015Z ##[endgroup]
+2026-12-12T04:18:28.5677510Z Reading package lists...
+2026-12-12T04:18:28.8655876Z Building dependency tree...
+2026-12-12T04:18:28.8663638Z Reading state information...
+2026-12-12T04:18:29.0101520Z curl is already the newest version (8.5.0-2ubuntu10.16).
+2026-12-12T04:18:29.0102560Z unzip is already the newest version (6.0-28ubuntu4.1).
+2026-12-12T04:18:29.0103348Z Suggested packages:
+2026-12-12T04:18:29.0103777Z   libssl-doc
+2026-12-12T04:18:29.0313495Z The following packages will be upgraded:
+2026-12-12T04:18:29.0315540Z   libssl-dev libssl3t64 openssl
+2026-12-12T04:18:29.0515642Z 3 upgraded, 0 newly installed, 0 to remove and 159 not upgraded.
+2026-12-12T04:18:29.0516292Z Need to get 5356 kB of archives.
+2026-12-12T04:18:29.0516806Z After this operation, 1024 B of additional disk space will be used.
+2026-12-12T04:18:29.0517230Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-12T04:18:29.1987515Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libssl-dev amd64 3.0.13-0ubuntu3.18 [2410 kB]
+2026-12-12T04:18:29.2159543Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libssl3t64 amd64 3.0.13-0ubuntu3.18 [1945 kB]
+2026-12-12T04:18:29.2273327Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 openssl amd64 3.0.13-0ubuntu3.18 [1002 kB]
+2026-12-12T04:18:29.5064323Z Fetched 5356 kB in 0s (27.6 MB/s)
+2026-12-12T04:18:29.5636694Z (Reading database ... 
+2026-12-12T04:18:29.5637351Z (Reading database ... 5%
+2026-12-12T04:18:29.5637832Z (Reading database ... 10%
+2026-12-12T04:18:29.5638139Z (Reading database ... 15%
+2026-12-12T04:18:29.5638576Z (Reading database ... 20%
+2026-12-12T04:18:29.5639049Z (Reading database ... 25%
+2026-12-12T04:18:29.5639478Z (Reading database ... 30%
+2026-12-12T04:18:29.5639920Z (Reading database ... 35%
+2026-12-12T04:18:29.5640381Z (Reading database ... 40%
+2026-12-12T04:18:29.5640943Z (Reading database ... 45%
+2026-12-12T04:18:29.5641244Z (Reading database ... 50%
+2026-12-12T04:18:29.5712788Z (Reading database ... 55%
+2026-12-12T04:18:29.7048853Z (Reading database ... 60%
+2026-12-12T04:18:29.8437729Z (Reading database ... 65%
+2026-12-12T04:18:30.0038351Z (Reading database ... 70%
+2026-12-12T04:18:30.2104822Z (Reading database ... 75%
+2026-12-12T04:18:30.3504349Z (Reading database ... 80%
+2026-12-12T04:18:30.4901385Z (Reading database ... 85%
+2026-12-12T04:18:30.6149287Z (Reading database ... 90%
+2026-12-12T04:18:30.7392597Z (Reading database ... 95%
+2026-12-12T04:18:30.7393432Z (Reading database ... 100%
+2026-12-12T04:18:30.7394003Z (Reading database ... 217194 files and directories currently installed.)
+2026-12-12T04:18:30.7436622Z Preparing to unpack .../libssl-dev_3.0.13-0ubuntu3.18_amd64.deb ...
+2026-12-12T04:18:30.7486866Z Unpacking libssl-dev:amd64 (3.0.13-0ubuntu3.18) over (3.0.13-0ubuntu3.16) ...
+2026-12-12T04:18:30.8659226Z Preparing to unpack .../libssl3t64_3.0.13-0ubuntu3.18_amd64.deb ...
+2026-12-12T04:18:30.8698996Z Unpacking libssl3t64:amd64 (3.0.13-0ubuntu3.18) over (3.0.13-0ubuntu3.16) ...
+2026-12-12T04:18:30.9388321Z Setting up libssl3t64:amd64 (3.0.13-0ubuntu3.18) ...
+2026-12-12T04:18:30.9715181Z (Reading database ... 
+2026-12-12T04:18:30.9716184Z (Reading database ... 5%
+2026-12-12T04:18:30.9716899Z (Reading database ... 10%
+2026-12-12T04:18:30.9717591Z (Reading database ... 15%
+2026-12-12T04:18:30.9718309Z (Reading database ... 20%
+2026-12-12T04:18:30.9718959Z (Reading database ... 25%
+2026-12-12T04:18:30.9719603Z (Reading database ... 30%
+2026-12-12T04:18:30.9720526Z (Reading database ... 35%
+2026-12-12T04:18:30.9721138Z (Reading database ... 40%
+2026-12-12T04:18:30.9721718Z (Reading database ... 45%
+2026-12-12T04:18:30.9722289Z (Reading database ... 50%
+2026-12-12T04:18:30.9736643Z (Reading database ... 55%
+2026-12-12T04:18:30.9768642Z (Reading database ... 60%
+2026-12-12T04:18:30.9794854Z (Reading database ... 65%
+2026-12-12T04:18:30.9820813Z (Reading database ... 70%
+2026-12-12T04:18:30.9839189Z (Reading database ... 75%
+2026-12-12T04:18:30.9985065Z (Reading database ... 80%
+2026-12-12T04:18:31.0127265Z (Reading database ... 85%
+2026-12-12T04:18:31.0203588Z (Reading database ... 90%
+2026-12-12T04:18:31.0454364Z (Reading database ... 95%
+2026-12-12T04:18:31.0454706Z (Reading database ... 100%
+2026-12-12T04:18:31.0455152Z (Reading database ... 217194 files and directories currently installed.)
+2026-12-12T04:18:31.0494368Z Preparing to unpack .../openssl_3.0.13-0ubuntu3.18_amd64.deb ...
+2026-12-12T04:18:31.0518112Z Unpacking openssl (3.0.13-0ubuntu3.18) over (3.0.13-0ubuntu3.16) ...
+2026-12-12T04:18:31.1750205Z Setting up libssl-dev:amd64 (3.0.13-0ubuntu3.18) ...
+2026-12-12T04:18:31.1773283Z Setting up openssl (3.0.13-0ubuntu3.18) ...
+2026-12-12T04:18:31.1818108Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-12T04:18:31.1840986Z Not building database; man-db/auto-update is not 'true'.
+2026-12-12T04:18:31.1853575Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+2026-12-12T04:18:31.8286551Z 
+2026-12-12T04:18:31.8287041Z Running kernel seems to be up-to-date.
+2026-12-12T04:18:31.8287792Z 
+2026-12-12T04:18:31.8287942Z Restarting services...
+2026-12-12T04:18:31.8754943Z  /etc/needrestart/restart.d/systemd-manager
+2026-12-12T04:18:32.1967052Z  systemctl restart packagekit.service php8.3-fpm.service systemd-journald.service systemd-networkd.service systemd-resolved.service systemd-udevd.service udisks2.service
+2026-12-12T04:18:32.4324335Z 
+2026-12-12T04:18:32.4324951Z Service restarts being deferred:
+2026-12-12T04:18:32.4325530Z  systemctl restart hosted-compute-agent.service
+2026-12-12T04:18:32.4326125Z  systemctl restart systemd-logind.service
+2026-12-12T04:18:32.4326818Z  systemctl restart walinuxagent.service
+2026-12-12T04:18:32.4327180Z 
+2026-12-12T04:18:32.4327347Z No containers need to be restarted.
+2026-12-12T04:18:32.4327687Z 
+2026-12-12T04:18:32.4327856Z User sessions running outdated binaries:
+2026-12-12T04:18:32.4328512Z  runner @ user manager service: systemd[1194]
+2026-12-12T04:18:32.4432768Z 
+2026-12-12T04:18:32.4433512Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-12T04:18:33.7187646Z ##[group]Run moon update
+2026-12-12T04:18:33.7187934Z [36;1mmoon update[0m
+2026-12-12T04:18:33.7230257Z shell: /usr/bin/bash -e {0}
+2026-12-12T04:18:33.7230505Z ##[endgroup]
+2026-12-12T04:18:34.8926806Z Registry index cloned successfully
+2026-12-12T04:18:35.1380280Z Symbols updated successfully
+2026-12-12T04:18:35.1421800Z ##[group]Run moon check --target native --deny-warn
+2026-12-12T04:18:35.1422190Z [36;1mmoon check --target native --deny-warn[0m
+2026-12-12T04:18:35.1463627Z shell: /usr/bin/bash -e {0}
+2026-12-12T04:18:35.1463877Z ##[endgroup]
+2026-12-12T04:18:35.1611529Z Downloading moonbitlang/async@0.22.5
+2026-12-12T04:18:35.1612572Z Downloading moonbitlang/x@0.5.7
+2026-12-12T04:18:35.1616357Z Downloading moonbit-community/html@0.2.4
+2026-12-12T04:18:36.4105074Z Finished. moon: ran 101 tasks, now up to date
+2026-12-12T04:18:36.4162379Z ##[group]Run moon build cmd/mooncrawler examples/offline --target native --deny-warn
+2026-12-12T04:18:36.4163371Z [36;1mmoon build cmd/mooncrawler examples/offline --target native --deny-warn[0m
+2026-12-12T04:18:36.4205838Z shell: /usr/bin/bash -e {0}
+2026-12-12T04:18:36.4206088Z ##[endgroup]
+2026-12-12T04:18:41.6369460Z /home/runner/work/MoonCrawler/MoonCrawler/.mooncakes/moonbitlang/async/src/internal/event_loop/thread_pool.c: In function ‘cancellation_signal_handler’:
+2026-12-12T04:18:41.6371063Z /home/runner/work/MoonCrawler/MoonCrawler/.mooncakes/moonbitlang/async/src/internal/event_loop/thread_pool.c:471:5: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+2026-12-12T04:18:41.6372571Z   471 |     write(pool.notify_send, &data, sizeof(data));
+2026-12-12T04:18:41.6373294Z       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-12T04:18:41.6373815Z Finished. moon: ran 111 tasks, now up to date
+2026-12-12T04:18:41.6374370Z Artifacts:
+2026-12-12T04:18:41.6375352Z   miik-su/mooncrawler/cmd/mooncrawler   native  /home/runner/work/MoonCrawler/MoonCrawler/_build/native/debug/build/cmd/mooncrawler/mooncrawler.exe
+2026-12-12T04:18:41.6376724Z   miik-su/mooncrawler/examples/offline  native  /home/runner/work/MoonCrawler/MoonCrawler/_build/native/debug/build/examples/offline/offline.exe
+2026-12-12T04:18:41.6423967Z ##[group]Run moon fmt --check
+2026-12-12T04:18:41.6424285Z [36;1mmoon fmt --check[0m
+2026-12-12T04:18:41.6466654Z shell: /usr/bin/bash -e {0}
+2026-12-12T04:18:41.6466903Z ##[endgroup]
+2026-12-12T04:18:41.9888981Z Finished. moon: ran 132 tasks, now up to date
+2026-12-12T04:18:41.9926956Z ##[group]Run moon info --target native
+2026-12-12T04:18:41.9927299Z [36;1mmoon info --target native[0m
+2026-12-12T04:18:41.9968662Z shell: /usr/bin/bash -e {0}
+2026-12-12T04:18:41.9968918Z ##[endgroup]
+2026-12-12T04:18:42.6674972Z Finished. moon: ran 49 tasks, now up to date
+2026-12-12T04:18:42.6764252Z ##[group]Run git diff --exit-code -- '*.mbti'
+2026-12-12T04:18:42.6764659Z [36;1mgit diff --exit-code -- '*.mbti'[0m
+2026-12-12T04:18:42.6806941Z shell: /usr/bin/bash -e {0}
+2026-12-12T04:18:42.6807188Z ##[endgroup]
+2026-12-12T04:18:42.7039723Z ##[group]Run moon test core/scope_test.mbt core/migration_test.mbt frontier/redirect_test.mbt robots/capacity_test.mbt security/boundary_test.mbt fuzz/corpus_test.mbt --target native
+2026-12-12T04:18:42.7040973Z [36;1mmoon test core/scope_test.mbt core/migration_test.mbt frontier/redirect_test.mbt robots/capacity_test.mbt security/boundary_test.mbt fuzz/corpus_test.mbt --target native[0m
+2026-12-12T04:18:42.7079095Z shell: /usr/bin/bash -e {0}
+2026-12-12T04:18:42.7079338Z ##[endgroup]
+2026-12-12T04:18:46.2633378Z /home/runner/work/MoonCrawler/MoonCrawler/.mooncakes/moonbitlang/async/src/internal/event_loop/thread_pool.c: In function ‘cancellation_signal_handler’:
+2026-12-12T04:18:46.2634930Z /home/runner/work/MoonCrawler/MoonCrawler/.mooncakes/moonbitlang/async/src/internal/event_loop/thread_pool.c:471:5: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+2026-12-12T04:18:46.2636125Z   471 |     write(pool.notify_send, &data, sizeof(data));
+2026-12-12T04:18:46.2636463Z       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-12T04:18:46.2873488Z Total tests: 6, passed: 6, failed: 0.
+2026-12-12T04:18:46.2924005Z ##[group]Run moon test engine/policy_test.mbt engine/fairness_test.mbt engine/robots_limits_test.mbt engine/failure_test.mbt storage/journal_test.mbt storage/file_safety_test.mbt --target native
+2026-12-12T04:18:46.2925350Z [36;1mmoon test engine/policy_test.mbt engine/fairness_test.mbt engine/robots_limits_test.mbt engine/failure_test.mbt storage/journal_test.mbt storage/file_safety_test.mbt --target native[0m
+2026-12-12T04:18:46.2966878Z shell: /usr/bin/bash -e {0}
+2026-12-12T04:18:46.2967122Z ##[endgroup]
+2026-12-12T04:18:50.4186729Z Total tests: 9, passed: 9, failed: 0.
+2026-12-12T04:18:50.4238848Z ##[group]Run moon run tools/readiness_evidence.mbtx
+2026-12-12T04:18:50.4239228Z [36;1mmoon run tools/readiness_evidence.mbtx[0m
+2026-12-12T04:18:50.4281186Z shell: /usr/bin/bash -e {0}
+2026-12-12T04:18:50.4281433Z ##[endgroup]
+2026-12-12T04:19:17.4077042Z Readiness evidence recorded for 308c603e49701d97ebb4b35c6514f9ff71d28330
+2026-12-12T04:19:17.4187704Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-12T04:19:17.4188136Z with:
+2026-12-12T04:19:17.4188351Z   name: focused-evidence-ubuntu-24.04
+2026-12-12T04:19:17.4188623Z   path: _build/readiness/
+2026-12-12T04:19:17.4188848Z   if-no-files-found: warn
+2026-12-12T04:19:17.4189064Z   compression-level: 6
+2026-12-12T04:19:17.4189271Z   overwrite: false
+2026-12-12T04:19:17.4189477Z   include-hidden-files: false
+2026-12-12T04:19:17.4189708Z ##[endgroup]
+2026-12-12T04:19:17.5930356Z (node:8473) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T04:19:17.5931087Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T04:19:17.6010518Z With the provided path, there will be 13 files uploaded
+2026-12-12T04:19:17.6017308Z Artifact name is valid!
+2026-12-12T04:19:17.6017729Z Root directory input is valid!
+2026-12-12T04:19:17.9671282Z Beginning upload of artifact content to blob storage
+2026-12-12T04:19:18.0069533Z (node:8473) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-12T04:19:18.2135827Z Uploaded bytes 5891
+2026-12-12T04:19:18.2720991Z Finished uploading artifact content to blob storage!
+2026-12-12T04:19:18.2722317Z SHA256 digest of uploaded artifact zip is 442f402496f28d3f1fd6a972aa4abddad33315313c2d78f331796d3e6f575fcc
+2026-12-12T04:19:18.2724238Z Finalizing artifact upload
+2026-12-12T04:19:18.6458605Z Artifact focused-evidence-ubuntu-24.04.zip successfully finalized. Artifact ID 16597791626
+2026-12-12T04:19:18.6460654Z Artifact focused-evidence-ubuntu-24.04 has been successfully uploaded! Final size is 5891 bytes. Artifact ID is 16597791626
+2026-12-12T04:19:18.6474154Z Artifact download URL: https://github.com/miik-su/MoonCrawler/actions/runs/48929942161/artifacts/16597791626
+2026-12-12T04:19:18.6698001Z Post job cleanup.
+2026-12-12T04:19:18.7561808Z [command]/usr/bin/git version
+2026-12-12T04:19:18.7610617Z git version 2.56.1
+2026-12-12T04:19:18.7650592Z Temporarily overriding HOME='/home/runner/work/_temp/d1d53043-e5d2-44f3-b23b-3c4ae9ff2ac7' before making global git config changes
+2026-12-12T04:19:18.7651900Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T04:19:18.7657447Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/MoonCrawler/MoonCrawler
+2026-12-12T04:19:18.7698271Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T04:19:18.7737632Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T04:19:18.8094564Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T04:19:18.8126389Z http.https://github.com/.extraheader
+2026-12-12T04:19:18.8140198Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-12T04:19:18.8177093Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T04:19:18.8445596Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T04:19:18.8500626Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T04:19:18.9007347Z Cleaning up orphan processes
+2026-12-12T04:19:18.9466996Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
