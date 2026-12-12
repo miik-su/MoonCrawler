@@ -1,7 +1,7 @@
 ///|
 fn usage() -> Unit {
   println(
-    "MoonCrawler 0.3.0\n  init CONFIG.json\n  validate CONFIG.json\n  crawl CONFIG.json JOBDIR SEED [SEED ...]\n  crawl-sitemap CONFIG.json JOBDIR SITEMAP_URL\n  crawl-robots CONFIG.json JOBDIR SITE_URL\n  recrawl CONFIG.json NEW_JOBDIR PREVIOUS_JOBDIR SEED [SEED ...]\n  resume JOBDIR\n  resume-recrawl JOBDIR PREVIOUS_JOBDIR\n  pause JOBDIR\n  status JOBDIR\n  stats JOBDIR [--prometheus|--discovery]\n  export JOBDIR OUTPUT.jsonl",
+    "MoonCrawler 0.3.1\n  init CONFIG.json\n  validate CONFIG.json\n  crawl CONFIG.json JOBDIR SEED [SEED ...]\n  crawl-sitemap CONFIG.json JOBDIR SITEMAP_URL\n  crawl-robots CONFIG.json JOBDIR SITE_URL\n  recrawl CONFIG.json NEW_JOBDIR PREVIOUS_JOBDIR SEED [SEED ...]\n  resume JOBDIR\n  resume-recrawl JOBDIR PREVIOUS_JOBDIR\n  pause JOBDIR\n  status JOBDIR\n  stats JOBDIR [--prometheus|--discovery]\n  export JOBDIR OUTPUT.jsonl",
   )
   println("Crawl and resume commands accept a trailing --fail-on-incomplete.")
 }

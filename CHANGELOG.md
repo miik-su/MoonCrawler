@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased — crawl policy and scheduling fixes
+## 0.3.1
+
+### Crawl policy and scheduling fixes
 
 - Allow HEAD metadata for representations larger than the GET download budget while retaining response header limits.
 - Match versioned Robots product groups and apply HTML base URLs in source order, excluding inert markup.
@@ -8,7 +10,7 @@
 - Keep selector link discovery when extraction is limited, and cap oversized title and description fields.
 - Remove abandoned staging files on exclusive job reopen and after checkpoint compaction.
 
-## Unreleased — completeness and recovery fixes
+### Completeness and recovery fixes
 
 - Keep bounded link discovery available when the default HTML parser reaches its DOM budget.
 - Reject partial and other unsupported HTTP success representations and match Robots meta directives by token.
@@ -16,7 +18,7 @@
 - Require a fresh checkpoint load after ambiguous storage failure and remove drained Host queues.
 - Report `completed_with_limits` and support `--fail-on-incomplete` on crawl and resume commands.
 
-## Unreleased — link discovery remediation
+### Link discovery remediation
 
 - Resolve static HTML references with UTF-8 percent encoding for Unicode and spaces.
 - Configure link, image-reference and page-record limits independently.
