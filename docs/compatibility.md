@@ -1,6 +1,6 @@
 # Supported scope and remaining work
 
-This describes the 0.3.1 source profile.
+This describes the source profile including unreleased changes since 0.3.1.
 P0/P1 modules have executable implementations; broader acceptance, portability
 and performance verification remain release gates.
 
@@ -26,7 +26,7 @@ and performance verification remain release gates.
 | Streaming jobs | CLI uses `Engine::new_streaming`; checkpoint validation, restore and compaction retain records/bounded shard batches rather than every page. Older monolithic jobs migrate through the existing bounded load |
 | Resume | successes retained, interrupted workers retry; a checkpoint error requires a new Engine loaded from storage. Host cooldown and Robots cache restart from configuration. |
 | Cookie/proxy | disabled by default; custom adapters can implement explicit sessions with equivalent safety |
-| Monitoring | persisted states, attempts, errors and save time; Prometheus text snapshots via `stats --prometheus`; in-process request and page budget metrics via API and optional CLI JSON. Crawl commands accept `--fail-on-incomplete`. |
+| Monitoring | persisted states, attempts, errors and save time; Prometheus text snapshots via `stats --prometheus`; in-process request and page budget metrics via API and optional CLI JSON. Crawl and resume support `--fail-on-incomplete` per run and `--fail-on-incomplete-job` across restarts (source only). |
 
 The upstream HTML parser has no preallocation/node budget or cancellation hook.
 Input is bounded. Body, title and selector text extraction use iterative traversal.

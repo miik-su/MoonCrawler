@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Persist discovery limits in streaming checkpoints and journal events. Add `--fail-on-incomplete-job` and expose historical reasons in discovery stats.
+- Distinguish scanned, processed and unique links. Preserve counts above the tokenizer resolution budget.
+- Resolve relative redirects containing fragment colons and parse quoted charset parameters. Report HTTP status and unsupported charset errors without response bodies. Omit queries from CLI error URLs.
+- Explain the strict lease/timeout constraint and link packaged documentation to archived evidence.
+
 ## 0.3.1
 
 ### Crawl policy and scheduling fixes

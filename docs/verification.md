@@ -1,5 +1,29 @@
 # Focused verification
 
+## 2026-12-16 · Windows Native quality regression
+
+Local Windows run with moonc 1.0.0-rc1+3c0520448, implementation and tests through
+[03676ba](https://github.com/miik-su/MoonCrawler/commit/03676ba) and the documentation changes in this revision.
+Native check with warning denial and formatting check passed. The selected files passed 20/20.
+
+```sh
+moon test url/url_test.mbt core/config_test.mbt fetcher/fetcher_test.mbt storage/catalog_wbtest.mbt storage/journal_test.mbt parser/extreme_test.mbt engine/response_test.mbt storage/streaming_test.mbt fetcher/headers_test.mbt --target native --deny-warn
+moon run tools/cli_smoke.mbtx
+moon run tools/package_check.mbtx
+```
+
+| Loopback or local fixture | Observed result |
+| --- | --- |
+| Three links, single worker, pause after first child, limit 2 | 2 saved, 1 pending. Resume saved 3, pending 0, job strict returned nonzero with links_truncated. Subsequent run-only strict returned zero. |
+| Same fixture, limit 3 | 2 saved, 2 pending. Resume saved 4, pending 0, job strict returned zero. |
+| Seed, Sitemap and page capacity, tokenizer fallback | Each reopened job retained its respective reason and returned nonzero under job strict. |
+| 10001 duplicate hrefs | Export and stats both recorded 10001 seen. Stats reported 10000 processed, 10000 resolved, 1 unique, 0 incomplete scans. |
+| Relative redirect and quoted ASCII | Requested /chapter and saved one page. Separate failures showed HTTP 404 and unsupported_charset without the fixture body. |
+| Local archive | 151 files, evidence link checked in extracted guide, Native strict check passed, CLI version matched, two offline JSONL pages. |
+
+This run used synthetic inputs and loopback HTTP. It did not run the full suite, test live websites,
+repeat other platforms, publish a package or retest the registry installation.
+
 ## Mooncakes 0.3.1
 
 [Release and consumer verification](../evidence/2026-12-12-mooncakes/README.md)

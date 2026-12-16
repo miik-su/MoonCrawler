@@ -6,7 +6,7 @@
 
 工作流程：URL 规范化 → Host 分组队列 → 默认 curl 安全传输 → Robots / 域名调度 → HTML 提取 → Pipeline → 增量持久化与重启恢复。
 
-当前源码为 **0.3.1**，面向有明确站点授权范围的静态网页采集和离线内容处理。
+当前源码基于 **0.3.1**，包含尚未发布的修复，面向有明确站点授权范围的静态网页采集和离线内容处理。
 支持范围见[兼容矩阵](docs/compatibility.md)。各批验证按被测提交索引，包含三平台
 定向运行及历史合成负载数据。[0.3.0 三平台结果及模型](https://github.com/miik-su/MoonCrawler/tree/main/evidence/2026-11-26-0.3.0) ·
 [历次验证记录](https://github.com/miik-su/MoonCrawler/blob/main/docs/verification.md)
@@ -59,7 +59,7 @@ moon run cmd/mooncrawler --target native -- export data/job pages.jsonl
 作业结束后用 `stats JOBDIR --discovery` 查看已保存页面的链接发现、任务拒绝和图片截断计数。
 HTML 相对链接支持 Unicode 路径和空格，图片引用上限独立于网页发现。
 默认 HTML 解析器超过 DOM 结构预算时仍可在输入限额内发现链接，并报告内容提取受限。
-需要把已知漏采或未完成任务作为错误处理时，可在抓取命令末尾加 `--fail-on-incomplete`。
+`--fail-on-incomplete` 检查当前任务状态及本次运行的漏采。跨续跑验收请在抓取或恢复命令末尾使用 `--fail-on-incomplete-job`，例如 `resume JOBDIR --fail-on-incomplete-job`。该选项仅在更新后的源码中提供，旧作业历史未知时返回非零。
 [发现规则与回归方法](docs/link-discovery.md)
 导出持有作业锁并拒绝覆盖已有文件，使用按需读取器逐条输出正文。
 

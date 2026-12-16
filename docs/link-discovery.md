@@ -31,7 +31,10 @@ HTML Robots Meta 的 `nofollow` 和 `none` 按完整词匹配，多条声明任�
 MoonBit 调用方需补上新字段，或基于 `Config::default()` 构造。
 
 `stats JOBDIR --discovery` 在作业停止后扫描最新保存的页面并汇总诊断。
-`links_seen` 统计允许尝试解析的 href，`links_resolved` 可包含重复引用，
+每页的 `links_seen` 是扫描到的候选 href 数，`links_processed` 是实际尝试解析的数量。
+降级扫描遇到 10001 条相同的有效引用时，能看到 10001 条，只解析前 10000 条。
+`scan_incomplete` 汇总扫描未到达输入末尾的页面数，扫描到末尾仍可能超过解析预算。
+`links_resolved` 可包含重复引用，
 `links_unique` 是解析后去重的候选，`links_enqueued` 是实际入队数。
 解析无效、授权范围、安全拒绝、重复、深度和任务容量可分别查看；
 `links_truncated` 和 `images_truncated` 是发生截断的保存页面数。
@@ -43,6 +46,21 @@ MoonBit 调用方需补上新字段，或基于 `Config::default()` 构造。
 CLI 会显示 `completed_with_limits`。在抓取或恢复命令末尾加 `--fail-on-incomplete`
 可让这些已知缺口返回非零退出码。作业状态仍先提交到持久化存储。
 
+## 跨续跑检查（源码版，尚未发布到 Mooncakes 0.3.1）
+
+抓取或恢复时在末尾使用 `--fail-on-incomplete-job`，例如
+`moon run cmd/mooncrawler --target native -- resume JOBDIR --fail-on-incomplete-job`。
+该开关包含运行级检查。即使队列已清空，只要历史存在以下任一标记，仍返回非零。
+用 `stats JOBDIR --discovery` 查看顶层 `job_omissions`，它记录发生过的原因，逐页统计在 `discovery` 中。
+
+- `seed_capacity_limited`、`sitemap_capacity_limited`、`page_capacity_limited` 分别表示种子、Sitemap 或页面发现入队时达到任务容量。
+- `links_truncated` 表示链接截断，`content_extraction_limited` 表示内容提取受限。
+- `history_unknown` 表示旧检查点或日志缺少历史，无法证明全程完整。旧页面缺少的新统计字段不补算。
+
+CLI 无需预先开启严格模式。标记随任务批次写入日志并在压缩时保留。
+暂停本身不会永久标记漏采。已丢弃的候选不会因续跑自动补回，需调整预算后使用新作业目录。
+成功仅表示未发现以上缺口及未完成、失败或取消的任务。授权范围、深度、Robots 和图片预览限制仍适用。
+
 用 `moon run tools/cli_smoke.mbtx` 运行回环递归回归。用例覆盖 Unicode
 路径、空格、查询和图片引用限制，并核对导出、作业重开和任务边界。
-[三平台回归结果和原始日志](../evidence/2026-12-05-link-discovery/README.md)
+[三平台回归结果和原始日志](https://github.com/miik-su/MoonCrawler/blob/79d0f948e16f6e4a4a106b14a169801b31a5d3ff/evidence/2026-12-05-link-discovery/README.md)（历史版本，未覆盖新开关）
