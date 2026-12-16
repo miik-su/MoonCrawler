@@ -9,6 +9,7 @@ async fn FileStore::page_shard(
   let name = "\{prefix}-p-\{part}.json"
   let value = Delta::{
     job_id: self.job_id,
+    omissions: None,
     sequence: self.sequence,
     tasks: [],
     pages,

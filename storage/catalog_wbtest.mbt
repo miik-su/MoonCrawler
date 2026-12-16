@@ -84,3 +84,33 @@ async test "catalog rejects ambiguous event filenames" {
     },
   )
 }
+
+///|
+async test "legacy indexes and events without discovery history remain readable and unknown" {
+  let dir = @fs.tmpdir(prefix="crawler-legacy-history-")
+  defer @fs.rmdir(dir, recursive=true)
+  let config = { ..@core.Config::default(), allowed_hosts: ["example.com"], }
+  {
+    let store = FileStore::open(dir)
+    defer store.close()
+    store.track_discovery({})
+    store.save({ version: 1, config, tasks: [], pages: [], saved_at: 0L, })
+    store.commit_batch(config, [], [], 1L)
+  }
+  for name in ["index.json", "event-1.json"] {
+    let raw = unwrapped(dir + "/" + name)
+    guard raw is Object(fields) else { fail("record expected") }
+    fields.remove("omissions") |> ignore
+    atomic_file(dir, name, wrap(raw), replace=true)
+  }
+  let store = FileStore::open(dir)
+  defer store.close()
+  store.load_metadata() |> ignore
+  assert_eq(store.job_omissions(), ["history_unknown"])
+  store.track_discovery({ "links_truncated": 1L })
+  store.commit_batch(config, [], [], 2L)
+  store.load_metadata() |> ignore
+  store.compact()
+  store.load_metadata() |> ignore
+  assert_eq(store.job_omissions(), ["history_unknown", "links_truncated"])
+}

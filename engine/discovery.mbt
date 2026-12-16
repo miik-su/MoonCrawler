@@ -153,7 +153,10 @@ async fn Engine::discover(
   for _, request in pages {
     match self.frontier.enqueue_result(request, @clock.epoch_ms()) {
       Enqueued => added += 1
-      CapacityReached => self.record_discovery("links_capacity_limited", 1)
+      CapacityReached => {
+        self.record_discovery("sitemap_capacity_limited", 1)
+        self.record_discovery("links_capacity_limited", 1)
+      }
       _ => ()
     }
   }

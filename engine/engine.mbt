@@ -89,6 +89,7 @@ pub fn Engine::seed(self : Engine, url : String) -> Bool raise {
     ) {
     Enqueued => true
     CapacityReached => {
+      self.record_discovery("seed_capacity_limited", 1)
       self.record_discovery("links_capacity_limited", 1)
       false
     }
@@ -141,6 +142,9 @@ async fn Engine::checkpoint(self : Engine) -> Unit {
           self.changed_pages[page.url] = page
         }
       }
+    }
+    if self.streaming is Some(store) {
+      store.track_discovery(self.transfers.discovery)
     }
     self.store.commit_batch(self.config, tasks, pages, @clock.epoch_ms())
   }
@@ -399,7 +403,8 @@ async fn Engine::execute(self : Engine, lease : @core.Task) -> Unit {
     return
   }
   if response.status != 304 && response.status != 200 {
-    raise @core.Protocol("HTTP \{response.status}")
+    self.frontier.fail(lease, @clock.epoch_ms(), "HTTP \{response.status}")
+    return
   }
   let processed = if response.status == 304 {
     self.transfers.revalidated += 1
@@ -497,6 +502,12 @@ async fn Engine::worker(self : Engine, should_stop : async () -> Bool) -> Unit {
                 "unclassified DNS failure",
               )
             }
+          @core.Protocol("unsupported charset; install a decoding adapter") =>
+            self.frontier.fail(
+              lease,
+              @clock.epoch_ms(),
+              "protocol: unsupported_charset",
+            )
           @core.Paused => {
             self.frontier.requeue(lease, @clock.epoch_ms())
             self.stopped = true
@@ -554,6 +565,9 @@ pub async fn Engine::run(
     }
     if existing {
       raise @core.Storage("existing job requires an explicitly loaded snapshot")
+    }
+    if self.streaming is Some(store) {
+      store.track_discovery(self.transfers.discovery)
     }
     self.store.save(self.snapshot())
     self.frontier.drain_changes() |> ignore

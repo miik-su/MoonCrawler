@@ -1,5 +1,6 @@
 ///|
 priv struct Catalog {
+  omissions : Array[String]
   config : @core.Config
   tasks : Array[@core.Task]
   saved_at : Int64
@@ -68,6 +69,22 @@ async fn scan_catalog(
   let tasks : Map[String, @core.Task] = Map([])
   let pages : Map[String, (Int32, Int32)] = Map([])
   let ledger = @core.PageLedger::new()
+  let omissions : Array[String] = []
+  fn merge_flags(flags : Array[String]?) -> Unit raise @core.CrawlError {
+    let reasons = flags.unwrap_or(["history_unknown"])
+    if reasons.length() > discovery_limits.length() + 1 {
+      raise @core.Storage("too many discovery flags")
+    }
+    for reason in reasons {
+      if reason != "history_unknown" && !discovery_limits.contains(reason) {
+        raise @core.Storage("unknown discovery flag")
+      }
+      if !omissions.contains(reason) {
+        omissions.push(reason)
+      }
+    }
+  }
+  merge_flags(index.omissions)
   let mut sequence = index.sequence
   let mut saved_at = index.saved_at
   let mut max_batch_pages = 0
@@ -107,6 +124,7 @@ async fn scan_catalog(
       pages[key] = (record, i)
     }
     if !checkpoint {
+      merge_flags(delta.omissions)
       sequence = expected
       saved_at = delta.saved_at
     }
@@ -116,6 +134,7 @@ async fn scan_catalog(
     selected[location.0] = true
   }
   {
+    omissions,
     config: index.config,
     tasks: tasks.values().to_array(),
     saved_at,

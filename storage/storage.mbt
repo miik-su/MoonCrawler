@@ -55,6 +55,7 @@ pub impl Storage for MemoryStore with fn load(self) {
 pub struct FileStore {
   directory : String
   priv lock_file : @fs.File
+  priv mut omissions : Array[String]?
   priv mut sequence : Int32
   priv mut job_id : String
   priv mut job_config : @core.Config?
@@ -99,6 +100,7 @@ pub async fn FileStore::open(
     directory,
     lock_file,
     sequence: 0,
+    omissions: None,
     job_id: "",
     job_config: None,
     ledger: @core.PageLedger::new(),
@@ -137,7 +139,8 @@ pub impl Storage for FileStore with fn save(self, snapshot) {
 
 ///|
 pub impl Storage for FileStore with fn load(self) {
-  let (snapshot, sequence, job_id) = recover(self.directory)
+  let (snapshot, sequence, job_id, omissions) = recover(self.directory)
+  self.omissions = omissions
   self.sequence = sequence
   self.job_id = if job_id.is_empty() { nonce() } else { job_id }
   self.job_config = snapshot.map(s => s.config)

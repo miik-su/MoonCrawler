@@ -21,6 +21,7 @@ pub async fn FileStore::load_metadata(
     }
   }
   let catalog = scan_catalog(self.directory)
+  self.omissions = Some(catalog.omissions)
   self.sequence = catalog.sequence
   self.job_id = catalog.job_id
   self.job_config = Some(catalog.config)
@@ -63,4 +64,41 @@ pub async fn read_job_metadata(directory : String) -> (Snapshot, Int32)? {
   }
   let catalog = scan_catalog(directory) catch { _ => scan_catalog(directory) }
   Some((catalog.metadata(), catalog.ledger.count()))
+}
+
+///|
+let discovery_limits : Array[String] = [
+  "seed_capacity_limited", "sitemap_capacity_limited", "page_capacity_limited", "links_truncated",
+  "content_extraction_limited",
+]
+
+///|
+/// Stage cumulative discovery flags for the next journal or checkpoint publication.
+pub fn FileStore::track_discovery(
+  self : FileStore,
+  counters : Map[String, Int64],
+) -> Unit {
+  let flags = self.omissions.unwrap_or(
+    if self.job_config is None {
+      []
+    } else {
+      ["history_unknown"]
+    },
+  )
+  for key in discovery_limits {
+    if counters.get(key).unwrap_or(0L) > 0L && !flags.contains(key) {
+      flags.push(key)
+    }
+  }
+  self.omissions = Some(flags)
+}
+
+///|
+pub fn FileStore::job_omissions(self : FileStore) -> Array[String] {
+  self.omissions.unwrap_or(["history_unknown"]).copy()
+}
+
+///|
+pub fn PageReader::job_omissions(self : PageReader) -> Array[String] {
+  self.catalog.omissions.copy()
 }

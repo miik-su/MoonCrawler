@@ -40,6 +40,9 @@ fn Engine::discover_page(
     }
     for reason, count in counts {
       metadata["crawl.discovery." + reason] = count.to_string()
+      if reason == "links_capacity_limited" {
+        self.record_discovery("page_capacity_limited", count)
+      }
       self.record_discovery(reason, count)
     }
   }

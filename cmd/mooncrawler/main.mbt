@@ -3,15 +3,24 @@ fn usage() -> Unit {
   println(
     "MoonCrawler 0.3.1\n  init CONFIG.json\n  validate CONFIG.json\n  crawl CONFIG.json JOBDIR SEED [SEED ...]\n  crawl-sitemap CONFIG.json JOBDIR SITEMAP_URL\n  crawl-robots CONFIG.json JOBDIR SITE_URL\n  recrawl CONFIG.json NEW_JOBDIR PREVIOUS_JOBDIR SEED [SEED ...]\n  resume JOBDIR\n  resume-recrawl JOBDIR PREVIOUS_JOBDIR\n  pause JOBDIR\n  status JOBDIR\n  stats JOBDIR [--prometheus|--discovery]\n  export JOBDIR OUTPUT.jsonl",
   )
-  println("Crawl and resume commands accept a trailing --fail-on-incomplete.")
+  println(
+    "Crawl and resume commands accept a trailing --fail-on-incomplete or --fail-on-incomplete-job.",
+  )
 }
 
 ///|
 async fn config_file(path : String) -> @core.Config {
   let config : @core.Config = @core.decode_config(
     @json.parse(@storage.read_text(path), reject_duplicate_keys=true),
-  )
-  config.validate()
+  ) catch {
+    @core.Invalid(message) => {
+      if message.has_prefix("lease_ms=") {
+        println(message)
+      }
+      raise @core.Invalid(message)
+    }
+    e => raise e
+  }
   config
 }
 
@@ -30,6 +39,7 @@ async fn crawl(
   seeds : Array[String],
   resume_job : Bool,
   fail_on_incomplete~ : Bool = false,
+  job_strict~ : Bool = false,
   discovery? : (String, Bool),
   previous_job? : String,
 ) -> Unit {
@@ -87,7 +97,11 @@ async fn crawl(
   if @env.get_env_var("MOONCRAWLER_JSON_METRICS") == Some("1") {
     println(engine.metrics().stringify())
   }
-  if engine.is_incomplete() {
+  let omissions = store.job_omissions()
+  if job_strict && !omissions.is_empty() {
+    println("job_omissions=" + omissions.join(","))
+  }
+  if engine.is_incomplete() || (job_strict && !omissions.is_empty()) {
     println("completed_with_limits")
     if fail_on_incomplete {
       raise @core.Capacity(
@@ -103,10 +117,11 @@ async fn dispatch(args : Array[String]) -> Unit {
     usage()
     return
   }
+  let job_strict = args.last() == Some("--fail-on-incomplete-job")
   let strict = [
       "crawl", "crawl-sitemap", "crawl-robots", "recrawl", "resume", "resume-recrawl",
     ].contains(args[1]) &&
-    args.last() == Some("--fail-on-incomplete")
+    (job_strict || args.last() == Some("--fail-on-incomplete"))
   if strict {
     args.pop() |> ignore
   }
@@ -138,6 +153,7 @@ async fn dispatch(args : Array[String]) -> Unit {
         args[3],
         args[4:].to_owned(),
         false,
+        job_strict~,
         fail_on_incomplete=strict,
       )
     }
@@ -150,6 +166,7 @@ async fn dispatch(args : Array[String]) -> Unit {
         args[3],
         [],
         false,
+        job_strict~,
         fail_on_incomplete=strict,
         discovery=(args[4], args[1] == "crawl-robots"),
       )
@@ -165,6 +182,7 @@ async fn dispatch(args : Array[String]) -> Unit {
         args[3],
         args[5:].to_owned(),
         false,
+        job_strict~,
         fail_on_incomplete=strict,
         previous_job=args[4],
       )
@@ -179,6 +197,7 @@ async fn dispatch(args : Array[String]) -> Unit {
         [],
         true,
         previous_job=args[3],
+        job_strict~,
         fail_on_incomplete=strict,
       )
     }
@@ -186,7 +205,7 @@ async fn dispatch(args : Array[String]) -> Unit {
       guard args.length() == 3 else {
         raise @core.Invalid("resume requires JOBDIR")
       }
-      crawl(None, args[2], [], true, fail_on_incomplete=strict)
+      crawl(None, args[2], [], true, job_strict~, fail_on_incomplete=strict)
     }
     "pause" => {
       guard args.length() == 3 else {
@@ -238,7 +257,10 @@ async fn dispatch(args : Array[String]) -> Unit {
         output["errors"] = @json.to_json(
           saved.tasks
           .filter(t => !t.error.is_empty())
-          .map(t => { "url": t.request.url.key(), "reason": t.error }),
+          .map(t => {
+            "url": t.request.url.key(include_query=false),
+            "reason": t.error,
+          }),
         )
       }
       println(@json.to_json(output).stringify(indent=2))

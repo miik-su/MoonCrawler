@@ -235,6 +235,8 @@ fn extract_document(
     }
   }
   if links_seen > 0 {
+    metadata["crawl.discovery.links_processed"] = links_seen.to_string()
+    metadata["crawl.discovery.scan_incomplete"] = "false"
     metadata["crawl.discovery.links_seen"] = links_seen.to_string()
     metadata["crawl.discovery.links_resolved"] = (links_seen - links_invalid).to_string()
     metadata["crawl.discovery.links_invalid"] = links_invalid.to_string()

@@ -80,6 +80,8 @@ fn extract_links_only(response : @core.Response) -> @core.Page {
     "content_type": response.headers.get("content-type").unwrap_or(""),
     "crawl.discovery.content_extraction_limited": "true",
     "crawl.discovery.links_discovery_completed": (!truncated).to_string(),
+    "crawl.discovery.scan_incomplete": (!completed).to_string(),
+    "crawl.discovery.links_processed": links_seen.min(10000).to_string(),
     "crawl.discovery.links_seen": links_seen.to_string(),
     "crawl.discovery.links_resolved": (links_seen.min(10000) - invalid).to_string(),
     "crawl.discovery.links_invalid": invalid.to_string(),

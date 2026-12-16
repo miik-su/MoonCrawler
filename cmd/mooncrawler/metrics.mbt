@@ -37,10 +37,10 @@ async fn print_discovery_stats(directory : String) -> Unit {
   let reader = @storage.PageReader::open(directory)
   defer reader.close()
   let fields = [
-    "links_seen", "links_resolved", "links_invalid", "links_unique", "links_enqueued",
-    "links_duplicate", "links_invalid_candidate", "links_out_of_scope", "links_security_rejected",
-    "links_depth_limited", "links_capacity_limited", "links_truncated", "images_found",
-    "images_retained", "images_truncated", "content_extraction_limited",
+    "links_seen", "links_processed", "links_resolved", "links_invalid", "links_unique",
+    "links_enqueued", "links_duplicate", "links_invalid_candidate", "links_out_of_scope",
+    "links_security_rejected", "links_depth_limited", "links_capacity_limited", "links_truncated",
+    "images_found", "images_retained", "images_truncated", "scan_incomplete", "content_extraction_limited",
   ]
   let totals = Map::from_array(fields.map(field => (field, 0L)))
   let mut with_diagnostics = 0
@@ -50,6 +50,7 @@ async fn print_discovery_stats(directory : String) -> Unit {
       if page.metadata.get("crawl.discovery." + field) is Some(value) {
         observed = true
         let count = if field.has_suffix("_truncated") ||
+          field == "scan_incomplete" ||
           field == "content_extraction_limited" {
           if value == "true" {
             1L
@@ -57,7 +58,7 @@ async fn print_discovery_stats(directory : String) -> Unit {
             0L
           }
         } else {
-          @string.parse_int64(value).clamp(min=0L, max=10000L) catch {
+          @string.parse_int64(value).clamp(min=0L, max=1048576L) catch {
             _ => 0L
           }
         }
@@ -70,6 +71,7 @@ async fn print_discovery_stats(directory : String) -> Unit {
   })
   println(
     Json::object({
+      "job_omissions": @json.to_json(reader.job_omissions()),
       "saved_pages": @json.to_json(reader.page_count()),
       "pages_with_discovery": @json.to_json(with_diagnostics),
       "discovery": Json::object(

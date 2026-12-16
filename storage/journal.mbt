@@ -1,6 +1,7 @@
 ///|
 #derive(ToJson, FromJson)
 priv struct Index {
+  omissions : Array[String]?
   job_id : String
   format : Int32
   sequence : Int32
@@ -12,6 +13,7 @@ priv struct Index {
 ///|
 #derive(ToJson, FromJson)
 priv struct Delta {
+  omissions : Array[String]?
   job_id : String
   sequence : Int32
   tasks : Array[@core.Task]
@@ -196,6 +198,7 @@ async fn FileStore::write_checkpoint_data(
       wrap(
         @json.to_json(Delta::{
           job_id: self.job_id,
+          omissions: None,
           sequence: self.sequence,
           tasks: batch,
           pages: [],
@@ -225,6 +228,7 @@ async fn FileStore::write_checkpoint_data(
   }
   let index = Index::{
     job_id: self.job_id,
+    omissions: self.omissions,
     format: 2,
     sequence: self.sequence,
     config,
@@ -291,6 +295,7 @@ pub impl Storage for FileStore with fn commit_batch(
   let record = wrap(
     @json.to_json(Delta::{
       job_id: self.job_id,
+      omissions: self.omissions,
       sequence,
       tasks,
       pages,
@@ -311,16 +316,18 @@ pub impl Storage for FileStore with fn commit_batch(
 }
 
 ///|
-async fn recover(directory : String) -> (Snapshot?, Int32, String) {
+async fn recover(
+  directory : String,
+) -> (Snapshot?, Int32, String, Array[String]?) {
   if !@fs.exists(directory + "/index.json") {
     if !@fs.exists(directory + "/checkpoint.json") {
-      return (None, 0, "")
+      return (None, 0, "", None)
     }
     let legacy = decode_snapshot(
       @json.parse(bounded_read(directory + "/checkpoint.json", limit=67108864)),
     )
     validate(legacy)
-    return (Some(legacy), 0, "")
+    return (Some(legacy), 0, "", None)
   }
   let pages : Map[String, @core.Page] = Map([])
   let catalog = scan_catalog(directory, retain=batch => {
@@ -335,5 +342,5 @@ async fn recover(directory : String) -> (Snapshot?, Int32, String) {
     pages: pages.values().to_array(),
     saved_at: catalog.saved_at,
   }
-  (Some(snapshot), catalog.sequence, catalog.job_id)
+  (Some(snapshot), catalog.sequence, catalog.job_id, Some(catalog.omissions))
 }
