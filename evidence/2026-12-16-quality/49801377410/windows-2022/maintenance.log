@@ -1,0 +1,13 @@
+Total tests: 19, passed: 19, failed: 0.
+   Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\core\core.internal_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\core\core.internal_test.exp
+   Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\frontier\frontier.internal_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\frontier\frontier.internal_test.exp
+   Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\sitemap\sitemap.internal_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\sitemap\sitemap.internal_test.exp
+   Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\core\core.blackbox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\core\core.blackbox_test.exp
+   Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\frontier\frontier.whitebox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\frontier\frontier.whitebox_test.exp
+   Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\storage\storage.internal_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\storage\storage.internal_test.exp
+   Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\sitemap\sitemap.blackbox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\sitemap\sitemap.blackbox_test.exp
+   Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\frontier\frontier.blackbox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\frontier\frontier.blackbox_test.exp
+   Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\engine\engine.internal_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\engine\engine.internal_test.exp
+   Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\storage\storage.whitebox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\storage\storage.whitebox_test.exp
+   Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\storage\storage.blackbox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\storage\storage.blackbox_test.exp
+   Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\engine\engine.blackbox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\engine\engine.blackbox_test.exp

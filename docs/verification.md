@@ -1,5 +1,12 @@
 # Focused verification
 
+## 2026-12-16 · Three-platform quality regression
+
+[CI results, job logs, extracted artifacts and SHA-256 digests](../evidence/2026-12-16-quality/README.md)
+cover the Windows installer digest failure on b4b0a02 and the successful run on ea49f12.
+Ubuntu 24.04 passed 56/56, Windows Server 2022 passed 61/61 and macOS 15 ARM64
+passed 62/62 selected cases. CLI and archive checks are separate. No Mooncakes publication.
+
 ## 2026-12-16 · Windows Native quality regression
 
 Local Windows run with moonc 1.0.0-rc1+3c0520448, implementation and tests through
