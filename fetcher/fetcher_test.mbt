@@ -29,3 +29,32 @@ test "response status headers interim response and resource limits" {
     },
   )
 }
+
+///|
+test "charset tokens and quoted parameters are matched exactly" {
+  let u = @url.parse("https://example.com")
+  let c = @core.Config::default()
+  for
+    (params, ok) in [
+      ("charset=\"us-ascii\"", true),
+      ("Charset = US-ASCII", true),
+      ("x=\"a;b=1\"; CHARSET=\"UTF-8\"", true),
+      ("x=\"charset=gbk\"", true),
+      ("charset=utf-8x", false),
+      ("charset=\"gbk\"", false),
+      ("charset=utf-8; charset=gbk", false),
+      ("charset=\"utf-8", false),
+      ("x=\"a\\\";charset=utf-8\"; charset = gbk", false),
+    ] {
+    let data = @utf8.encode(
+      "HTTP/1.1 200 OK\r\nContent-Type: text/html; \{params}\r\n\r\nabc",
+    )
+    let accepted = try @fetcher.decode(u, data, c) catch {
+      @core.Protocol(_) => false
+      e => raise e
+    } noraise {
+      r => r.body == "abc"
+    }
+    assert_eq(accepted, ok, msg=params)
+  }
+}

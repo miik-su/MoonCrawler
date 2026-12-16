@@ -27,3 +27,23 @@ test "configuration bounds fail before execution" {
     },
   )
 }
+
+///|
+test "lease must strictly exceed twice timeout" {
+  let c = {
+    ..@core.Config::default(),
+    allow_any_public_host: true,
+    timeout_ms: 60000,
+  }
+  { ..c, timeout_ms: 59999, }.validate()
+  { ..c, lease_ms: 120001, }.validate()
+  assert_true(
+    try c.validate() catch {
+      @core.Invalid(msg) =>
+        msg.contains("lease_ms=120000") && msg.contains("timeout_ms=60000")
+      _ => false
+    } noraise {
+      _ => false
+    },
+  )
+}

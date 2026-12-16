@@ -170,10 +170,7 @@ pub fn decode(
       raise @core.Capacity("decoded response body exceeds limit")
     }
     let content_type = headers.get("content-type").unwrap_or("").to_lower()
-    if content_type.contains("charset=") &&
-      !content_type.contains("charset=utf-8") &&
-      !content_type.contains("charset=\"utf-8\"") &&
-      !content_type.contains("charset=us-ascii") {
+    if !supported_charset(content_type) {
       raise @core.Protocol("unsupported charset; install a decoding adapter")
     }
     let body = @utf8.decode(raw_body)

@@ -178,13 +178,13 @@ pub fn resolve(base : Url, reference : String) -> Url raise UrlError {
   if r.has_prefix("//") {
     return parse(base.scheme + ":" + r)
   }
-  if r.split("/").to_array()[0].to_owned().split("?").to_array()[0].contains(
-      ":",
-    ) &&
-    !r.has_prefix("/") &&
-    !r.has_prefix("?") &&
-    !r.has_prefix("#") {
-    return parse(r)
+  for c in r {
+    if c == '/' || c == '?' || c == '#' {
+      break
+    }
+    if c == ':' {
+      return parse(r)
+    }
   }
   if r.is_empty() || r.has_prefix("#") {
     return base

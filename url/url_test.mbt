@@ -65,3 +65,20 @@ test "HTML references keep hierarchy and encode only data bytes" {
     )
   }
 }
+
+///|
+test "only the first path segment can introduce a scheme" {
+  let base = @url.parse("https://example.com/docs/start")
+  for suffix in ["", "#section", "#section:1", "#x:y/z"] {
+    assert_eq(@url.resolve(base, "chapter" + suffix).path, "/docs/chapter")
+    assert_eq(@url.resolve(base, "/chapter" + suffix).path, "/chapter")
+  }
+  assert_eq(@url.resolve(base, "chapter?q=a:b#c:d").query, "?q=a:b")
+  assert_true(
+    try @url.resolve(base, "bad:chapter#s:1") catch {
+      _ => true
+    } noraise {
+      _ => false
+    },
+  )
+}

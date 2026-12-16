@@ -194,10 +194,14 @@ pub fn Config::validate(self : Config) -> Unit raise CrawlError {
     self.max_redirects > 20 ||
     self.max_attempts <= 0 ||
     self.max_attempts > 10 ||
-    self.lease_ms.to_int64() <= self.timeout_ms.to_int64() * 2L ||
     self.user_agent.is_empty() ||
     self.user_agent.contains_any(chars="\r\n") {
     raise Invalid("configuration outside supported resource bounds")
+  }
+  if self.lease_ms.to_int64() <= self.timeout_ms.to_int64() * 2L {
+    raise Invalid(
+      "lease_ms=\{self.lease_ms} must be strictly greater than 2 * timeout_ms (timeout_ms=\{self.timeout_ms})",
+    )
   }
   for host in self.allowed_hosts {
     let url = @url.parse("https://" + host) catch {
