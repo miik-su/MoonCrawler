@@ -13,7 +13,7 @@ and performance verification remain release gates.
 | Development | explicit `allow_loopback` permits loopback and nonstandard localhost/127.0.0.1 ports; private LAN stays blocked |
 | HTTP | CurlFetcher offers GET and HEAD. GET limits downloaded and decoded bodies; HEAD uses the header budget and accepts a Content-Length larger than the GET body budget. Engine and CLI crawls use GET, safe optional headers, TLS verification and explicit redirects. Ordinary HTML uses 200, 204 is empty success, 206 is rejected. Conditional recrawl accepts 304 only after sending validators for the exact cached URL. |
 | Encoding | UTF-8/ASCII; declared GBK or unsupported charset fails explicitly; no lossy decoding |
-| Robots | product-token groups, including versioned declarations, merged groups, Allow/Disallow, wildcard/end anchor, UTF-8 octets, Sitemap declarations, origin TTL cache |
+| Robots | product-token groups, including versioned declarations, blank User-agent values ignored without splitting groups, merged groups, Allow/Disallow, wildcard/end anchor, UTF-8 octets, Sitemap declarations, origin TTL cache |
 | Sitemap | opt-in URL set and index; unprefixed XML with standard namespace, predefined entities and numeric character references; same-origin URLs, directory-scoped pages and bounded transient retry. Discovery fails as a unit if a required document cannot be retrieved. |
 | Robots failures | 4xx except 429 allow; network/429/5xx fail closed with bounded task retries; cooldown >=5 minutes and honors Retry-After up to 24h; valid rule denies are terminal |
 | Robots extensions | Crawl-delay ignored; configure host delay. Percent-encoded wildcard matching is conservative |

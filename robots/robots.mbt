@@ -55,6 +55,10 @@ pub fn parse(text : String) -> Rules {
     }
     match name {
       "user-agent" => {
+        // Count blank directives toward the input budget, but keep the active group.
+        if value.is_empty() {
+          continue
+        }
         if !group.rules.is_empty() {
           groups.push(group)
           group = { agents: [], rules: [], }

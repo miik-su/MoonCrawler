@@ -49,3 +49,15 @@ test "versioned product groups merge with bare groups without matching a wildcar
     @robots.parse("User-agent: */invalid\nDisallow: /").allows("other", "/"),
   )
 }
+
+///|
+test "empty agent directives neither end a group nor create a wildcard" {
+  let rules = @robots.parse(
+    "User-agent:   # no product\nDisallow: /orphan\nUser-agent: MoonCrawler/0.3.1\nDisallow: /first\nUser-agent:\t # blank\nDisallow: /second\nUser-agent: Other\nDisallow: /third",
+  )
+  assert_false(rules.allows("MoonCrawler", "/first"))
+  assert_false(rules.allows("MoonCrawler", "/second"))
+  assert_true(rules.allows("Other", "/second"))
+  assert_false(rules.allows("Other", "/third"))
+  assert_true(rules.allows("Unknown", "/orphan"))
+}
