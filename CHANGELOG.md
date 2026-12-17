@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Ignore empty Robots User-agent directives without ending the current group. Accept strict crawl flags before the subcommand or among its arguments, with `--` for literal positional arguments.
+
 - Persist discovery limits in streaming checkpoints and journal events. Add `--fail-on-incomplete-job` and expose historical reasons in discovery stats.
 - Distinguish scanned, processed and unique links. Preserve counts above the tokenizer resolution budget.
 - Resolve relative redirects containing fragment colons and parse quoted charset parameters. Report HTTP status and unsupported charset errors without response bodies. Omit queries from CLI error URLs.

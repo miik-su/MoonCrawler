@@ -4,7 +4,7 @@ fn usage() -> Unit {
     "MoonCrawler 0.3.1\n  init CONFIG.json\n  validate CONFIG.json\n  crawl CONFIG.json JOBDIR SEED [SEED ...]\n  crawl-sitemap CONFIG.json JOBDIR SITEMAP_URL\n  crawl-robots CONFIG.json JOBDIR SITE_URL\n  recrawl CONFIG.json NEW_JOBDIR PREVIOUS_JOBDIR SEED [SEED ...]\n  resume JOBDIR\n  resume-recrawl JOBDIR PREVIOUS_JOBDIR\n  pause JOBDIR\n  status JOBDIR\n  stats JOBDIR [--prometheus|--discovery]\n  export JOBDIR OUTPUT.jsonl",
   )
   println(
-    "Crawl and resume commands accept a trailing --fail-on-incomplete or --fail-on-incomplete-job.",
+    "Crawl and resume commands accept --fail-on-incomplete or --fail-on-incomplete-job before or after positional arguments. Use -- to end options.",
   )
 }
 
@@ -117,14 +117,39 @@ async fn dispatch(args : Array[String]) -> Unit {
     usage()
     return
   }
-  let job_strict = args.last() == Some("--fail-on-incomplete-job")
-  let strict = [
-      "crawl", "crawl-sitemap", "crawl-robots", "recrawl", "resume", "resume-recrawl",
-    ].contains(args[1]) &&
-    (job_strict || args.last() == Some("--fail-on-incomplete"))
-  if strict {
-    args.pop() |> ignore
+  let mut strict = false
+  let mut job_strict = false
+  let mut positional = false
+  let filtered = [args[0]]
+  let commands = [
+    "crawl", "crawl-sitemap", "crawl-robots", "recrawl", "resume", "resume-recrawl",
+  ]
+  for arg in args[1:] {
+    if positional {
+      filtered.push(arg)
+    } else if arg == "--fail-on-incomplete" {
+      strict = true
+    } else if arg == "--fail-on-incomplete-job" {
+      strict = true
+      job_strict = true
+    } else if filtered.length() == 1 {
+      if !commands.contains(arg) {
+        if strict {
+          raise @core.Invalid("strict mode requires a crawl or resume command")
+        }
+        positional = true
+      }
+      filtered.push(arg)
+    } else if arg == "--" {
+      positional = true
+    } else {
+      filtered.push(arg)
+    }
   }
+  guard filtered.length() >= 2 else {
+    raise @core.Invalid("missing crawl or resume command")
+  }
+  let args = filtered
   match args[1] {
     "init" => {
       guard args.length() == 3 else {

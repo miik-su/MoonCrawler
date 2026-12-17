@@ -43,14 +43,15 @@ MoonBit 调用方需补上新字段，或基于 `Config::default()` 构造。
 其中包含在保存失败页面上已处理的候选。
 
 任务失败、仍有未完成工作、本次运行达到链接或任务容量，或使用了仅发现链接的降级模式时，
-CLI 会显示 `completed_with_limits`。在抓取或恢复命令末尾加 `--fail-on-incomplete`
+CLI 会显示 `completed_with_limits`。在抓取或恢复命令中加 `--fail-on-incomplete`
 可让这些已知缺口返回非零退出码。作业状态仍先提交到持久化存储。
 
 ## 跨续跑检查（源码版，尚未发布到 Mooncakes 0.3.1）
 
-抓取或恢复时在末尾使用 `--fail-on-incomplete-job`，例如
+抓取或恢复时使用 `--fail-on-incomplete-job`，例如
 `moon run cmd/mooncrawler --target native -- resume JOBDIR --fail-on-incomplete-job`。
-该开关包含运行级检查。即使队列已清空，只要历史存在以下任一标记，仍返回非零。
+两个严格开关均可放在子命令前、子命令后、位置参数之间或末尾。重复指定同一开关不改变结果，同时指定时按作业级检查。子命令后的 `--` 结束选项解析，后续参数按原样传入，例如 `resume -- --fail-on-incomplete` 会把最后一项当作目录名。
+该作业级开关包含运行级检查。即使队列已清空，只要历史存在以下任一标记，仍返回非零。
 用 `stats JOBDIR --discovery` 查看顶层 `job_omissions`，它记录发生过的原因，逐页统计在 `discovery` 中。
 
 - `seed_capacity_limited`、`sitemap_capacity_limited`、`page_capacity_limited` 分别表示种子、Sitemap 或页面发现入队时达到任务容量。

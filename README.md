@@ -59,7 +59,7 @@ moon run cmd/mooncrawler --target native -- export data/job pages.jsonl
 作业结束后用 `stats JOBDIR --discovery` 查看已保存页面的链接发现、任务拒绝和图片截断计数。
 HTML 相对链接支持 Unicode 路径和空格，图片引用上限独立于网页发现。
 默认 HTML 解析器超过 DOM 结构预算时仍可在输入限额内发现链接，并报告内容提取受限。
-`--fail-on-incomplete` 检查当前任务状态及本次运行的漏采。跨续跑验收请在抓取或恢复命令末尾使用 `--fail-on-incomplete-job`，例如 `resume JOBDIR --fail-on-incomplete-job`。该选项仅在更新后的源码中提供，旧作业历史未知时返回非零。
+`--fail-on-incomplete` 检查当前任务状态及本次运行的漏采。跨续跑验收请使用 `--fail-on-incomplete-job`，旧作业历史未知时返回非零。当前源码允许两个开关放在抓取或恢复子命令前、参数之间或末尾，例如 `resume --fail-on-incomplete-job JOBDIR`。已发布的 0.3.1 仅支持末尾的运行级开关。
 [发现规则与回归方法](docs/link-discovery.md)
 导出持有作业锁并拒绝覆盖已有文件，使用按需读取器逐条输出正文。
 
