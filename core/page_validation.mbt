@@ -11,7 +11,7 @@ pub fn validate_page(
     page.canonical.length() > 8192 {
     raise Capacity("page scalar field budget")
   }
-  let url = @url.parse(page.url) catch {
+  let url = @url.parse_stored(page.url) catch {
     _ => raise Invalid("invalid page URL")
   }
   if url.key() != page.url ||

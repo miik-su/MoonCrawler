@@ -15,7 +15,7 @@ pub fn validate_task(config : Config, t : Task) -> Unit raise CrawlError {
       raise Invalid("redirect checkpoint outside crawl policy")
     }
   }
-  let parsed = @url.parse(t.request.url.key()) catch {
+  let parsed = @url.parse_stored(t.request.url.key()) catch {
     _ => raise Invalid("corrupt task URL")
   }
   if parsed != t.request.url ||

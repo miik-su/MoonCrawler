@@ -35,3 +35,30 @@ test "dedup priority fenced lease and bounded recovery" {
   assert_eq(restored.count(Succeeded), 1)
   assert_false(restored.enqueue(b, 120001L))
 }
+
+///|
+test "repeated slashes do not consume a second frontier slot" {
+  let config = { ..@core.Config::default(), allowed_hosts: ["example.com"], }
+  let f = @frontier.Frontier::new(config)
+  let a : @core.Request = {
+    url: @url.parse("https://example.com/a//b"),
+    depth: 0,
+    priority: 0,
+    source: "",
+  }
+  assert_true(f.enqueue(a, 0L))
+  let reopened = @frontier.restore(config, f.snapshot(), 1L)
+  assert_false(
+    reopened.enqueue({ ..a, url: @url.parse("https://example.com/a/b"), }, 1L),
+  )
+}
+
+///|
+test "legacy checkpoint preserves the original task identity" {
+  let config = { ..@core.Config::default(), allowed_hosts: ["example.com"], }
+  let f = @frontier.Frontier::new(config)
+  let old = @url.parse_stored("https://example.com/a//b")
+  assert_true(f.enqueue({ url: old, depth: 0, priority: 0, source: "", }, 0L))
+  let restored = @frontier.restore(config, f.snapshot(), 1L)
+  assert_eq(restored.claim(1L).unwrap().request.url.path, "/a//b")
+}

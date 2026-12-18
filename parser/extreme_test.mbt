@@ -39,7 +39,7 @@ test "bounded tokenizer keeps late links and ignores inert markup" {
 test "DOM and tokenizer ignore inert bases and apply a new base only to later links" {
   let html = "<template><base href='/ignored/'><a href='hidden'>hidden</a></template>" +
     "<noscript><a href='inactive'>inactive</a></noscript>" +
-    "<a href='ear&#9;ly'>first</a><base href='/later/'><a href='next'>next</a>"
+    "<a href='e\tar&#9;l\r\ny'>first</a><base href='/later/'><a href='next'>next</a>"
   let base = @url.parse("https://example.com/original/page")
   let replies = [
     "https://example.com/original/early", "https://example.com/later/next",

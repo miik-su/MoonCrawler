@@ -8,7 +8,7 @@ test "normalization preserves queries and escaped separators" {
   )
   assert_eq(@url.resolve(a, "../c?x=1").key(), "https://example.com/c?x=1")
   assert_eq(@url.resolve(a, "?x=2").key(), "https://example.com/b?x=2")
-  assert_eq(@url.parse("https://example.com/a//b").path, "/a//b")
+  assert_eq(@url.parse("https://example.com/a//b").path, "/a/b")
   assert_eq(
     @url.resolve(a, "article?next=https://other.com").key(),
     "https://example.com/article?next=https://other.com",
@@ -41,6 +41,8 @@ test "HTML references keep hierarchy and encode only data bytes" {
   let base = @url.parse("https://example.com/a/b/index?old=1")
   for
     (href, key) in [
+      ("/a\tb\r\nc", "/abc"),
+      ("/a%09b", "/a%09b"),
       ("next", "/a/b/next"),
       ("./next", "/a/b/next"),
       ("../next", "/a/next"),
@@ -55,6 +57,7 @@ test "HTML references keep hierarchy and encode only data bytes" {
   for
     href in [
       "mailto:hello@example.com", "//中文.example/path", "foo%xy", "back\\slash",
+      "/a\u0001b",
     ] {
     assert_true(
       try @url.resolve_html(base, href) catch {
@@ -81,4 +84,20 @@ test "only the first path segment can introduce a scheme" {
       _ => false
     },
   )
+}
+
+///|
+test "collapse empty path segments without changing encoded data or queries" {
+  for
+    (raw, expected) in [
+      ("///", "/"),
+      ("/a//b///", "/a/b/"),
+      ("/a//../b", "/b"),
+      ("/a//%2f//b?x=//", "/a/%2F/b?x=//"),
+    ] {
+    assert_eq(
+      @url.parse("https://example.com" + raw).key(),
+      "https://example.com" + expected,
+    )
+  }
 }

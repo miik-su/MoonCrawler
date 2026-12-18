@@ -15,11 +15,15 @@ pub(all) struct Url {
 }
 
 ///|
-fn clean_path(path : String) -> String {
+fn clean_path(path : String, preserve_slashes : Bool) -> String {
   let parts : Array[String] = []
   let input = path.split("/").to_array()
   for i, part in input {
     match part {
+      "" =>
+        if i > 0 && (preserve_slashes || i == input.length() - 1) {
+          parts.push("")
+        }
       "." => if i == input.length() - 1 { parts.push("") }
       ".." => {
         if !parts.is_empty() {
@@ -82,6 +86,20 @@ fn escapes(s : String) -> String raise UrlError {
 ///|
 /// Strict ASCII HTTP URL profile. IDNs must be supplied as punycode; IPv6 is rejected.
 pub fn parse(input : String) -> Url raise UrlError {
+  parse_path_mode(input, false)
+}
+
+///|
+/// For validating exact checkpoint identities written before slash folding.
+pub fn parse_stored(input : String) -> Url raise UrlError {
+  parse_path_mode(input, true)
+}
+
+///|
+fn parse_path_mode(
+  input : String,
+  preserve_slashes : Bool,
+) -> Url raise UrlError {
   guard input.length() <= 8192 else {
     raise Invalid("URL exceeds 8192 code units")
   }
@@ -147,6 +165,7 @@ pub fn parse(input : String) -> Url raise UrlError {
   let raw_path = tail[0].to_owned()
   let path = clean_path(
     escapes(if raw_path.is_empty() { "/" } else { raw_path }),
+    preserve_slashes,
   )
   let query = if tail.length() > 1 {
     "?" + escapes(tail[1:].map(x => x.to_owned()).join("?"))
