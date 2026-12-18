@@ -29,8 +29,8 @@ Its bundled `moonbitlang/core` manifest declares Apache-2.0, and its installed
 direct dependency versions remain recorded in `moon.mod`.
 
 Before distributing binaries, review the actual artifact's linked/runtime libraries,
-retain applicable license texts/notices and modification notices, and resolve the
-missing x package license-text packaging evidence. A future bundled curl or OpenSSL
+retain applicable license texts/notices and modification notices, including the
+[supplement for x 0.5.7](../licenses/moonbitlang-x-0.5.7/NOTICE.md). A future bundled curl or OpenSSL
 distribution requires its own inventory; today's external executable arrangement
 does not cover that future artifact. Preserve project LICENSE, NOTICE and contribution
 terms. No new copyright holder is inferred from a GitHub account name.
@@ -39,7 +39,7 @@ The x package is experimental; versions remain fixed and upgrades require focuse
 API/protocol regression checks. Installer and Action pins are documented separately
 in the setup workflow; they do not certify all transitive supply-chain inputs.
 
-The x packaging gap is a recorded provenance limitation, not evidence of a license
-conflict. Root LICENSE contains the standard Apache-2.0 terms used by this project;
-it does not prove that every upstream file was individually audited. No vendored
-x source or binary distribution is added by this documentation update.
+The source package now includes the full Apache-2.0 text for x 0.5.7 under
+`licenses/moonbitlang-x-0.5.7/`. The installer and upstream tag still lack a root
+license file. See the supplement for the pinned upstream revision, comparison scope
+and checksum. No x implementation or binary is vendored.

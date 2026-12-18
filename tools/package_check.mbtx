@@ -31,7 +31,7 @@ async fn main {
   let archive = root + "/" + archive_path
   let list = if @async.platform is Windows { ["tar", "-tf", archive] } else { ["unzip", "-Z1", archive] }
   let entries = command(list).split("\n").map(p => p.trim().to_owned().replace_all(old="\\", new="/")).filter(p => !p.is_empty()).to_array()
-  let required = ["moon.mod", "README.md", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "SECURITY.md", "core/models.mbt", "engine/engine.mbt", "storage/reader.mbt", "storage/streaming.mbt", "sitemap/sitemap.mbt", "parser/selector.mbt", "examples/offline/main.mbt", "cmd/mooncrawler/main.mbt", "docs/contracts.md", "docs/user-guide.md", "docs/source-provenance.md"]
+  let required = ["moon.mod", "README.md", "LICENSE", "licenses/moonbitlang-x-0.5.7/LICENSE", "licenses/moonbitlang-x-0.5.7/NOTICE.md", "NOTICE", "THIRD_PARTY_NOTICES.md", "SECURITY.md", "core/models.mbt", "engine/engine.mbt", "storage/reader.mbt", "storage/streaming.mbt", "sitemap/sitemap.mbt", "parser/selector.mbt", "examples/offline/main.mbt", "cmd/mooncrawler/main.mbt", "docs/contracts.md", "docs/user-guide.md", "docs/source-provenance.md"]
   for path in required { assert_true(entries.contains(path)) }
   let excluded = [".git/", ".github/", "_build/", ".mooncakes/", "evidence/", "tools/", "cmd/evidence/", "cmd/parser_probe/", "cmd/recovery_probe/", "cmd/storage_probe/", "fuzz/"]
   for path in entries {
@@ -43,6 +43,9 @@ async fn main {
   defer @fs.rmdir(directory, recursive=true)
   let unpack = if @async.platform is Windows { ["tar", "-xf", archive, "-C", directory] } else { ["unzip", "-q", archive, "-d", directory] }
   ignore(command(unpack))
+  let x_license = @fs.read_file(directory + "/licenses/moonbitlang-x-0.5.7/LICENSE").text()
+  assert_eq(x_license, @fs.read_file(directory + "/LICENSE").text())
+  assert_true(x_license.contains("END OF TERMS AND CONDITIONS"))
   let guide = @fs.read_file(directory + "/docs/link-discovery.md").text()
   assert_false(guide.contains("](../evidence/"))
   assert_true(guide.contains("https://github.com/miik-su/MoonCrawler/blob/79d0f948e16f6e4a4a106b14a169801b31a5d3ff/evidence/2026-12-05-link-discovery/README.md"))

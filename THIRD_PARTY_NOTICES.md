@@ -13,7 +13,9 @@ No third-party source was copied into the implementation.
 
 Observed versions, installed license hashes and packaging gaps are recorded in
 [the dependency inventory](docs/dependency-licenses.md). In particular, x 0.5.7 has
-Apache notices/metadata but no root LICENSE in this installed package. curl is not redistributed.
+Apache notices/metadata but no root LICENSE in this installed package. MoonCrawler supplies
+[the Apache-2.0 text](licenses/moonbitlang-x-0.5.7/LICENSE) with [attribution and provenance](licenses/moonbitlang-x-0.5.7/NOTICE.md).
+curl is not redistributed.
 The external curl license is published at https://curl.se/docs/copyright.html .
 
 Architectural references (concepts only):
