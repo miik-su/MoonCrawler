@@ -175,6 +175,15 @@ pub fn Config::validate(self : Config) -> Unit raise CrawlError {
     self.robots_cache_capacity > 10000 {
     raise Invalid("invalid scheduling or robots limits")
   }
+  if self.user_agent.is_empty() ||
+    self.user_agent.trim_start().length() != self.user_agent.length() ||
+    self.user_agent.has_prefix("/") ||
+    self.user_agent.has_prefix("(") ||
+    self.user_agent.iter().any(c => c.to_int() < 32 || c.to_int() == 127) {
+    raise Invalid(
+      "user_agent must start with a product and contain no control characters",
+    )
+  }
   if self.max_depth < 0 ||
     self.max_depth > 100 ||
     self.max_pages <= 0 ||
@@ -193,9 +202,7 @@ pub fn Config::validate(self : Config) -> Unit raise CrawlError {
     self.max_redirects < 0 ||
     self.max_redirects > 20 ||
     self.max_attempts <= 0 ||
-    self.max_attempts > 10 ||
-    self.user_agent.is_empty() ||
-    self.user_agent.contains_any(chars="\r\n") {
+    self.max_attempts > 10 {
     raise Invalid("configuration outside supported resource bounds")
   }
   if self.lease_ms.to_int64() <= self.timeout_ms.to_int64() * 2L {

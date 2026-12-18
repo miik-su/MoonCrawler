@@ -61,3 +61,11 @@ test "empty agent directives neither end a group nor create a wildcard" {
   assert_false(rules.allows("Other", "/third"))
   assert_true(rules.allows("Unknown", "/orphan"))
 }
+
+///|
+test "direct callers with padded UA still match the dedicated group" {
+  let rules = @robots.parse(
+    "User-agent: *\nAllow: /\nUser-agent: MoonCrawler\nDisallow: /private",
+  )
+  assert_false(rules.allows(" \tMoonCrawler/0.3.1", "/private"))
+}

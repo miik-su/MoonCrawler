@@ -64,3 +64,40 @@ test "persisted page validation is not connection authorization" {
     },
   )
 }
+
+///|
+async test "numeric DNS suffixes still require public resolution and numeric literals stay strict" {
+  let config = { ..@core.Config::default(), allow_any_public_host: true, }
+  let target = @url.parse("https://example.123/")
+  assert_eq(
+    @security.resolve_checked(target, config, resolver=AnswerSet::{
+      values: ["8.8.8.8"],
+    }),
+    "8.8.8.8",
+  )
+  assert_true(
+    try
+      @security.resolve_checked(target, config, resolver=AnswerSet::{
+        values: ["10.0.0.1"],
+      })
+    catch {
+      @core.Security(_) => true
+      _ => false
+    } noraise {
+      _ => false
+    },
+  )
+  for
+    name in [
+      "127.1", "0177.0.0.1", "0x7f.1", "127.0x0.0.1", "127.0.0.0x1", "169.254.169.254",
+    ] {
+    assert_true(
+      try @security.check_url(@url.parse("https://" + name), config) catch {
+        @core.Security(_) => true
+        _ => false
+      } noraise {
+        _ => false
+      },
+    )
+  }
+}

@@ -8,8 +8,8 @@ and performance verification remain release gates.
 | --- | --- |
 | Runtime | Native; 0.3.0 focused verification passed on Windows 2022, Ubuntu 24.04 and macOS 15 at the recorded source revision |
 | URL | Strict ASCII HTTP(S) input, punycode IDNs and IPv4/DNS; HTML references encode spaces and Unicode path/query bytes before URL validation |
-| Normalization | host/scheme case, default ports, fragments, dot segments, unreserved escapes; preserves query order, repeated slashes and reserved escapes because servers may distinguish them |
-| Network | public IPv4, ports 80/443; private, metadata, loopback, special-use and ambiguous numeric forms blocked. A numeric final hostname label is rejected unless the host is an allowed IPv4 literal. |
+| Normalization | host/scheme case, default ports, fragments, dot segments, unreserved escapes; folds repeated path slashes for new URLs, preserves query order and reserved escapes. Existing checkpoint identities retain their original paths |
+| Network | public IPv4, ports 80/443; private, metadata, loopback, special-use and ambiguous numeric forms blocked. Numeric suffixes on DNS names are allowed subject to the same host and resolved IP checks. Entirely numeric or hex address forms require canonical IPv4. |
 | Development | explicit `allow_loopback` permits loopback and nonstandard localhost/127.0.0.1 ports; private LAN stays blocked |
 | HTTP | CurlFetcher offers GET and HEAD. GET limits downloaded and decoded bodies; HEAD uses the header budget and accepts a Content-Length larger than the GET body budget. Engine and CLI crawls use GET, safe optional headers, TLS verification and explicit redirects. Ordinary HTML uses 200, 204 is empty success, 206 is rejected. Conditional recrawl accepts 304 only after sending validators for the exact cached URL. |
 | Encoding | UTF-8/ASCII; declared GBK or unsupported charset fails explicitly; no lossy decoding |

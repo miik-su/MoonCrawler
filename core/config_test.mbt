@@ -47,3 +47,22 @@ test "lease must strictly exceed twice timeout" {
     },
   )
 }
+
+///|
+test "agent must begin with a product" {
+  for ua in [" MoonCrawler", "\tMoonCrawler", "   ", "/0.3", "(comment)"] {
+    let config = {
+      ..@core.Config::default(),
+      allowed_hosts: ["example.com"],
+      user_agent: ua,
+    }
+    assert_true(
+      try config.validate() catch {
+        @core.Invalid(_) => true
+        _ => false
+      } noraise {
+        _ => false
+      },
+    )
+  }
+}

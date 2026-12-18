@@ -14,7 +14,8 @@ async fn config_file(path : String) -> @core.Config {
     @json.parse(@storage.read_text(path), reject_duplicate_keys=true),
   ) catch {
     @core.Invalid(message) => {
-      if message.has_prefix("lease_ms=") {
+      if message.has_prefix("lease_ms=") ||
+        message.has_prefix("user_agent must") {
         println(message)
       }
       raise @core.Invalid(message)

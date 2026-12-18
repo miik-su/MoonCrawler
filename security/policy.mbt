@@ -71,8 +71,19 @@ pub fn check_url(
       raise @core.Security("local or ambiguous hostname blocked")
     }
   }
-  let last = host.split(".").to_array().last().unwrap().to_owned()
-  if last.iter().all(c => c >= '0' && c <= '9') || host.has_prefix("0x") {
+  // Classify the entire host, including mixed decimal/octal/hex address forms.
+  let numeric = host
+    .split(".")
+    .all(label => {
+      if label.has_prefix("0x") {
+        label[2:]
+        .iter()
+        .all(c => (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'))
+      } else {
+        label.iter().all(c => c >= '0' && c <= '9')
+      }
+    })
+  if numeric {
     if !public_ipv4(host, allow_loopback=config.allow_loopback) {
       raise @core.Security("nonpublic or ambiguous IP literal")
     }

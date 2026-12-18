@@ -173,7 +173,7 @@ fn octets(value : String) -> String {
 
 ///|
 fn product_token(value : String) -> String {
-  let lowered = value.to_lower()
+  let lowered = value.trim_start().to_owned().to_lower()
   let stop = for i in 0..<lowered.length() {
     if lowered[i] == '/' ||
       lowered[i] == ' ' ||
