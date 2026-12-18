@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Fold repeated path slashes on new URLs. Hosts with a numeric DNS suffix still undergo scope and DNS checks. Reject leading whitespace in configured crawler identities and trim it for direct Robots lookups.
+- Include a supplemental Apache-2.0 text and provenance for moonbitlang/x 0.5.7.
+
 - Ignore empty Robots User-agent directives without ending the current group. Accept strict crawl flags before the subcommand or among its arguments, with `--` for literal positional arguments.
 
 - Persist discovery limits in streaming checkpoints and journal events. Add `--fail-on-incomplete-job` and expose historical reasons in discovery stats.

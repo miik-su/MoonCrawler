@@ -1,5 +1,25 @@
 # Focused verification
 
+## Third quality review · baseline 1c77305
+
+Windows Native, moonc 1.0.0-rc1+3c0520448. Six failures in the 23-case
+pre-fix selection covered repeated slashes, numeric DNS suffixes and leading
+User-Agent whitespace. The HTML parser already stripped literal tab/CR/LF in
+both DOM and fallback extraction. Expanded post-fix selection passed 28/28,
+including legacy checkpoint path identity, address boundaries and journal recovery.
+
+```sh
+moon test url/url_test.mbt frontier/frontier_test.mbt security/answers_test.mbt core/config_test.mbt robots/robots_test.mbt parser/extreme_test.mbt security/security_test.mbt security/boundary_test.mbt storage/journal_test.mbt retry/date_formats_test.mbt --target native --deny-warn
+moon run tools/package_check.mbtx
+```
+
+Strict Native check and formatting passed. The local archive contained 153 files
+including the x license supplement. Extracted Native check, CLI version and
+two offline pages passed. Numeric-suffix DNS tests use injected answers, with
+no live domain registration or public DNS assertion. This is a source regression
+run only. No full suite, physical power cut, external security audit, registry
+publication or cross-platform rerun is claimed here.
+
 ## 2026-12-16 · Three-platform quality regression
 
 [CI results, job logs, extracted artifacts and SHA-256 digests](../evidence/2026-12-16-quality/README.md)
