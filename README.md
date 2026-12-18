@@ -9,7 +9,7 @@
 当前源码基于 **0.3.1**，包含尚未发布的修复，面向有明确站点授权范围的静态网页采集和离线内容处理。
 支持范围见[兼容矩阵](docs/compatibility.md)。各批验证按被测提交索引，包含三平台
 定向运行及历史合成负载数据。[0.3.0 三平台结果及模型](https://github.com/miik-su/MoonCrawler/tree/main/evidence/2026-11-26-0.3.0) ·
-[历次验证记录](https://github.com/miik-su/MoonCrawler/blob/main/docs/verification.md)
+[第三轮三平台回归与验证边界](https://github.com/miik-su/MoonCrawler/tree/main/evidence/2026-12-18-quality) · [历次验证记录](https://github.com/miik-su/MoonCrawler/blob/main/docs/verification.md)
 
 [覆盖引导与 Linux/ext4 虚拟断电结果](https://github.com/miik-su/MoonCrawler/tree/main/evidence/2026-11-26-specialized)
 记录了测量数据、修复前后的结果及适用范围。

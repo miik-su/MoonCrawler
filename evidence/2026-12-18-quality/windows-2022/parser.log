@@ -1,0 +1,12 @@
+Total tests: 24, passed: 24, failed: 0.
+   Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\robots\robots.internal_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\robots\robots.internal_test.exp
+   Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\frontier\frontier.internal_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\frontier\frontier.internal_test.exp
+   Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\security\security.internal_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\security\security.internal_test.exp
+   Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\frontier\frontier.whitebox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\frontier\frontier.whitebox_test.exp
+   Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\robots\robots.blackbox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\robots\robots.blackbox_test.exp
+   Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\url\url.internal_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\url\url.internal_test.exp
+   Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\url\url.blackbox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\url\url.blackbox_test.exp
+   Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\security\security.blackbox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\security\security.blackbox_test.exp
+   Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\frontier\frontier.blackbox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\frontier\frontier.blackbox_test.exp
+   Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\parser\parser.internal_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\parser\parser.internal_test.exp
+   Creating library D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\parser\parser.blackbox_test.lib and object D:\a\MoonCrawler\MoonCrawler\_build\native\debug\test\parser\parser.blackbox_test.exp

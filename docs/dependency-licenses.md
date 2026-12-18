@@ -40,6 +40,20 @@ API/protocol regression checks. Installer and Action pins are documented separat
 in the setup workflow; they do not certify all transitive supply-chain inputs.
 
 The source package now includes the full Apache-2.0 text for x 0.5.7 under
-`licenses/moonbitlang-x-0.5.7/`. The installer and upstream tag still lack a root
+`licenses/moonbitlang-x-0.5.7/`. The installed x package and its upstream tag still lack a root
 license file. See the supplement for the pinned upstream revision, comparison scope
 and checksum. No x implementation or binary is vendored.
+
+## 2026-12-18 follow-up
+
+The root Git trees of [v0.5.7](https://github.com/moonbitlang/x/tree/84a7f29277b7aa9b42fa10fa4ba4e5c12fbf9e5f),
+[v0.5.8](https://github.com/moonbitlang/x/tree/f6cdfcac951270479db8f8e71dfaab242733e696),
+[v0.5.9](https://github.com/moonbitlang/x/tree/8e8002b601ed55c149d52df88eb915beebcae3e0)
+and [v0.5.10](https://github.com/moonbitlang/x/tree/657fa0396bcdb697f96196a363ff9afc6c05fd5e)
+contained no LICENSE, COPYING or NOTICE file under those names or with file
+extensions. This comparison examined source tags only for the three newer versions.
+MoonCrawler retains 0.5.7, also required by HTML 0.2.4. The
+[three-platform package checks](https://github.com/miik-su/MoonCrawler/tree/main/evidence/2026-12-18-quality)
+verified that each extracted local archive included the supplemental terms
+and attribution and that the license text matched the project Apache-2.0 text.
+These checks do not change the upstream package or the published 0.3.1 archive.

@@ -1,5 +1,13 @@
 # Focused verification
 
+## 2026-12-18 · Third review CI
+
+[Run 50317110657, raw logs, package manifests and limits](../evidence/2026-12-18-quality/README.md)
+verified c164ae6 on Ubuntu 24.04 (66/66), Windows Server 2022 (71/71) and
+macOS 15 ARM64 (72/72). These are per-platform focused counts. The Windows
+and macOS recovery cases simulate filesystem states. No physical power-cut
+or independent audit result is inferred.
+
 ## Third quality review · baseline 1c77305
 
 Windows Native, moonc 1.0.0-rc1+3c0520448. Six failures in the 23-case

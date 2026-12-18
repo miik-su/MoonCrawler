@@ -2,6 +2,9 @@
 
 0.3.x is the current development series. No version is described
 as having completed an external security audit or production certification.
+The [December 18 verification record](https://github.com/miik-su/MoonCrawler/tree/main/evidence/2026-12-18-quality)
+distinguishes automated checks from independent assessment and lists the evidence
+needed for an external review.
 
 Use GitHub's private vulnerability reporting for this repository when enabled:
 [report a vulnerability](https://github.com/miik-su/MoonCrawler/security/advisories/new).
