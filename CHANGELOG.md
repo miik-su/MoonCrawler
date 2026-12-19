@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Reserve folded URL keys when restoring legacy tasks. Previously persisted variants keep their original identities and states. New discoveries cannot enqueue a second task for the folded path.
+
 - Fold repeated path slashes on new URLs. Hosts with a numeric DNS suffix still undergo scope and DNS checks. Reject leading whitespace in configured crawler identities and trim it for direct Robots lookups.
 - Include a supplemental Apache-2.0 text and provenance for moonbitlang/x 0.5.7.
 

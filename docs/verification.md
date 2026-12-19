@@ -1,5 +1,22 @@
 # Focused verification
 
+## Fourth review · baseline 3f7c6e7
+
+Windows Native passed 18/18 selected cases after the restore fix. The baseline
+allowed a newly folded URL to be enqueued after restoring its legacy spelling.
+Regression coverage includes both query policies, repeat restores and mixed
+checkpoint order. Existing tasks are never deleted by this migration.
+The literal HTML tab and CR/LF fixture passed on both DOM and fallback paths
+before and after the fix. Encoded %09 remains encoded.
+
+```sh
+moon test frontier/frontier_test.mbt frontier/redirect_test.mbt storage/journal_test.mbt storage/streaming_test.mbt parser/extreme_test.mbt url/url_test.mbt --target native --deny-warn
+```
+
+Strict Native check and formatting passed. These are local results only.
+The [0.3.1 tag](https://github.com/miik-su/MoonCrawler/tree/0.3.1) resolves to
+the archived publication revision 886a93d. The changes above postdate that tag.
+
 ## 2026-12-18 · Third review CI
 
 [Run 50317110657, raw logs, package manifests and limits](../evidence/2026-12-18-quality/README.md)

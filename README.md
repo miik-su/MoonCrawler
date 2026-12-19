@@ -1,5 +1,7 @@
 # MoonCrawler
 
+项目作者：[miik-su](https://github.com/miik-su)
+
 [![Focused native verification](https://github.com/miik-su/MoonCrawler/actions/workflows/focused.yml/badge.svg)](https://github.com/miik-su/MoonCrawler/actions/workflows/focused.yml)
 
 面向安全访问、可靠恢复与受限资源导出的 MoonBit 静态网页抓取引擎。
