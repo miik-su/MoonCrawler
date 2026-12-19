@@ -1,7 +1,7 @@
 # Robots、HTML 引用和调度回归
 
 2026-12-10，本地使用 MoonBit 1.0.0 RC1 验证源码
-[`a8718de`](https://github.com/miik-su/MoonCrawler/commit/a8718dee079380c193fd4688e8395e489de5ecd2)。
+[`18629e1`](https://github.com/miik-su/MoonCrawler/commit/18629e110330a47d3759f8c198b4764fbfdb3a48)。
 Native 严格检查通过，30 项定向测试全部通过。
 
 | 场景 | 本地结果 |
@@ -17,7 +17,7 @@ Native 严格检查通过，30 项定向测试全部通过。
 
 GitHub 的[首轮定向 CI](https://github.com/miik-su/MoonCrawler/actions/runs/48575431324)
 在 Ubuntu 与 macOS 通过，Windows 在校验官方安装脚本摘要时停止。核对更新后，
-[`18e965f`](https://github.com/miik-su/MoonCrawler/commit/18e965fd75e8a720ad0cf3153c158f2805624ec7)
+[`4ba4460`](https://github.com/miik-su/MoonCrawler/commit/4ba44603d4a1168aa3e0f99eba1e50ddce5fb9b2)
 只调整了 Windows 脚本摘要，编译器仍固定在同一 RC1。
 [复跑](https://github.com/miik-su/MoonCrawler/actions/runs/48575817135)
 的 Windows、Ubuntu 和 macOS 定向作业全部通过。
@@ -28,7 +28,7 @@ GitHub 的[首轮定向 CI](https://github.com/miik-su/MoonCrawler/actions/runs/
 
 ## 截图复核补测
 
-[`f3136c3`](https://github.com/miik-su/MoonCrawler/commit/f3136c30048fa9706d7d54c8a51a3df3afdac352)
+[`5202319`](https://github.com/miik-su/MoonCrawler/commit/520231996b223827d49a59269cffc6e9d9d6227b)
 补齐了两个边界：Robots 下载本身遇到延迟重定向时也让出 worker；短作业取得独占锁重开时即清理
 遗留的普通暂存文件，无需等待压缩。测试同时确认普通文件和目录未被清理，以及
 `max_attempts=1` 时跨多次暂停和恢复保持原尝试次数。Windows 本地 RC1 严格检查
@@ -39,7 +39,7 @@ GitHub 的 Windows、Ubuntu 定向作业以及 Linux 虚拟断电与覆盖反馈
 
 ### macOS 15 ARM64 定向复跑
 
-2026-12-10，测试提交仍为 `f3136c3`，使用 MoonBit 1.0.0 RC1。首次作业在分配运行器前取消，
+2026-12-10，测试提交仍为 `5202319`，使用 MoonBit 1.0.0 RC1。首次作业在分配运行器前取消，
 没有执行测试步骤，GitHub 日志接口返回 404。单独重跑的 macOS 作业于北京时间
 23:33:56 开始，23:35:32 完成并通过。
 [首次作业元数据](macos-attempt-1-job.json) ·

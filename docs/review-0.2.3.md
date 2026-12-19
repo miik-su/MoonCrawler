@@ -63,7 +63,7 @@ Cancelled pre-run jobs are not counted as tested platforms.
 
 The replacement [focused matrix run](https://github.com/miik-su/MoonCrawler/actions/runs/43421224981)
 completed successfully on Windows 2022, Ubuntu 24.04 and macOS 15 for source
-`76a44fea4e44751b000878a38a8b0b7da54af964`. The three artifact ZIP SHA-256 values
+`26be7be962a6713dfac0e855903eeeecba710cad`. The three artifact ZIP SHA-256 values
 were checked against GitHub metadata before retaining their raw files in
 [platform evidence](../evidence/2026-11-13-0.2.3/platforms/README.md).
 This establishes focused cross-platform results, not full release certification.

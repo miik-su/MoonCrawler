@@ -1,8 +1,8 @@
 # macOS 15 ARM64 定向 CI 复跑
 
 2026-11-28，GitHub 托管 macOS 15 ARM64 作业在第 2 次运行中通过。
-被测提交为 [`79ed099`](https://github.com/miik-su/MoonCrawler/commit/79ed09927e1e50a55dec98141be41eb86229a200)。
-与发布记录提交 [`da68aa3`](https://github.com/miik-su/MoonCrawler/commit/da68aa3799f5c6c49e6d3de799728dd9642f8251)
+被测提交为 [`849922e`](https://github.com/miik-su/MoonCrawler/commit/849922e1814a5c959a8f629a78f4a6f3952e0d2f)。
+与发布记录提交 [`f3e2262`](https://github.com/miik-su/MoonCrawler/commit/f3e2262bea3666c3da2d77a1514e0791f1a9b448)
 相比，差异仅涉及说明文档和归档，没有 MoonBit 源码、依赖清单或 CI 工作流变化。
 Windows 与 Ubuntu 沿用首次运行的成功结果。
 [完整运行](https://github.com/miik-su/MoonCrawler/actions/runs/46019109974/attempts/2) ·

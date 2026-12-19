@@ -1,6 +1,6 @@
 # MoonCrawler 申报承诺核对
 
-2026-12-12 依据申报书核对。申报书引用的 [0245e3f](https://github.com/miik-su/MoonCrawler/commit/0245e3f9f9606a20eb39044c39986bc8da2ad496) 是链接发现回归的归档提交。以下同时列出当时的证据和本轮 HEAD 整改。赛后变更和证据按各自提交记录。
+2026-12-12 依据申报书核对。申报书引用的 [a96f552](https://github.com/miik-su/MoonCrawler/commit/a96f552c252bfdb10774393c14335988d6411b9c) 是链接发现回归的归档提交。以下同时列出当时的证据和本轮 HEAD 整改。赛后变更和证据按各自提交记录。
 
 | 申报承诺 | 实现与验证 |
 | --- | --- |
@@ -55,7 +55,7 @@ Windows 2022、Ubuntu 24.04 和 macOS 15 ARM64 均通过。每个平台的队列
 
 ### 0.3.1 发布前验证
 
-[源码 b3f0c2e](https://github.com/miik-su/MoonCrawler/commit/b3f0c2e84f06be7fa88c2b32f9785dcad25bf2b4)
+[源码 613165b](https://github.com/miik-su/MoonCrawler/commit/613165bc85803a6890fe04d3dfe8f9a33d64e47f)
 同步了模块版本、CLI 帮助和默认 User-Agent。[定向 CI](https://github.com/miik-su/MoonCrawler/actions/runs/48930407388)
 在三个平台均通过，包括 Native 检查、构建、格式、接口、回环 CLI 和本地打包检查。
 

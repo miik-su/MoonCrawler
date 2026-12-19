@@ -1,6 +1,6 @@
 # Linux TLS 主机名专项验证
 
-2026-11-27，被测源码 [`0fca8e0`](https://github.com/miik-su/MoonCrawler/commit/0fca8e0e20bd9313ba06ff28191b0bd5167b09fb)。
+2026-11-27，被测源码 [`6b92de8`](https://github.com/miik-su/MoonCrawler/commit/6b92de89073f05224ef67ece60306b80dc0418b9)。
 Ubuntu 24.04 的定向 CI 通过，测试使用真实 MoonCrawler CLI、curl 与本地 OpenSSL 服务。
 [Ubuntu 作业](https://github.com/miik-su/MoonCrawler/actions/runs/45973991613/job/140421059406)
 
@@ -15,6 +15,6 @@ Ubuntu 24.04 的定向 CI 通过，测试使用真实 MoonCrawler CLI、curl 与
 
 Windows CI 此轮首次出现官方安装脚本内容变更，被原摘要检查拦截。
 审查确认脚本保留固定版本下载路径，并加入暂存、排他锁与回滚后，更新了 Windows 摘要，
-Unix 摘要及工具链版本保留。[摘要修复](https://github.com/miik-su/MoonCrawler/commit/17b0bf8e0e8efaad9d867a114c2056b705288794) ·
+Unix 摘要及工具链版本保留。[摘要修复](https://github.com/miik-su/MoonCrawler/commit/259d5f8f8a598e6cda74081daaad2a8b09d5cb87) ·
 [修复后定向 CI](https://github.com/miik-su/MoonCrawler/actions/runs/45974204300)。
 新摘要下的 Windows 和 Ubuntu 定向作业均通过，归档时 macOS 15 作业仍在排队。

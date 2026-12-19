@@ -48,7 +48,7 @@ async fn main {
   assert_true(x_license.contains("END OF TERMS AND CONDITIONS"))
   let guide = @fs.read_file(directory + "/docs/link-discovery.md").text()
   assert_false(guide.contains("](../evidence/"))
-  assert_true(guide.contains("https://github.com/miik-su/MoonCrawler/blob/79d0f948e16f6e4a4a106b14a169801b31a5d3ff/evidence/2026-12-05-link-discovery/README.md"))
+  assert_true(guide.contains("https://github.com/miik-su/MoonCrawler/blob/a2b2874e3d753fbd7d2ceb053d176df696f397e6/evidence/2026-12-05-link-discovery/README.md"))
   ignore(command(["moon", "check", "--target", "native", "--deny-warn"], cwd=directory))
   let usage = command(["moon", "run", "cmd/mooncrawler", "--target", "native", "--quiet", "--", "help"], cwd=directory)
   assert_eq(usage.split("\n").next().unwrap_or("").trim().to_owned(), "MoonCrawler " + version)

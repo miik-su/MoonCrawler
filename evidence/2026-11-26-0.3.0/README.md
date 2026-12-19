@@ -1,6 +1,6 @@
 # MoonCrawler 0.3.0 · 定向维护验证
 
-被测源码为 [`18f0a4f`](https://github.com/miik-su/MoonCrawler/commit/18f0a4fe3c41a7158eafacce538f6a714686f8b7)。
+被测源码为 [`03e5bc9`](https://github.com/miik-su/MoonCrawler/commit/03e5bc9f2d9afc53fc08166dc05aeb448c0b18d2)。
 该版本的 [GitHub Actions](https://github.com/miik-su/MoonCrawler/actions/runs/45753747891)
 在 Windows、Ubuntu、macOS 全部通过。每份平台结果包含源码 SHA、编译器、命令及退出码。
 

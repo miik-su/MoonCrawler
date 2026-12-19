@@ -2,7 +2,7 @@
 
 初审状态按维护者提供的对话登记为通过。正式时间和通知文件未在仓库公开。
 维护起点为 Native 源码版本 0.2.3，提交
-[`65bcafa2`](https://github.com/miik-su/MoonCrawler/commit/65bcafa2de6fef521d558b859a93a4308f631eaf)。
+[`0813b66a`](https://github.com/miik-su/MoonCrawler/commit/0813b66a41a06496f90c2d8b2f357c1b05ff78da)。
 维护范围包括 URL、调度、Robots、静态 HTML、文件作业和 CLI。
 
 | 事项 | 基线与验证方法 |

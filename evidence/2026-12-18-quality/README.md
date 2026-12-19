@@ -1,6 +1,6 @@
 # MoonCrawler 第三轮质量复验 · 2026-12-18
 
-[GitHub Actions 50317110657](https://github.com/miik-su/MoonCrawler/actions/runs/50317110657) 在 [c164ae6](https://github.com/miik-su/MoonCrawler/commit/c164ae6f07150d9de7d55b38cc96f2f09ecd19e7) 上完成，三个作业均成功。编译器为 moonc 1.0.0-rc1+3c0520448。macOS 15 使用 ARM64 运行器。
+[GitHub Actions 50317110657](https://github.com/miik-su/MoonCrawler/actions/runs/50317110657) 在 [31139a0](https://github.com/miik-su/MoonCrawler/commit/31139a0326ccb9917a389f942790d1f1ea1e6bee) 上完成，三个作业均成功。编译器为 moonc 1.0.0-rc1+3c0520448。macOS 15 使用 ARM64 运行器。
 
 | 平台 | 定向测试 | 归档 |
 | --- | --- | --- |

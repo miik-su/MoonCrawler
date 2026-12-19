@@ -1,6 +1,6 @@
 # 采集完整性与检查点审查复测
 
-源码 [`9977d89`](https://github.com/miik-su/MoonCrawler/commit/9977d89d0335a9a752533f441616870dc004db32)。
+源码 [`3fa467a`](https://github.com/miik-su/MoonCrawler/commit/3fa467a86db66d4665bd536ed4f44b32abd0688a)。
 本地使用 MoonBit RC1。10 项定向测试通过，覆盖 HTML 降级、HTTP 状态与 Robots、
 Sitemap 数字字符引用和 503 重试、提交前后模拟写入错误，以及 10000 个 Host 依次完成后释放空队列。
 

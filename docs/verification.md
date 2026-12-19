@@ -1,6 +1,6 @@
 # Focused verification
 
-## Fourth review · baseline 3f7c6e7
+## Fourth review · baseline db28510
 
 Windows Native passed 18/18 selected cases after the restore fix. The baseline
 allowed a newly folded URL to be enqueued after restoring its legacy spelling.
@@ -15,17 +15,17 @@ moon test frontier/frontier_test.mbt frontier/redirect_test.mbt storage/journal_
 
 Strict Native check and formatting passed. These are local results only.
 The [0.3.1 tag](https://github.com/miik-su/MoonCrawler/tree/0.3.1) resolves to
-the archived publication revision 886a93d. The changes above postdate that tag.
+the archived publication revision 11c7939. The changes above postdate that tag.
 
 ## 2026-12-18 · Third review CI
 
 [Run 50317110657, raw logs, package manifests and limits](../evidence/2026-12-18-quality/README.md)
-verified c164ae6 on Ubuntu 24.04 (66/66), Windows Server 2022 (71/71) and
+verified 31139a0 on Ubuntu 24.04 (66/66), Windows Server 2022 (71/71) and
 macOS 15 ARM64 (72/72). These are per-platform focused counts. The Windows
 and macOS recovery cases simulate filesystem states. No physical power-cut
 or independent audit result is inferred.
 
-## Third quality review · baseline 1c77305
+## Third quality review · baseline d17d959
 
 Windows Native, moonc 1.0.0-rc1+3c0520448. Six failures in the 23-case
 pre-fix selection covered repeated slashes, numeric DNS suffixes and leading
@@ -48,14 +48,14 @@ publication or cross-platform rerun is claimed here.
 ## 2026-12-16 · Three-platform quality regression
 
 [CI results, job logs, extracted artifacts and SHA-256 digests](../evidence/2026-12-16-quality/README.md)
-cover the Windows installer digest failure on b4b0a02 and the successful run on ea49f12.
+cover the Windows installer digest failure on 49b14e2 and the successful run on 4f8fe8e.
 Ubuntu 24.04 passed 56/56, Windows Server 2022 passed 61/61 and macOS 15 ARM64
 passed 62/62 selected cases. CLI and archive checks are separate. No Mooncakes publication.
 
 ## 2026-12-16 · Windows Native quality regression
 
 Local Windows run with moonc 1.0.0-rc1+3c0520448, implementation and tests through
-[03676ba](https://github.com/miik-su/MoonCrawler/commit/03676ba) and the documentation changes in this revision.
+[049dccf](https://github.com/miik-su/MoonCrawler/commit/049dccf) and the documentation changes in this revision.
 Native check with warning denial and formatting check passed. The selected files passed 20/20.
 
 ```sh
@@ -227,7 +227,7 @@ historical performance evidence is retained below without relabelling its source
 The manual release workflow still supports explicitly requested broader validation.
 The Unix certificate fixture uses an openssl subprocess and requires curl exit 60;
 it no longer calls an upstream TLS-server API marked internal. Initial strict CI
-at `79e599f` exposed that fixture dependency. The corrected `aceb4f2` passed on
+at `bf74db0` exposed that fixture dependency. The corrected `899b218` passed on
 all three platforms; [raw results and artifact hashes](../evidence/2026-11-14-readiness/platforms/README.md)
 preserve the exact source revision. Windows has no TLS-server fixture claim.
 
@@ -242,7 +242,7 @@ The automatic focused workflow now targets all three operating systems. Its
 platform results/artifacts are authoritative for what actually ran; no full suite
 was requested or invoked. macOS memory values are sampled RSS rather than peaks.
 The [completed matrix run](https://github.com/miik-su/MoonCrawler/actions/runs/43421224981)
-passed on Windows 2022, Ubuntu 24.04 and macOS 15 at source `76a44fe`.
+passed on Windows 2022, Ubuntu 24.04 and macOS 15 at source `26be7be`.
 [Permanent platform logs and JSON](../evidence/2026-11-13-0.2.3/platforms/README.md)
 include the original artifact ZIP digests, source identity and measured results.
 

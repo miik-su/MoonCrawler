@@ -63,4 +63,4 @@ CLI 无需预先开启严格模式。标记随任务批次写入日志并在压�
 
 用 `moon run tools/cli_smoke.mbtx` 运行回环递归回归。用例覆盖 Unicode
 路径、空格、查询和图片引用限制，并核对导出、作业重开和任务边界。
-[三平台回归结果和原始日志](https://github.com/miik-su/MoonCrawler/blob/79d0f948e16f6e4a4a106b14a169801b31a5d3ff/evidence/2026-12-05-link-discovery/README.md)（历史版本，未覆盖新开关）
+[三平台回归结果和原始日志](https://github.com/miik-su/MoonCrawler/blob/a2b2874e3d753fbd7d2ceb053d176df696f397e6/evidence/2026-12-05-link-discovery/README.md)（历史版本，未覆盖新开关）

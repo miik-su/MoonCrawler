@@ -1,6 +1,6 @@
 # 网页链接发现整改验证
 
-被测源码为 [`144ec44`](https://github.com/miik-su/MoonCrawler/commit/144ec44176a770b92c3f11c885af358772556795)，
+被测源码为 [`db6dafd`](https://github.com/miik-su/MoonCrawler/commit/db6dafda3f73b30839060a9616d46d00d080238a)，
 晚于 11 月 30 日验收快照。以下为整改后的工程复测结果，赛事复审结论尚未确认。
 
 | 场景 | 实测结果 |
@@ -35,7 +35,7 @@ Windows 本地用同一 RC1 编译器运行扩展后的 `moon run tools/cli_smok
 [补测原始输出](wide-matrix-windows-local.log)
 
 扩展后的用例也在 Windows 2022、Ubuntu 24.04、macOS 15 ARM64 的 RC1
-定向 CI 中全部通过。被测提交为 [`98f8367`](https://github.com/miik-su/MoonCrawler/commit/98f8367291d611979ecc246784fab90fd7c66f87)。
+定向 CI 中全部通过。被测提交为 [`80416fc`](https://github.com/miik-su/MoonCrawler/commit/80416fc428bf2c72e77ff2c4108fee62ede5068f)。
 [补测 CI](https://github.com/miik-su/MoonCrawler/actions/runs/47494013326)
 
 | 平台 | 原始 CLI 输出 | CI 制品 |

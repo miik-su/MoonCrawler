@@ -1,7 +1,7 @@
 # Linux 系统 DNS 与导出写满验证
 
 2026-11-27，GitHub Ubuntu 24.04 的两项专项均通过。被测源码为
-[`71e30bc`](https://github.com/miik-su/MoonCrawler/commit/71e30bc612d8ace8ab7721fa5c9c213620cd1e82)。
+[`e63ef59`](https://github.com/miik-su/MoonCrawler/commit/e63ef5962d3a9c71513d1abc75167803a0a9a71f)。
 [GitHub Actions 运行](https://github.com/miik-su/MoonCrawler/actions/runs/45976052977)
 
 | 专项 | 合成输入与实测结果 | 原始记录 |

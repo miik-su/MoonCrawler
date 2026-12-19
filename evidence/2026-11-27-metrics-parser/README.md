@@ -1,7 +1,7 @@
 # 作业指标和 HTML 文本提取验证
 
 2026-11-27，在 Windows 本地从干净源码树运行定向测试。被测提交
-[`79ed099`](https://github.com/miik-su/MoonCrawler/commit/79ed09927e1e50a55dec98141be41eb86229a200)。
+[`849922e`](https://github.com/miik-su/MoonCrawler/commit/849922e1814a5c959a8f629a78f4a6f3952e0d2f)。
 
 | 检查 | 实际结果 | 原始输出 |
 | --- | --- | --- |

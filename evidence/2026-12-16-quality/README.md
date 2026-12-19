@@ -1,14 +1,14 @@
 # 2026-12-16 · MoonCrawler 三平台定向回归
 
 [首次运行 49796608761](https://github.com/miik-su/MoonCrawler/actions/runs/49796608761) 的 Windows 作业在测试前因 MoonBit 官方 PowerShell 安装脚本 SHA-256 与固定值不符而中止。后续取证步骤也因缺少 moon 失败。
-[修复 ea49f12](https://github.com/miik-su/MoonCrawler/commit/ea49f12107f0cffdaf4714b38bfbf1798f1c23f4) 仅更新已审查的 Windows 安装脚本摘要及校验失败提示，保留安装前校验和安装后编译器版本检查。未改动项目代码、测试断言或 Unix 安装器摘要。
+[修复 4f8fe8e](https://github.com/miik-su/MoonCrawler/commit/4f8fe8ee4fc9af2388ceb50e1ef1ca3df0033eec) 仅更新已审查的 Windows 安装脚本摘要及校验失败提示，保留安装前校验和安装后编译器版本检查。未改动项目代码、测试断言或 Unix 安装器摘要。
 [修复后运行 49801377410](https://github.com/miik-su/MoonCrawler/actions/runs/49801377410) 三个平台均通过，使用 moonc 1.0.0-rc1+3c0520448。
 
 | 提交 | GitHub 作业 | 定向用例 | 原始日志 | 解压后的 CI 产物 |
 | --- | --- | --- | --- | --- |
-| ea49f12 | [windows-2022](https://github.com/miik-su/MoonCrawler/actions/runs/49801377410/job/153434126263) | 61/61 | [作业日志](49801377410/windows-2022.log) | [检查明细](49801377410/windows-2022/README.md) · [JSON](49801377410/windows-2022/results.json) · [CLI](49801377410/windows-2022/cli.log) |
-| ea49f12 | [ubuntu-24.04](https://github.com/miik-su/MoonCrawler/actions/runs/49801377410/job/153434126698) | 56/56 | [作业日志](49801377410/ubuntu-24.04.log) | [检查明细](49801377410/ubuntu-24.04/README.md) · [JSON](49801377410/ubuntu-24.04/results.json) · [CLI](49801377410/ubuntu-24.04/cli.log) |
-| ea49f12 | [macos-15](https://github.com/miik-su/MoonCrawler/actions/runs/49801377410/job/153434126748) | 62/62 | [作业日志](49801377410/macos-15.log) | [检查明细](49801377410/macos-15/README.md) · [JSON](49801377410/macos-15/results.json) · [CLI](49801377410/macos-15/cli.log) |
+| 4f8fe8e | [windows-2022](https://github.com/miik-su/MoonCrawler/actions/runs/49801377410/job/153434126263) | 61/61 | [作业日志](49801377410/windows-2022.log) | [检查明细](49801377410/windows-2022/README.md) · [JSON](49801377410/windows-2022/results.json) · [CLI](49801377410/windows-2022/cli.log) |
+| 4f8fe8e | [ubuntu-24.04](https://github.com/miik-su/MoonCrawler/actions/runs/49801377410/job/153434126698) | 56/56 | [作业日志](49801377410/ubuntu-24.04.log) | [检查明细](49801377410/ubuntu-24.04/README.md) · [JSON](49801377410/ubuntu-24.04/results.json) · [CLI](49801377410/ubuntu-24.04/cli.log) |
+| 4f8fe8e | [macos-15](https://github.com/miik-su/MoonCrawler/actions/runs/49801377410/job/153434126748) | 62/62 | [作业日志](49801377410/macos-15.log) | [检查明细](49801377410/macos-15/README.md) · [JSON](49801377410/macos-15/results.json) · [CLI](49801377410/macos-15/cli.log) |
 | b4b0a02 | [ubuntu-24.04](https://github.com/miik-su/MoonCrawler/actions/runs/49796608761/job/153417609725) | 56/56 | [作业日志](49796608761/ubuntu-24.04.log) | [检查明细](49796608761/ubuntu-24.04/README.md) · [JSON](49796608761/ubuntu-24.04/results.json) · [CLI](49796608761/ubuntu-24.04/cli.log) |
 | b4b0a02 | [macos-15](https://github.com/miik-su/MoonCrawler/actions/runs/49796608761/job/153417610083) | 62/62 | [作业日志](49796608761/macos-15.log) | [检查明细](49796608761/macos-15/README.md) · [JSON](49796608761/macos-15/results.json) · [CLI](49796608761/macos-15/cli.log) |
 | b4b0a02 | [windows-2022](https://github.com/miik-su/MoonCrawler/actions/runs/49796608761/job/153417610170) | 安装失败，未运行测试 | [作业日志](49796608761/windows-2022.log) | 未生成 |

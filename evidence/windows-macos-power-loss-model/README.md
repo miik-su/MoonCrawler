@@ -1,7 +1,7 @@
 # Windows／macOS 持久化状态恢复模型
 
-Windows 被测源码为 [`effdc2a`](https://github.com/miik-su/MoonCrawler/commit/effdc2a00185fb9bfdaeb46e2e783948e8f58d90)，
-macOS 被测源码为 [`5aaecc7`](https://github.com/miik-su/MoonCrawler/commit/5aaecc77a0a85a7bfb35b3b75c98a22965028ea3)。
+Windows 被测源码为 [`c2a15e2`](https://github.com/miik-su/MoonCrawler/commit/c2a15e234989cc84d72d14eaaa281ba816adfa3b)，
+macOS 被测源码为 [`c7e772c`](https://github.com/miik-su/MoonCrawler/commit/c7e772cfb449f2e349b355b2c5147a4d210e16b4)。
 两次运行对应的 `storage/` 源码相同。
 
 | 平台 | 归档时状态 |

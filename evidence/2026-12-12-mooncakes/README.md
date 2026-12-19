@@ -1,7 +1,7 @@
 # Mooncakes 0.3.1 发布与独立安装验证
 
 2026-12-12，`miik-su` 已将 [miik-su/mooncrawler@0.3.1](https://mooncakes.io/docs/miik-su/mooncrawler@0.3.1)
-发布到 Mooncakes。发布工作区对应 [886a93d](https://github.com/miik-su/MoonCrawler/commit/886a93dad1bd1b3bb105c84495e2693185b1b3e0)。
+发布到 Mooncakes。发布工作区对应 [11c7939](https://github.com/miik-su/MoonCrawler/commit/11c793980f045a27ee6ff99c00138b4c8ef91775)。
 该提交在[三平台定向 CI](https://github.com/miik-su/MoonCrawler/actions/runs/48930407388)通过的版本上仅增加验证记录。
 
 | 步骤 | 实测结果 |

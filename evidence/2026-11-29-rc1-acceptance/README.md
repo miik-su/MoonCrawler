@@ -2,7 +2,7 @@
 
 2026-11-29，GitHub Actions 在 Windows 2022、Ubuntu 24.04 和 macOS 15 ARM64
 验证了同一源码提交
-[`ad2e514`](https://github.com/miik-su/MoonCrawler/commit/ad2e51471e848452a59870f59b3faba4edd59275)。
+[`05f83c5`](https://github.com/miik-su/MoonCrawler/commit/05f83c5a58546133616011e884fa752c7b6b8987)。
 三个作业均确认安装 `moonc v1.0.0-rc1+3c0520448`。
 [完整定向运行](https://github.com/miik-su/MoonCrawler/actions/runs/46267587862)
 

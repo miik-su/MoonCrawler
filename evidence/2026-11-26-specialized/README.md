@@ -34,7 +34,7 @@ Robots 和 HTML 采用容错解析，处理输入不代表其语法有效。计�
 
 修复改用运行时 Linux 平台识别，在同步文件后、确认重命名发布前同步作业目录。
 来宾恢复断言失败时现在会发送单独的失败信号。
-[修复提交](https://github.com/miik-su/MoonCrawler/commit/fc429440740bb1fb0ae6c5eccf0a7099d444fb72)
+[修复提交](https://github.com/miik-su/MoonCrawler/commit/cc930237b643a2a9f3a44bc79f65232d32cc6840)
 · [文件与目录同步语义](https://man7.org/linux/man-pages/man2/fsync.2.html)
 
 修复后的第一次虚拟机启动遇到 Azure 来宾内核早期内存不足，未进入测试。
@@ -43,7 +43,7 @@ Robots 和 HTML 采用容错解析，处理输入不代表其语法有效。计�
 
 ## 修复后虚拟断电结果
 
-源码 [`eefecac`](https://github.com/miik-su/MoonCrawler/commit/eefecacabaea9c6c98ef20dbd0cc909821d11716)。
+源码 [`bd3fce6`](https://github.com/miik-su/MoonCrawler/commit/bd3fce6ad6f86f67608064591969bfc403b153c7)。
 Linux `7.0.0-1018-aws`、QEMU 8.2.2、raw virtio 磁盘、ext4，
 `cache=none`，来宾单 CPU 与 1 GiB 内存。
 每个场景独立创建磁盘镜像并同步初始作业。读取到写入阶段串口信号后，

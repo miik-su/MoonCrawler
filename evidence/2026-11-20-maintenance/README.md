@@ -1,6 +1,6 @@
 # MoonCrawler 定向维护验证 · 2026-11-20
 
-被测源码为 [`075f20f`](https://github.com/miik-su/MoonCrawler/commit/075f20fdbadc5b9a7e78b2e4ec2a875867aaa058)。
+被测源码为 [`131236a`](https://github.com/miik-su/MoonCrawler/commit/131236a84f4d50505d478696d2cdc274cb1eccca)。
 本地为 Windows / Native，curl 为 8.22.0（Schannel）。工具链、命令、耗时和退出状态见 [results.json](results.json)。
 
 | 本地检查 | 结果 |
