@@ -1,5 +1,12 @@
 # Focused verification
 
+## 2026-12-19 · Fourth review CI
+
+[Run 50468271849, job logs, extracted artifacts and checksums](../evidence/2026-12-19-attribution/README.md)
+verified 67393c9 on Ubuntu 24.04 (69/69), Windows Server 2022 (74/74) and
+macOS 15 ARM64 (75/75). Counts are per platform. No full suite or physical
+power interruption was performed.
+
 ## Fourth review · baseline db28510
 
 Windows Native passed 18/18 selected cases after the restore fix. The baseline
