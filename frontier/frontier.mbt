@@ -3,6 +3,7 @@
 pub struct Frontier {
   config : @core.Config
   tasks : Map[String, @core.Task]
+  priv legacy_aliases : Map[String, Bool]
   priv ready : Map[
     String,
     @priority_queue.PriorityQueue[(Int32, Int32, String, Int32)],
@@ -20,6 +21,7 @@ pub fn Frontier::new(config : @core.Config) -> Frontier raise @core.CrawlError {
   {
     config,
     tasks: {},
+    legacy_aliases: {},
     ready: {},
     candidate_checks: 0,
     delayed: @priority_queue.PriorityQueue([]),
@@ -61,7 +63,7 @@ pub fn Frontier::enqueue_result(
   if !self.config.accepts(request) {
     return OutOfScope
   }
-  if self.tasks.contains(key) {
+  if self.tasks.contains(key) || self.legacy_aliases.contains(key) {
     return Duplicate
   }
   if self.tasks.length() >= self.config.max_pages {
@@ -314,6 +316,14 @@ pub fn restore(
       }
     } else {
       t
+    }
+    // Preserve the original WAL identity, but reserve its folded spelling
+    // for discovery. Two records already present must both survive replay.
+    if t.request.url.path.contains("//") {
+      let normalized = @url.parse(key) catch {
+        _ => raise @core.Invalid("invalid legacy task alias")
+      }
+      frontier.legacy_aliases[normalized.key(include_query=config.include_query)] = true
     }
     frontier.tasks[key] = t
     if was_running {

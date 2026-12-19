@@ -82,3 +82,19 @@ test "oversized title and description do not prevent extraction of links" {
   assert_eq(page.metadata["description"].length(), 4096)
   assert_eq(page.links, ["https://example.com/next"])
 }
+
+///|
+test "literal tab and line endings inside href are stripped on both paths" {
+  for prefix in ["", "<img>".repeat(5000)] {
+    let page = @parser.extract({
+      url: @url.parse("https://example.com/"),
+      status: 200,
+      headers: { "content-type": "text/html" },
+      body: prefix +
+      "<a href='/a\tb'>tab</a><a href='/c\r\nd'>line</a><a href='/a%09b'>encoded</a>",
+    })
+    assert_eq(page.links, [
+      "https://example.com/ab", "https://example.com/cd", "https://example.com/a%09b",
+    ])
+  }
+}
