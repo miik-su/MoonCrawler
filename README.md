@@ -9,6 +9,8 @@
 工作流程：URL 规范化 → Host 分组队列 → 默认 curl 安全传输 → Robots / 域名调度 → HTML 提取 → Pipeline → 增量持久化与重启恢复。
 
 当前源码基于 **0.3.1**，包含尚未发布的修复，面向有明确站点授权范围的静态网页采集和离线内容处理。
+[0.3.1 正式版](https://github.com/miik-su/MoonCrawler/releases/tag/0.3.1) · [Mooncakes 安装页](https://mooncakes.io/docs/miik-su/mooncrawler@0.3.1) · [三个使用场景](docs/user-guide.md#三个使用场景) · [申报功能与验证记录](evidence/2026-12-12-application-review/README.md)
+
 支持范围见[兼容矩阵](docs/compatibility.md)。各批验证按被测提交索引，包含三平台
 定向运行及历史合成负载数据。[0.3.0 三平台结果及模型](https://github.com/miik-su/MoonCrawler/tree/main/evidence/2026-11-26-0.3.0) ·
 [第四轮三平台回归与验证边界](https://github.com/miik-su/MoonCrawler/tree/main/evidence/2026-12-19-attribution) · [历次验证记录](https://github.com/miik-su/MoonCrawler/blob/main/docs/verification.md)

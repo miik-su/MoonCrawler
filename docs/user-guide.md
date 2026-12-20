@@ -22,16 +22,41 @@
    应检查进程结果并使用新路径重试。作业目录和导出文件可能含 URL、查询
    参数、正文及错误信息，只向获准访问的人开放。
 
-## 从站点地图开始
+## 三个使用场景
 
-对已授权站点选择其中一个入口：
+以下示例从源码根目录运行。先把 `example.com` 和示例路径换成已获授权的站点与路径，创建私有父目录 `data`。每个新作业使用不同目录，导出文件须尚不存在。示例只适用于 Native、IPv4 和静态 HTML。
+
+### 归档站点文档
+
+文档维护者从一个入口页抓取正文和链接，交给离线检索工具。先生成配置。
+
+```sh
+moon run cmd/mooncrawler --target native -- init config.json
+```
+
+在配置中填入授权主机 `allowed_hosts`，保留 Robots 检查，按站点约定设置 `per_host`、`delay_ms`、`max_depth` 和 `max_pages`。只选用授权范围内的种子和路径。验证通过后运行以下命令。
+
+```sh
+moon run cmd/mooncrawler --target native -- validate config.json
+moon run cmd/mooncrawler --target native -- crawl config.json data/job https://example.com/
+moon run cmd/mooncrawler --target native -- stats data/job
+moon run cmd/mooncrawler --target native -- export data/job pages.jsonl
+```
+
+如中途暂停，等原进程退出后先用 `resume data/job` 续跑。检查任务统计和退出码，再将 `pages.jsonl` 交给下游。导出只包含保存的页面，不含浏览器执行脚本后生成的内容。
+
+### 从站点地图开始
+
+站点管理员要建立栏目索引时，可复用上面的配置。已知地图地址时用第一条命令，只有站点入口时用第二条，从 Robots 声明发现地图。二选一。
 
 ```sh
 moon run cmd/mooncrawler --target native -- crawl-sitemap config.json data/map https://example.com/sitemap.xml
 moon run cmd/mooncrawler --target native -- crawl-robots config.json data/robots https://example.com/
 ```
 
-两者使用独立的新作业目录。站点地图、索引与重定向限定在同源范围内，
+选择第一条时，用 `stats data/map --discovery` 查看已保存页面的链接发现情况，用 `export data/map index.jsonl` 输出页面记录供索引程序使用。选择第二条时将目录换成 `data/robots`。如只需地图种子，在新作业开始前设置 `max_depth: 0`，避免继续沿页面链接扩展。
+
+站点地图、索引与重定向限定在同源范围内，
 URL set 的页面还需位于地图所在路径目录之下。发现的页面按深度 0 入队，
 实际访问时仍检查 Robots。默认抓取命令不会自动下载站点地图。
 单次发现上限为 16 个地图、2 层索引边、合计 10,000 个位置和 60 秒，
@@ -40,7 +65,9 @@ XML 处理支持标准默认命名空间、`urlset`、`sitemapindex` 和五种�
 外部实体、DTD、CDATA、文本地图、独立 gzip 文件和跨源发现不在当前范围。
 [Sitemap 规范](https://www.sitemaps.org/protocol.html)
 
-## 条件重抓
+### 条件重抓
+
+资料维护者可用外部定时器启动下一轮采集。第一条命令以归档作业 `data/job` 和相同配置为输入，第二条只在本轮中断、原进程退出后使用。完成后用 `export data/round2 round2.jsonl` 导出本轮保存的页面，其中也包含成功复用的页面。
 
 ```sh
 moon run cmd/mooncrawler --target native -- recrawl config.json data/round2 data/job https://example.com/
