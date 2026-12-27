@@ -24,3 +24,34 @@ test "SSRF ranges alternate literals and metadata are denied" {
     )
   }
 }
+
+///|
+test "constructed URL must match its exact validated transport representation" {
+  let config = { ..@core.Config::default(), allow_any_public_host: true, }
+  let url = @url.parse("https://example.com/path?q=1")
+  for
+    invalid in [
+      { ..url, scheme: "ftp", },
+      { ..url, host: "EXAMPLE.COM", },
+      { ..url, port: 0, },
+      { ..url, path: "", },
+      { ..url, path: "missing-slash", },
+      { ..url, path: "/a/../b", },
+      { ..url, path: "/a#fragment", },
+      { ..url, path: "/%7e", },
+      { ..url, query: "q=1", },
+    ] {
+    assert_true(
+      try @security.check_url(invalid, config) catch {
+        @core.Security(_) => true
+        _ => false
+      } noraise {
+        _ => false
+      },
+    )
+  }
+  @security.check_url(url, config)
+  let stored = @url.parse_stored("https://example.com/a//b/%2F?q=//")
+  assert_eq(stored.path, "/a//b/%2F")
+  @security.check_url(stored, config)
+}
