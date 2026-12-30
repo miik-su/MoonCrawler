@@ -15,7 +15,10 @@ Observed versions, installed license hashes and packaging gaps are recorded in
 [the dependency inventory](docs/dependency-licenses.md). In particular, x 0.5.7 has
 Apache notices/metadata but no root LICENSE in this installed package. MoonCrawler supplies
 [the Apache-2.0 text](licenses/moonbitlang-x-0.5.7/LICENSE) with [attribution and provenance](licenses/moonbitlang-x-0.5.7/NOTICE.md).
-curl is not redistributed.
+curl is not redistributed. OpenSSL and Schannel are runtime/system prerequisites,
+not bundled artifacts. The 0.3.2 candidate is a source package only; no SDK, curl,
+TLS or native binary redistribution is certified by this notice. See
+[release verification](docs/release-candidate.md) for artifact-specific gates.
 The external curl license is published at https://curl.se/docs/copyright.html .
 
 Architectural references (concepts only):

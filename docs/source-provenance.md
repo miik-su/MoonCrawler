@@ -36,5 +36,9 @@
 
 若未来分发依赖源码或静态/动态链接二进制，应针对实际发行物重新核查许可文本、
 NOTICE、链接库和修改说明。尤其应补全 x 安装包缺失的完整许可文本证据。
+当前 0.3.2 为待发布候选；以公开修复树
+[870a922b](https://github.com/miik-su/MoonCrawler/tree/870a922b4214cb15bb04ab47f33e7ec2a3c76cee)
+为开发基线。旧 0.3.1 的注册表安装记录不代表候选源码已发布或复验。
+候选版验证和发行条件见[发布流程](release-candidate.md)。
 Mooncakes 上的 0.3.0 已于 2026-11-28 发布。独立安装及公开 API 调用已有记录，
 后续 GitHub 源码变更须按被测提交核对。[发布和安装验证](https://github.com/miik-su/MoonCrawler/tree/main/evidence/2026-11-28-mooncakes)

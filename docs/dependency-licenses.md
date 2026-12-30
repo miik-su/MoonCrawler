@@ -57,3 +57,9 @@ MoonCrawler retains 0.5.7, also required by HTML 0.2.4. The
 verified that each extracted local archive included the supplemental terms
 and attribution and that the license text matched the project Apache-2.0 text.
 These checks do not change the upstream package or the published 0.3.1 archive.
+The 0.3.2 candidate retains the same dependency versions and Apache text
+supplement; the candidate package test checks inclusion and equality, not a
+new upstream license grant. The source-only distribution contains no SDK, curl
+or native executable; any future compiled distribution requires an artifact-specific
+linked/runtime inventory (including the actual TLS backend and SDK components),
+license texts and notices before release. See [release gates](release-candidate.md).

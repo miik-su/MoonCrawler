@@ -31,7 +31,7 @@ async fn main {
   let archive = root + "/" + archive_path
   let list = if @async.platform is Windows { ["tar", "-tf", archive] } else { ["unzip", "-Z1", archive] }
   let entries = command(list).split("\n").map(p => p.trim().to_owned().replace_all(old="\\", new="/")).filter(p => !p.is_empty()).to_array()
-  let required = ["moon.mod", "README.md", "LICENSE", "licenses/moonbitlang-x-0.5.7/LICENSE", "licenses/moonbitlang-x-0.5.7/NOTICE.md", "NOTICE", "THIRD_PARTY_NOTICES.md", "SECURITY.md", "core/models.mbt", "engine/engine.mbt", "storage/reader.mbt", "storage/streaming.mbt", "sitemap/sitemap.mbt", "parser/selector.mbt", "examples/offline/main.mbt", "cmd/mooncrawler/main.mbt", "docs/contracts.md", "docs/user-guide.md", "docs/source-provenance.md"]
+  let required = ["moon.mod", "README.md", "LICENSE", "licenses/moonbitlang-x-0.5.7/LICENSE", "licenses/moonbitlang-x-0.5.7/NOTICE.md", "NOTICE", "THIRD_PARTY_NOTICES.md", "SECURITY.md", "core/models.mbt", "engine/engine.mbt", "storage/reader.mbt", "storage/streaming.mbt", "sitemap/sitemap.mbt", "parser/selector.mbt", "examples/offline/main.mbt", "cmd/mooncrawler/main.mbt", "docs/contracts.md", "docs/user-guide.md", "docs/source-provenance.md", "docs/release-candidate.md", "docs/dependency-licenses.md"]
   for path in required { assert_true(entries.contains(path)) }
   let excluded = [".git/", ".github/", "_build/", ".mooncakes/", "evidence/", "tools/", "cmd/evidence/", "cmd/parser_probe/", "cmd/recovery_probe/", "cmd/storage_probe/", "fuzz/"]
   for path in entries {
@@ -41,21 +41,39 @@ async fn main {
   }
   let directory = @fs.tmpdir(prefix="crawler-package-check-")
   defer @fs.rmdir(directory, recursive=true)
-  let unpack = if @async.platform is Windows { ["tar", "-xf", archive, "-C", directory] } else { ["unzip", "-q", archive, "-d", directory] }
+  let package_dir = directory + "/package"
+  @fs.mkdir(package_dir, recursive=true, allow_exist=true)
+  let unpack = if @async.platform is Windows { ["tar", "-xf", archive, "-C", package_dir] } else { ["unzip", "-q", archive, "-d", package_dir] }
   ignore(command(unpack))
-  let x_license = @fs.read_file(directory + "/licenses/moonbitlang-x-0.5.7/LICENSE").text()
-  assert_eq(x_license, @fs.read_file(directory + "/LICENSE").text())
+  let x_license = @fs.read_file(package_dir + "/licenses/moonbitlang-x-0.5.7/LICENSE").text()
+  assert_eq(x_license, @fs.read_file(package_dir + "/LICENSE").text())
   assert_true(x_license.contains("END OF TERMS AND CONDITIONS"))
-  let guide = @fs.read_file(directory + "/docs/link-discovery.md").text()
+  let readme = @fs.read_file(package_dir + "/README.md").text()
+  assert_false(readme.contains("](evidence/"))
+  assert_true(readme.contains("https://github.com/miik-su/MoonCrawler/blob/53f9c318d1040c258e9eb599dff9aafbc0811d76/evidence/2026-12-12-application-review/README.md"))
+  assert_true(readme.contains("docs/release-candidate.md"))
+  let guide = @fs.read_file(package_dir + "/docs/link-discovery.md").text()
   assert_false(guide.contains("](../evidence/"))
   assert_true(guide.contains("https://github.com/miik-su/MoonCrawler/blob/a2b2874e3d753fbd7d2ceb053d176df696f397e6/evidence/2026-12-05-link-discovery/README.md"))
-  ignore(command(["moon", "check", "--target", "native", "--deny-warn"], cwd=directory))
-  let usage = command(["moon", "run", "cmd/mooncrawler", "--target", "native", "--quiet", "--", "help"], cwd=directory)
+  ignore(command(["moon", "check", "--target", "native", "--deny-warn"], cwd=package_dir))
+  let usage = command(["moon", "run", "cmd/mooncrawler", "--target", "native", "--quiet", "--", "help"], cwd=package_dir)
   assert_eq(usage.split("\n").next().unwrap_or("").trim().to_owned(), "MoonCrawler " + version)
-  let example = command(["moon", "run", "examples/offline", "--target", "native", "--quiet"], cwd=directory)
+  let example = command(["moon", "run", "examples/offline", "--target", "native", "--quiet"], cwd=package_dir)
   let pages = example.split("\n").filter(p => p.has_prefix("{")).to_array()
   assert_eq(pages.length(), 2)
   for page in pages { @json.parse(page.to_owned()) |> ignore }
-  let report : Json = {"archive": @json.to_json(archive_path), "module": @json.to_json(name), "version": @json.to_json(version), "packaged_files": @json.to_json(entries.length()), "required_entries_present": true, "excluded_entries_absent": true, "extracted_native_check": "passed with deny-warn", "cli_version_matches_manifest": true, "extracted_offline_pages": 2, "published": false, "registry_install_tested": false, "files": @json.to_json(entries)}
+  // The extracted package is the workspace dependency, not the live checkout
+  // or an already-published registry version. A fresh consumer exercises the
+  // public API and the URL policy regression without accessing a website.
+  let consumer = directory + "/consumer"
+  @fs.mkdir(consumer + "/cmd/main", recursive=true, allow_exist=true)
+  @fs.write_file(directory + "/moon.work", "members = [\"consumer\", \"package\"]\n")
+  @fs.write_file(consumer + "/moon.mod", "name = \"local/mooncrawler_package_check\"\nversion = \"0.1.0\"\npreferred_target = \"native\"\nimport { \"" + name + "@" + version + "\" }\n")
+  @fs.write_file(consumer + "/cmd/main/main.mbt", @fs.read_file(root + "/.github/registry-consumer-032/main.mbt.txt").text())
+  @fs.write_file(consumer + "/cmd/main/moon.pkg", @fs.read_file(root + "/.github/registry-consumer-032/moon.pkg.txt").text())
+  ignore(command(["moon", "check", "--target", "native", "--deny-warn"], cwd=consumer))
+  let consumer_output = command(["moon", "run", "cmd/main", "--target", "native", "--quiet"], cwd=consumer)
+  assert_true(consumer_output.contains(name + "@" + version + ": native consumer passed"))
+  let report : Json = {"archive": @json.to_json(archive_path), "module": @json.to_json(name), "version": @json.to_json(version), "packaged_files": @json.to_json(entries.length()), "required_entries_present": true, "excluded_entries_absent": true, "extracted_native_check": "passed with deny-warn", "cli_version_matches_manifest": true, "extracted_offline_pages": 2, "packaged_readme_evidence_link": true, "extracted_workspace_consumer": "passed public API and canonical URL policy", "published": false, "registry_install_tested": false, "files": @json.to_json(entries)}
   println(report.stringify(indent=2))
 }

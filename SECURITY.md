@@ -1,6 +1,8 @@
 # Security policy
 
-0.3.x is the current development series. No version is described
+0.3.x is the current development series. The 0.3.2 candidate contains the
+URL identity check described below; the published 0.3.1 does not. Prefer a
+verified fixed revision where the public policy API accepts constructed URLs. No version is described
 as having completed an external security audit or production certification.
 The [December 18 verification record](https://github.com/miik-su/MoonCrawler/tree/main/evidence/2026-12-18-quality)
 distinguishes automated checks from independent assessment and lists the evidence

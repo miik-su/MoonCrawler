@@ -13,6 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
       - uses: ./.github/actions/setup
+        id: setup
       - if: runner.os == 'Linux'
         run: sudo apt-get update
       - if: runner.os == 'Linux'
@@ -25,14 +26,14 @@ jobs:
       - run: moon info --target native
       - run: git diff --exit-code -- '*.mbti'
       - name: Selected queue and policy checks
-        run: moon test core/scope_test.mbt core/migration_test.mbt frontier/redirect_test.mbt robots/capacity_test.mbt security/boundary_test.mbt fuzz/corpus_test.mbt --target native
+        run: moon test core/scope_test.mbt core/migration_test.mbt frontier/redirect_test.mbt robots/capacity_test.mbt security/boundary_test.mbt security/security_test.mbt fetcher/pinning_test.mbt fetcher/limits_test.mbt fuzz/corpus_test.mbt --target native
       - name: Selected integration and failure checks
         run: moon test engine/policy_test.mbt engine/fairness_test.mbt engine/robots_limits_test.mbt engine/failure_test.mbt storage/journal_test.mbt storage/file_safety_test.mbt --target native
       - name: Capture focused readiness and package evidence without publication
-        if: always()
+        if: always() && steps.setup.outcome == 'success'
         run: moon run tools/readiness_evidence.mbtx
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
+        if: always() && steps.setup.outcome == 'success'
         with:
           name: focused-evidence-${{ matrix.os }}
           path: _build/readiness/
