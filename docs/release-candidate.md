@@ -1,11 +1,14 @@
-# 0.3.2 candidate release verification
+# 0.3.2 release verification
 
-The current module, CLI and newly generated User-Agent identify 0.3.2. This is
-an unpublished source candidate based on the URL identity fix at
+The current module, CLI and newly generated User-Agent identify 0.3.2. The published library is based on the URL identity fix at
 [870a922b4214cb15bb04ab47f33e7ec2a3c76cee](https://github.com/miik-su/MoonCrawler/commit/870a922b4214cb15bb04ab47f33e7ec2a3c76cee).
 It does not claim the historical 0.3.1 registry artifact contains that fix.
 
-## Before publication
+## Published result
+
+**0.3.2 发布核对（2026-12-31）：** [Mooncakes 0.3.2](https://mooncakes.io/docs/miik-su/mooncrawler%400.3.2) 对应 [源码提交 663414c](https://github.com/miik-su/MoonCrawler/commit/663414ceb870bacf9983ace13ba469d4f19d15c7)，两套三平台 CI [运行一](https://github.com/miik-su/MoonCrawler/actions/runs/52927847745) / [运行二](https://github.com/miik-su/MoonCrawler/actions/runs/52927847623) 均通过。本次发布后在未登录的 Linux RC3 工具链独立安装并运行公开 API 示例（User-Agent、HTML 提取、Unicode URL、URL 一致性拒绝）通过，注册表 SHA-256 与发布 ZIP 一致：`c77a68aaea837ba400f27b43891a55d4060d296c7ebc3e5301c0ad1a8a9a5ca3`。该发布后验证是 Linux 消费者实测，不等同于三平台注册表验证；本段为发布后的仓库说明。
+
+## Before publication (procedure retained)
 
 1. Use the compiler v1.0.0-rc3+59b6157b9, plus native toolchain and trusted curl.
    Run the focused CI and manual cross-platform release-verification workflows

@@ -8,9 +8,11 @@
 
 工作流程：URL 规范化 → Host 分组队列 → 默认 curl 安全传输 → Robots / 域名调度 → HTML 提取 → Pipeline → 增量持久化与重启恢复。
 
-当前源码为 **0.3.2 待发布候选版**，面向有明确站点授权范围的静态网页采集和离线内容处理。
-候选版包含公开构造 URL 的一致性安全检查；已发布的 0.3.1 不含该修复。正式发布前须完成三平台验证。
-[0.3.1 正式版](https://github.com/miik-su/MoonCrawler/releases/tag/0.3.1) · [Mooncakes 安装页](https://mooncakes.io/docs/miik-su/mooncrawler@0.3.1) · [三个使用场景](docs/user-guide.md#三个使用场景) · [申报功能与验证记录](https://github.com/miik-su/MoonCrawler/blob/53f9c318d1040c258e9eb599dff9aafbc0811d76/evidence/2026-12-12-application-review/README.md)
+当前源码为 **0.3.2 已发布库版本**，面向有明确站点授权范围的静态网页采集和离线内容处理。
+0.3.2 包含公开构造 URL 的一致性安全检查；旧版 0.3.1 不含该修复。
+
+**0.3.2 发布核对（2026-12-31）：** [Mooncakes 0.3.2](https://mooncakes.io/docs/miik-su/mooncrawler%400.3.2) 对应 [源码提交 663414c](https://github.com/miik-su/MoonCrawler/commit/663414ceb870bacf9983ace13ba469d4f19d15c7)，两套三平台 CI [运行一](https://github.com/miik-su/MoonCrawler/actions/runs/52927847745) / [运行二](https://github.com/miik-su/MoonCrawler/actions/runs/52927847623) 均通过。本次发布后在未登录的 Linux RC3 工具链独立安装并运行公开 API 示例（User-Agent、HTML 提取、Unicode URL、URL 一致性拒绝）通过，注册表 SHA-256 与发布 ZIP 一致：`c77a68aaea837ba400f27b43891a55d4060d296c7ebc3e5301c0ad1a8a9a5ca3`。该发布后验证是 Linux 消费者实测，不等同于三平台注册表验证；本段为发布后的仓库说明。
+[0.3.1 历史 GitHub Release](https://github.com/miik-su/MoonCrawler/releases/tag/0.3.1) · [Mooncakes 安装页](https://mooncakes.io/docs/miik-su/mooncrawler%400.3.2) · [三个使用场景](docs/user-guide.md#三个使用场景) · [申报功能与验证记录](https://github.com/miik-su/MoonCrawler/blob/53f9c318d1040c258e9eb599dff9aafbc0811d76/evidence/2026-12-12-application-review/README.md)
 
 支持范围见[兼容矩阵](docs/compatibility.md)。各批验证按被测提交索引，包含三平台
 定向运行及历史合成负载数据。[0.3.0 三平台结果及模型](https://github.com/miik-su/MoonCrawler/tree/main/evidence/2026-11-26-0.3.0) ·
@@ -116,11 +118,11 @@ Frontier 的独立 fencing API 不表示 Engine 提供运行时抢占、续租�
 
 测试范围、命令和原始结果见[验证记录](https://github.com/miik-su/MoonCrawler/blob/main/docs/verification.md)。API 精确签名见各包的 `pkg.generated.mbti`。
 包名为 `miik-su/mooncrawler`，公开版本见 [Mooncakes 包页面](https://mooncakes.io/docs/miik-su/mooncrawler)。
-在其他 MoonBit 项目中可用 `moon add miik-su/mooncrawler@0.3.1` 安装已发布的 0.3.1，构建时选择 Native 目标。
+在其他 MoonBit 项目中可用 `moon add miik-su/mooncrawler@0.3.2` 安装已发布的 0.3.2，构建时选择 Native 目标。
 [0.3.1 发布源码](https://github.com/miik-su/MoonCrawler/tree/0.3.1) · [0.3.1 发布与独立安装验证](https://github.com/miik-su/MoonCrawler/tree/main/evidence/2026-12-12-mooncakes)
 如需复现 2026-11-28 的发行版，可指定 `miik-su/mooncrawler@0.3.0`。各版本修复见[变更日志](CHANGELOG.md)。
 历史证据、验证脚本及探针保存在 GitHub，发布包将它们排除。打包后源码检查和离线示例可用
 `moon run tools/package_check.mbtx` 验证。
-候选版发布验证与独立消费者测试见[发布流程与门槛](docs/release-candidate.md)。候选版未上传至 Mooncakes；请勿将 0.3.1 的历史安装结果视作 0.3.2 的验证结果。
+0.3.2 已发布至 Mooncakes，发布流程与独立消费者验证见[发布流程与门槛](docs/release-candidate.md)。历史 0.3.1 证据保留原版本。
 项目源代码采用 [Apache-2.0](LICENSE)。[NOTICE](NOTICE) 和
 [第三方声明](THIRD_PARTY_NOTICES.md) 记录归属和依赖许可证。
