@@ -25,7 +25,7 @@ async fn main {
     ("format", ["moon", "fmt", "--check"]),
     ("interfaces", ["moon", "info", "--target", "native"]),
     ("interface-diff", ["git", "diff", "--exit-code", "--", "*.mbti"]),
-    ("fetcher", ["moon", "test", "fetcher/fetcher_test.mbt", "fetcher/attack_test.mbt", "fetcher/network_test.mbt", "fetcher/headers_test.mbt", "--target", "native", "--deny-warn"]),
+    ("fetcher", ["moon", "test", "fetcher/fetcher_test.mbt", "fetcher/attack_test.mbt", "fetcher/network_test.mbt", "fetcher/headers_test.mbt", "fetcher/pinning_test.mbt", "fetcher/limits_test.mbt", "security/security_test.mbt", "--target", "native", "--deny-warn"]),
     ("parser", ["moon", "test", "url/url_test.mbt", "frontier/frontier_test.mbt", "security/answers_test.mbt", "parser/parser_test.mbt", "parser/extreme_test.mbt", "robots/robots_test.mbt", "--target", "native", "--deny-warn"]),
     ("maintenance", ["moon", "test", "core/config_test.mbt", "storage/catalog_wbtest.mbt", "sitemap/sitemap_test.mbt", "parser/selector_test.mbt", "storage/streaming_test.mbt", "engine/review_test.mbt", "engine/response_test.mbt", "engine/wire_dns_test.mbt", "frontier/empty_hosts_wbtest.mbt", "--target", "native", "--deny-warn"]),
     ("cli", ["moon", "run", "tools/cli_smoke.mbtx"]),
@@ -57,7 +57,7 @@ async fn main {
   let platform = match @async.platform { Windows => "Windows"; Linux => "Linux"; MacOS => "macOS" }
   let report : Json = {"source_revision": @json.to_json(source), "source_dirty_at_start": @json.to_json(dirty), "platform": @json.to_json(platform), "workflow_run_id": @json.to_json(workflow), "toolchain": @json.to_json(run(["moon", "version", "--all"]).1), "full_suite": false, "published": false, "registry_install_tested": false, "checks": @json.to_json(rows)}
   @fs.write_file(dir + "/results.json", report.stringify(indent=2))
-  table.write_string("\n[Structured results](results.json) · [Package file manifest and extracted checks](package.json).\nThe extracted package is checked with deny-warn and its offline example produces two JSONL pages. This is a local archive check, not a registry installation or publication test. Windows excludes the Unix TLS-server case; Unix CI runs it. Compiler warn denial does not suppress unrelated C compiler diagnostics from upstream dependencies.\n\nThe 0.2.3 performance and three-platform runtime evidence remain in their original dated directory and source revision. This run does not repeat the 65 MiB/100K models or certify all tests, all security boundaries or power-loss durability.\n")
+  table.write_string("\n[Structured results](results.json) · [Package file manifest and extracted checks](package.json).\nThe extracted package is checked with deny-warn, its offline example produces two JSONL pages, and a fresh workspace consumer checks the public API and canonical URL policy. This is a local archive check, not a registry installation or publication test. Windows excludes the Unix TLS-server case; Unix CI runs it. Compiler warn denial does not suppress unrelated C compiler diagnostics from upstream dependencies.\n\nThe 0.2.3 performance and three-platform runtime evidence remain in their original dated directory and source revision. This run does not repeat the 65 MiB/100K models or certify all tests, all security boundaries or power-loss durability.\n")
   @fs.write_file(dir + "/README.md", table.to_string())
   if failed { fail("readiness checks failed; inspect recorded logs") }
   println("Readiness evidence recorded for " + source)

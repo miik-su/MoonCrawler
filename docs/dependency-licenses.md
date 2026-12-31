@@ -57,3 +57,23 @@ MoonCrawler retains 0.5.7, also required by HTML 0.2.4. The
 verified that each extracted local archive included the supplemental terms
 and attribution and that the license text matched the project Apache-2.0 text.
 These checks do not change the upstream package or the published 0.3.1 archive.
+The 0.3.2 candidate retains the same dependency versions and Apache text
+supplement; the candidate package test checks inclusion and equality, not a
+new upstream license grant. The source-only distribution contains no SDK, curl
+or native executable; any future compiled distribution requires an artifact-specific
+linked/runtime inventory (including the actual TLS backend and SDK components),
+license texts and notices before release. See [release gates](release-candidate.md).
+
+## 2026-12-31 RC3 candidate
+
+The reviewed official RC3 Linux SDK and Core archive digests are
+`578dae6dfa7abb5d2a3e7c5072457daeacfeb0ae025623a987a576d43cc10e74`
+and `29b5deb23d0deee17dfac59f71a68e74df41d5c6fc3a94a8029a50404c88c5e8`.
+The extracted Core manifest declares `1.0.0-rc3+59b6157b9` and Apache-2.0.
+Core LICENSE SHA-256 remains `86460c45017ffacb9aa9e18850fa9fdb036339dc8851125465f4a3f3442fc894`;
+Core NOTICE SHA-256 is `463e73022973b5209cbcd260b9b593abc7f326a39f05dd25f6adbef2e45b3956`.
+For a future compiled distribution, preserve the actual Core notices,
+including the Go and fdlibm/V8 attribution and applicable SDK/runtime terms.
+Source only is the current release scope, not native binary distribution.
+The CI archive-based bootstrap was adapted from Apache-2.0 MoonHarness
+[dd92f5b](https://github.com/mik1e80/moonharness/commit/dd92f5b1f81ead2ecd492a95289d8baf015462c0).

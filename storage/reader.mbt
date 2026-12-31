@@ -2,10 +2,10 @@
 /// An exclusive, stable job reader. Retains task metadata and page locations only.
 /// Close it before resuming the writer. One record (at most 16 MiB encoded) is decoded
 /// at a time; decoding buffers/runtime are additional memory, not a hard RSS bound.
-pub struct PageReader {
-  priv store : FileStore
-  priv catalog : Catalog
-  priv mut closed : Bool
+struct PageReader {
+  store : FileStore
+  catalog : Catalog
+  mut closed : Bool
 }
 
 ///|

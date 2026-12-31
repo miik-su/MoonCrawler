@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "miik-su/mooncrawler/core"
 
 import {
@@ -93,9 +93,7 @@ pub fn Page::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.Json
 pub fn Page::to_json(Self) -> @json.Json
 pub fn Page::to_repr(Self) -> @debug.Repr
 
-pub struct PageLedger {
-  // private fields
-}
+type PageLedger
 pub fn PageLedger::check(Self, Config, Array[Page]) -> (Int32, Int32) raise CrawlError
 pub fn PageLedger::commit(Self, Config, Array[Page]) -> Unit raise CrawlError
 pub fn PageLedger::copy(Self) -> Self

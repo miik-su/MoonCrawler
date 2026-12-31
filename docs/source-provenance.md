@@ -13,7 +13,7 @@
 | HTML DOM | moonbit-community/html 0.2.4，Apache-2.0 | 通过声明依赖调用上游 HTML5 解析器，本项目实现提取与预算适配层 |
 | 异步与系统能力 | moonbitlang/async 0.22.5，Apache-2.0 | 使用上游 IO、DNS、进程和运行时；依赖内部 C/平台实现不计为本仓库原创 MoonBit 代码 |
 | 日期辅助 | moonbitlang/x 0.5.7，元数据与文件头声明 Apache-2.0 | 使用 time 包；上游该标签缺根 LICENSE，随本项目附[许可补充说明及完整条款](../licenses/moonbitlang-x-0.5.7/NOTICE.md) |
-| 基础库 | moonbitlang/core 1.0.0-rc1+3c0520448，Apache-2.0 | 验收工具链附带的标准库，历史工具链见[依赖许可证记录](dependency-licenses.md) |
+| 基础库 | moonbitlang/core 1.0.0-rc3+59b6157b9，Apache-2.0 | 当前验收工具链附带的标准库，历史工具链见[依赖许可证记录](dependency-licenses.md) |
 | 默认 HTTP/TLS 传输 | 外部 curl；[curl license](https://curl.se/docs/copyright.html) | 调用系统可执行文件，不在本仓库分发 curl、OpenSSL 或操作系统 TLS 库二进制 |
 | MoonCrawl | [guangting0905/mooncrawl](https://github.com/guangting0905/mooncrawl)，仓库声明 Apache-2.0 | 本次选题查重的外部对照，不是移植来源；对照版本固定在 peer-comparison 文档 |
 | pkg.generated.mbti | `moon info --target native` 生成 | API 摘要，不手工维护；CI 检查重新生成的差异 |
@@ -36,5 +36,9 @@
 
 若未来分发依赖源码或静态/动态链接二进制，应针对实际发行物重新核查许可文本、
 NOTICE、链接库和修改说明。尤其应补全 x 安装包缺失的完整许可文本证据。
+当前 0.3.2 为待发布候选；以公开修复树
+[870a922b](https://github.com/miik-su/MoonCrawler/tree/870a922b4214cb15bb04ab47f33e7ec2a3c76cee)
+为开发基线。旧 0.3.1 的注册表安装记录不代表候选源码已发布或复验。
+候选版验证和发行条件见[发布流程](release-candidate.md)。
 Mooncakes 上的 0.3.0 已于 2026-11-28 发布。独立安装及公开 API 调用已有记录，
 后续 GitHub 源码变更须按被测提交核对。[发布和安装验证](https://github.com/miik-su/MoonCrawler/tree/main/evidence/2026-11-28-mooncakes)

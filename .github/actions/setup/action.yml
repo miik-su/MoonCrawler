@@ -1,25 +1,54 @@
-name: Verified MoonBit bootstrap
-description: Verify reviewed installer contents before execution and select the pinned toolchain.
+# Adapted from MoonHarness dd92f5b1, Apache-2.0.
+name: Install MoonBit RC3
+description: Verify pinned MoonBit and Core archives before installation
 runs:
   using: composite
   steps:
     - shell: pwsh
-      env:
-        MOONBIT_INSTALL_VERSION: '1.0.0-rc1+3c0520448'
       run: |
         $ErrorActionPreference = 'Stop'
-        $isWin = '${{ runner.os }}' -eq 'Windows'
-        $installerName = if ($isWin) { 'powershell.ps1' } else { 'unix.sh' }
-        $expected = if ($isWin) { 'F5BA0E0E0A534BE7D75E8F3FBF9C9A236DC1F96A90FCDB94A781EB4F0DA760F8' } else { '46495F8CDC0050F79B6CB195D66478D101CB3601D68506568FBE377FCDF2A9FE' }
-        $installerPath = Join-Path $env:RUNNER_TEMP $installerName
-        Invoke-WebRequest -Uri "https://cli.moonbitlang.com/install/$installerName" -OutFile $installerPath
-        $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $installerPath).Hash
-        if ($actual -ne $expected) { throw "Installer digest changed for $installerName ($actual); review before updating the pin" }
-        if ($isWin) { & $installerPath } else { & bash $installerPath $env:MOONBIT_INSTALL_VERSION }
-        if ($LASTEXITCODE -ne 0) { throw 'MoonBit installation failed' }
-        $bin = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.moon/bin'
-        $compiler = if ($isWin) { 'moonc.exe' } else { 'moonc' }
-        $compilerVersion = & (Join-Path $bin $compiler) -v
-        if ($LASTEXITCODE -ne 0 -or $compilerVersion -notmatch [regex]::Escape('v' + $env:MOONBIT_INSTALL_VERSION)) { throw 'Installed MoonBit compiler does not match the pinned release' }
-        Write-Output $compilerVersion
-        Add-Content -LiteralPath $env:GITHUB_PATH -Value $bin
+        $PSNativeCommandUseErrorActionPreference = $true
+        $version = '1.0.0-rc3%2B59b6157b9'
+        $base = 'https://cli.moonbitlang.com'
+        $coreHash = '29b5deb23d0deee17dfac59f71a68e74df41d5c6fc3a94a8029a50404c88c5e8'
+        $ext = 'tar.gz'
+        switch ("$env:RUNNER_OS-$env:RUNNER_ARCH") {
+          'Linux-X64' {
+            $platform = 'linux-x86_64'
+            $sdkHash = '578dae6dfa7abb5d2a3e7c5072457daeacfeb0ae025623a987a576d43cc10e74'
+          }
+          'macOS-ARM64' {
+            $platform = 'darwin-aarch64'
+            $sdkHash = 'a9cd546ac6b2580eb84a897d47e4796089521678b9ff52c2a1f753619238bcda'
+          }
+          'Windows-X64' {
+            $platform = 'windows-x86_64'
+            $ext = 'zip'
+            $sdkHash = '185e2d51d0e8f64fbd08b78927f5f3ef10c88b7207adcb3771ecd3222edae1b2'
+            $coreHash = 'c296c4cc51ad9f683c655687c7675af5aee628d781f499fe08b64330d9dc01ff'
+          }
+          default { throw 'No audited SDK for this runner' }
+        }
+        $sdk = Join-Path $env:RUNNER_TEMP "sdk.$ext"
+        $core = Join-Path $env:RUNNER_TEMP "core.$ext"
+        curl -fsSL --retry 3 "$base/binaries/$version/moonbit-$platform.$ext" -o $sdk
+        curl -fsSL --retry 3 "$base/cores/core-$version.$ext" -o $core
+        if ((Get-FileHash $sdk).Hash -ne $sdkHash) { throw "SDK checksum mismatch for $platform" }
+        if ((Get-FileHash $core).Hash -ne $coreHash) { throw 'Core checksum mismatch' }
+        $env:MOON_HOME = Join-Path $HOME '.moon'
+        New-Item -ItemType Directory -Force $env:MOON_HOME | Out-Null
+        tar -xf $sdk -C $env:MOON_HOME
+        tar -xf $core -C "$env:MOON_HOME/lib"
+        $bin = Join-Path $env:MOON_HOME 'bin'
+        if (!$IsWindows) {
+          Get-ChildItem $bin -File | ForEach-Object { chmod +x $_.FullName }
+          chmod +x "$bin/internal/tcc"
+        }
+        $env:PATH = $bin + [IO.Path]::PathSeparator + $env:PATH
+        $versions = moon version --all
+        $versions
+        if (!($versions -match '^moonc v1\.0\.0-rc3\+59b6157b9 ')) { throw 'Unexpected compiler' }
+        moon -C "$env:MOON_HOME/lib/core" bundle --warn-list -a --all
+        moon -C "$env:MOON_HOME/lib/core" bundle --warn-list -a --target wasm-gc --quiet
+        $bin >> $env:GITHUB_PATH
+        "MOON_HOME=$env:MOON_HOME" >> $env:GITHUB_ENV

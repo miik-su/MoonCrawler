@@ -30,8 +30,8 @@ impl Storage with fn commit_batch(self, config, tasks, pages, now) {
 }
 
 ///|
-pub struct MemoryStore {
-  priv mut value : String?
+struct MemoryStore {
+  mut value : String?
 }
 
 ///|

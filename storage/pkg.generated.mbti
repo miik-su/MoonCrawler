@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "miik-su/mooncrawler/storage"
 
 import {
@@ -41,18 +41,14 @@ pub fn FileStore::track_discovery(Self, Map[String, Int64]) -> Unit
 pub async fn FileStore::visit_pages(Self, async (@core.Page) -> Unit) -> Unit
 pub impl Storage for FileStore
 
-pub struct MemoryStore {
-  // private fields
-}
+type MemoryStore
 pub async fn MemoryStore::commit_batch(Self, @core.Config, Array[@core.Task], Array[@core.Page], Int64) -> Unit
 pub async fn MemoryStore::load(Self) -> Snapshot?
 pub fn MemoryStore::new() -> Self
 pub async fn MemoryStore::save(Self, Snapshot) -> Unit
 pub impl Storage for MemoryStore
 
-pub struct PageReader {
-  // private fields
-}
+type PageReader
 pub fn PageReader::close(Self) -> Unit
 pub fn PageReader::config(Self) -> @core.Config
 pub async fn PageReader::export_jsonl(Self, String) -> Int32

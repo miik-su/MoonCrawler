@@ -1,0 +1,58 @@
+name: Mooncakes 0.3.2 independent install (after publication)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  consumer:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup
+            .github/registry-consumer-032
+      - uses: ./.github/actions/setup
+      - name: Create independent Native consumer outside checkout
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_OS -eq 'macOS') {
+            if ((uname -m) -ne 'arm64') { throw 'Expected macOS arm64 runner' }
+          }
+          moon version --all
+          if ($LASTEXITCODE -ne 0) { throw 'MoonBit version check failed' }
+          $consumer = Join-Path $env:RUNNER_TEMP 'consumer'
+          $main = Join-Path $consumer 'cmd/main'
+          New-Item -ItemType Directory -Force -Path $main | Out-Null
+          Copy-Item .github/registry-consumer-032/main.mbt.txt (Join-Path $main 'main.mbt')
+          Copy-Item .github/registry-consumer-032/moon.pkg.txt (Join-Path $main 'moon.pkg')
+          @('name = "local/mooncrawler_release_check"', 'version = "0.1.0"', 'preferred_target = "native"') |
+            Set-Content -Encoding utf8 (Join-Path $consumer 'moon.mod')
+      - name: Download and verify registry version
+        working-directory: ${{ runner.temp }}/consumer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          moon update
+          if ($LASTEXITCODE -ne 0) { throw 'Registry update failed' }
+          moon add miik-su/mooncrawler@0.3.2
+          if ($LASTEXITCODE -ne 0) { throw 'Candidate version unavailable or install failed' }
+          if (!(Get-Content -Raw moon.mod).Contains('"miik-su/mooncrawler@0.3.2"')) {
+            throw 'Consumer declaration does not match the requested version'
+          }
+          if ('version = "0.3.2"' -notin (Get-Content .mooncakes/miik-su/mooncrawler/moon.mod)) {
+            throw 'Installed manifest does not match the requested version'
+          }
+      - name: Check installed public API
+        working-directory: ${{ runner.temp }}/consumer
+        run: moon check --target native --deny-warn
+      - name: Verify User-Agent, HTML extraction and Unicode URL
+        working-directory: ${{ runner.temp }}/consumer
+        run: moon run cmd/main --target native

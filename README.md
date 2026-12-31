@@ -8,8 +8,9 @@
 
 工作流程：URL 规范化 → Host 分组队列 → 默认 curl 安全传输 → Robots / 域名调度 → HTML 提取 → Pipeline → 增量持久化与重启恢复。
 
-当前源码基于 **0.3.1**，包含尚未发布的修复，面向有明确站点授权范围的静态网页采集和离线内容处理。
-[0.3.1 正式版](https://github.com/miik-su/MoonCrawler/releases/tag/0.3.1) · [Mooncakes 安装页](https://mooncakes.io/docs/miik-su/mooncrawler@0.3.1) · [三个使用场景](docs/user-guide.md#三个使用场景) · [申报功能与验证记录](evidence/2026-12-12-application-review/README.md)
+当前源码为 **0.3.2 待发布候选版**，面向有明确站点授权范围的静态网页采集和离线内容处理。
+候选版包含公开构造 URL 的一致性安全检查；已发布的 0.3.1 不含该修复。正式发布前须完成三平台验证。
+[0.3.1 正式版](https://github.com/miik-su/MoonCrawler/releases/tag/0.3.1) · [Mooncakes 安装页](https://mooncakes.io/docs/miik-su/mooncrawler@0.3.1) · [三个使用场景](docs/user-guide.md#三个使用场景) · [申报功能与验证记录](https://github.com/miik-su/MoonCrawler/blob/53f9c318d1040c258e9eb599dff9aafbc0811d76/evidence/2026-12-12-application-review/README.md)
 
 支持范围见[兼容矩阵](docs/compatibility.md)。各批验证按被测提交索引，包含三平台
 定向运行及历史合成负载数据。[0.3.0 三平台结果及模型](https://github.com/miik-su/MoonCrawler/tree/main/evidence/2026-11-26-0.3.0) ·
@@ -25,8 +26,8 @@ Windows/NTFS 和 macOS/APFS 的实机断电恢复及设备写缓存丢失尚未�
 
 ## 快速开始
 
-要求 MoonBit 编译器 `1.0.0-rc1` 或更新版本、Native 工具链和 curl。
-CI 固定使用 `moonc v1.0.0-rc1+3c0520448`，分别检查、构建 CLI 与离线示例并运行核心测试。
+要求 MoonBit 编译器 `1.0.0-rc3` 或更新版本、Native 工具链和 curl。
+CI 固定使用 `moonc v1.0.0-rc3+59b6157b9`，检查、构建 CLI 与离线示例并运行完整 Native 测试。SDK 与 Core 归档的 SHA-256 在[仓库 CI 安装步骤](https://github.com/miik-su/MoonCrawler/tree/main/.github/actions/setup)校验后才解包。
 需要 Native C 工具链。Windows 使用 MSVC 和系统 curl，Ubuntu 另需 OpenSSL 开发库，
 macOS 使用 Xcode Command Line Tools。先运行 `moon version --all` 和 `curl --version`。
 
@@ -120,5 +121,6 @@ Frontier 的独立 fencing API 不表示 Engine 提供运行时抢占、续租�
 如需复现 2026-11-28 的发行版，可指定 `miik-su/mooncrawler@0.3.0`。各版本修复见[变更日志](CHANGELOG.md)。
 历史证据、验证脚本及探针保存在 GitHub，发布包将它们排除。打包后源码检查和离线示例可用
 `moon run tools/package_check.mbtx` 验证。
+候选版发布验证与独立消费者测试见[发布流程与门槛](docs/release-candidate.md)。候选版未上传至 Mooncakes；请勿将 0.3.1 的历史安装结果视作 0.3.2 的验证结果。
 项目源代码采用 [Apache-2.0](LICENSE)。[NOTICE](NOTICE) 和
 [第三方声明](THIRD_PARTY_NOTICES.md) 记录归属和依赖许可证。

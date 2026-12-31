@@ -1,11 +1,6 @@
 name: Manual cross-platform release verification
 on:
   workflow_dispatch:
-    inputs:
-      full_suite:
-        description: Explicitly run the full project suite (not dependency suites)
-        type: boolean
-        default: false
 permissions:
   contents: read
 jobs:
@@ -19,20 +14,21 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
       - uses: ./.github/actions/setup
+        id: setup
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libssl-dev curl unzip
       - run: moon update
-      - run: moon check --target native
+      - run: moon check --target native --deny-warn
       - name: Build the CLI and offline example
         run: moon build cmd/mooncrawler examples/offline --target native --deny-warn
-      - run: moon test core/scope_test.mbt engine/policy_test.mbt engine/fairness_test.mbt storage/journal_test.mbt storage/file_safety_test.mbt fetcher/network_test.mbt fetcher/attack_test.mbt --target native
-      - if: inputs.full_suite
-        run: moon test --target native
+      - run: moon test core/scope_test.mbt engine/policy_test.mbt engine/fairness_test.mbt storage/journal_test.mbt storage/file_safety_test.mbt fetcher/network_test.mbt fetcher/attack_test.mbt fetcher/pinning_test.mbt fetcher/limits_test.mbt security/security_test.mbt --target native --deny-warn
+      - name: Full project suite (not dependency suites)
+        run: moon test --target native --deny-warn
       - name: Capture focused platform evidence
-        if: always()
+        if: always() && steps.setup.outcome == 'success'
         run: moon run tools/readiness_evidence.mbtx
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
+        if: always() && steps.setup.outcome == 'success'
         with:
           name: native-evidence-${{ matrix.os }}
           path: _build/readiness/

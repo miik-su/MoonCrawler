@@ -14,8 +14,8 @@ priv enum Selector {
 }
 
 ///|
-pub struct SelectorParser {
-  priv fields : Array[(Field, Selector)]
+struct SelectorParser {
+  fields : Array[(Field, Selector)]
 }
 
 ///|

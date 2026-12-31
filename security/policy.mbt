@@ -51,6 +51,15 @@ pub fn check_url(
   url : @url.Url,
   config : @core.Config,
 ) -> Unit raise @core.CrawlError {
+  // Url is publicly constructible/deserializable. The fields checked by the
+  // policy must describe exactly the URL the transport will serialize. Use
+  // parse_stored to preserve valid historical paths with repeated slashes.
+  let parsed = @url.parse_stored(url.key()) catch {
+    _ => raise @core.Security("invalid URL representation")
+  }
+  if parsed != url {
+    raise @core.Security("noncanonical URL representation")
+  }
   if !config.host_allowed(url.host) {
     raise @core.Security("host outside allowlist")
   }

@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.3.2 (unreleased candidate)
+
+- Reject publicly constructed or deserialized URLs that disagree with their validated serialized identity before DNS/HTTP, preserving legacy stored path identities.
+- Restore packaged documentation links, check the extracted source archive with an independent public API consumer, and require the canonical URL regression in native CI.
+- Keep the installer digest gate fail-closed; the current Unix digest mismatch still blocks remote verification until the upstream toolchain can be authenticated.
 
 - Reserve folded URL keys when restoring legacy tasks. Previously persisted variants keep their original identities and states. New discoveries cannot enqueue a second task for the folded path.
 

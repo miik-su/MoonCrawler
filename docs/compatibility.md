@@ -1,6 +1,8 @@
 # Supported scope and remaining work
 
-This describes the source profile including unreleased changes since 0.3.1.
+This describes the unreleased 0.3.2 candidate, not the published 0.3.1 archive.
+Candidate release gates and the upstream Unix installer blocker are recorded in
+[release verification](release-candidate.md).
 P0/P1 modules have executable implementations; broader acceptance, portability
 and performance verification remain release gates.
 

@@ -1,8 +1,8 @@
 ///|
-pub struct PageLedger {
-  priv sizes : Map[String, (Int32, Int32)]
-  priv mut bytes : Int32
-  priv mut metadata : Int32
+struct PageLedger {
+  sizes : Map[String, (Int32, Int32)]
+  mut bytes : Int32
+  mut metadata : Int32
 }
 
 ///|
