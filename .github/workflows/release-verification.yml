@@ -1,5 +1,7 @@
-name: Manual cross-platform release verification
+name: Cross-platform release verification
 on:
+  push:
+    branches: ['fix/acceptance-20261231-final']
   workflow_dispatch:
 permissions:
   contents: read
